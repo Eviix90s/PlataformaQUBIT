@@ -16,8 +16,8 @@ vi.mock("next/navigation", async (original) => ({
   usePathname: () => ruta.actual,
 }));
 // Eventos simulados: sin red ni YAML.
-const fuentes = vi.hoisted(() => ({ curados: [] as Evento[], mexico: [] as Evento[], devpost: [] as Evento[] }));
-vi.mock("@/lib/novedades/contenido", () => ({ obtenerEventosCurados: () => fuentes.curados, obtenerCursosGratis: () => [] }));
+const fuentes = vi.hoisted(() => ({ curados: [] as Evento[], mexico: [] as Evento[], devpost: [] as Evento[], cursos: [] as { titulo: string; plataforma: string; idioma: "es" | "en"; enlace: string; categoria: "ia"; logo?: string }[] }));
+vi.mock("@/lib/novedades/contenido", () => ({ obtenerEventosCurados: () => fuentes.curados, obtenerCursosGratis: () => fuentes.cursos }));
 vi.mock("@/lib/novedades/obtener", () => ({ obtenerEventosDevpost: async () => fuentes.devpost, obtenerEventosMexico: async () => fuentes.mexico }));
 
 const destacado = (i: number, extra: Partial<Destacado> = {}): Destacado => ({
@@ -458,6 +458,18 @@ describe("Próximos eventos", () => {
     expect(container.querySelector("#eventos")).toHaveTextContent("Próximos eventos");
     expect(container.querySelector("#cursos")).toHaveTextContent("Cursos gratis");
     expect(container.querySelector("#eventos")).toHaveClass("scroll-mt-32");
+  });
+
+  it("cada curso gratis lleva el logo de su plataforma o, sin logo, el ícono de curso", () => {
+    const curso = (titulo: string, logo?: string) => ({ titulo, plataforma: "Plataforma", idioma: "en" as const, enlace: `https://c.com/${titulo}`, categoria: "ia" as const, logo });
+    fuentes.cursos = [curso("con", "https://c.com/logo.png"), curso("sin")];
+    render(<CursosGratis />);
+    fuentes.cursos = [];
+    const [con, sin] = screen.getAllByRole("listitem");
+    expect(con.querySelector("img")).toHaveAttribute("src", "https://c.com/logo.png");
+    expect(con.querySelector("img")).toHaveAttribute("alt", "");
+    expect(sin.querySelector("[data-portada]")).toHaveAttribute("data-portada", "curso");
+    expect(within(sin).getByRole("link", { name: /sin/ })).toHaveAttribute("href", "https://c.com/sin");
   });
 });
 

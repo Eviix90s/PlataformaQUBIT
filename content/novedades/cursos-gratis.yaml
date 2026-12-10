@@ -1,32 +1,111 @@
-# Cursos gratuitos curados. Enlaces verificados (HTTP 200) el 2026-12-10.
-# idioma: es | en. categoria: ia | ciberseguridad | automatizacion | linux. enlace: https://
+# Cursos gratuitos curados. Enlaces y logos verificados (HTTP 200) el 2026-12-10.
+# idioma: es | en. categoria: ia | ciberseguridad | automatizacion | linux. enlace y logo: https://
+# logo (opcional): ícono que la propia plataforma publica en su sitio; sin logo va el ícono de curso.
 - titulo: Introducción a las aplicaciones y agentes de inteligencia artificial en Azure
   plataforma: Microsoft Learn
   idioma: es
-  enlace: https://learn.microsoft.com/es-mx/training/paths/introduction-generative-ai/
+  enlace: https://learn.microsoft.com/es-mx/training/paths/get-started-ai-apps-agents/
   categoria: ia
-- titulo: Introducción a los conceptos de seguridad, cumplimiento e identidad
-  plataforma: Microsoft Learn
+  logo: https://learn.microsoft.com/apple-touch-icon.png
+- titulo: Elements of AI
+  plataforma: Universidad de Helsinki
   idioma: es
-  enlace: https://learn.microsoft.com/es-mx/training/paths/describe-concepts-of-security-compliance-identity/
-  categoria: ciberseguridad
-- titulo: Introduction to Cybersecurity
-  plataforma: Cisco Networking Academy
-  idioma: en
-  enlace: https://www.netacad.com/courses/introduction-to-cybersecurity
-  categoria: ciberseguridad
-- titulo: Linux Unhatched
-  plataforma: Cisco Networking Academy
-  idioma: en
-  enlace: https://www.netacad.com/courses/linux-unhatched
-  categoria: linux
-- titulo: n8n Academy
-  plataforma: n8n
-  idioma: en
-  enlace: https://docs.n8n.io/courses/
-  categoria: automatizacion
+  enlace: https://www.elementsofai.com/es/
+  categoria: ia
+  logo: https://www.elementsofai.com/apple-touch-icon.png
+- titulo: IBM SkillsBuild
+  plataforma: IBM
+  idioma: es
+  enlace: https://skillsbuild.org/es
+  categoria: ia
+  logo: https://skillsbuild.org/apple-touch-icon.png
 - titulo: Anthropic Academy
   plataforma: Anthropic
   idioma: en
   enlace: https://anthropic.skilljar.com/
   categoria: ia
+  logo: https://www.anthropic.com/images/icons/apple-touch-icon.png
+- titulo: OpenAI Academy
+  plataforma: OpenAI
+  idioma: en
+  enlace: https://academy.openai.com/
+  categoria: ia
+  logo: https://openai.com/apple-icon.png
+- titulo: Introduction to Generative AI
+  plataforma: Google Skills
+  idioma: en
+  enlace: https://www.skills.google/course_templates/536
+  categoria: ia
+  logo: https://www.gstatic.com/images/branding/product/2x/googleg_96dp.png
+- titulo: AWS Skill Builder
+  plataforma: Amazon Web Services
+  idioma: en
+  enlace: https://skillbuilder.aws/
+  categoria: ia
+  logo: https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png
+- titulo: LLM Course
+  plataforma: Hugging Face
+  idioma: en
+  enlace: https://huggingface.co/learn/llm-course/chapter1/1
+  categoria: ia
+  logo: https://huggingface.co/front/assets/huggingface_logo-noborder.svg
+- titulo: Introduction to Modern AI
+  plataforma: Cisco Networking Academy
+  idioma: en
+  enlace: https://www.netacad.com/courses/introduction-to-modern-ai
+  categoria: ia
+  logo: https://www.netacad.com/favicon.ico
+- titulo: Introducción a los conceptos de seguridad, cumplimiento e identidad
+  plataforma: Microsoft Learn
+  idioma: es
+  enlace: https://learn.microsoft.com/es-mx/training/paths/describe-concepts-of-security-compliance-identity/
+  categoria: ciberseguridad
+  logo: https://learn.microsoft.com/apple-touch-icon.png
+- titulo: Introducción a la Ciberseguridad
+  plataforma: Cisco Networking Academy
+  idioma: es
+  enlace: https://www.netacad.com/es/courses/introduction-to-cybersecurity
+  categoria: ciberseguridad
+  logo: https://www.netacad.com/favicon.ico
+- titulo: Fortinet Training Institute
+  plataforma: Fortinet
+  idioma: en
+  enlace: https://training.fortinet.com/
+  categoria: ciberseguridad
+  logo: https://www.fortinet.com/favicon.ico
+- titulo: TryHackMe
+  plataforma: TryHackMe · gratis con límites
+  idioma: en
+  enlace: https://tryhackme.com/
+  categoria: ciberseguridad
+  logo: https://tryhackme.com/favicon-96x96.png
+- titulo: Linux Unhatched
+  plataforma: Cisco Networking Academy
+  idioma: en
+  enlace: https://www.netacad.com/courses/linux-unhatched
+  categoria: linux
+  logo: https://www.netacad.com/favicon.ico
+- titulo: Introduction to Linux (LFS101)
+  plataforma: Linux Foundation
+  idioma: en
+  enlace: https://training.linuxfoundation.org/training/introduction-to-linux/
+  categoria: linux
+  logo: https://training.linuxfoundation.org/wp-content/uploads/2018/07/cropped-unnamed-192x192.png
+- titulo: "OverTheWire: Bandit"
+  plataforma: OverTheWire
+  idioma: en
+  enlace: https://overthewire.org/wargames/bandit/
+  categoria: linux
+  logo: https://overthewire.org/favicon.ico
+- titulo: n8n Academy
+  plataforma: n8n
+  idioma: en
+  enlace: https://learn.n8n.io/
+  categoria: automatizacion
+  logo: https://n8n.io/apple-touch-icon.png
+- titulo: Zapier Academy
+  plataforma: Zapier
+  idioma: en
+  enlace: https://learn.zapier.com/
+  categoria: automatizacion
+  logo: https://zapier.com/favicon.ico

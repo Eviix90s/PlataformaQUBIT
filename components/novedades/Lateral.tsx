@@ -52,14 +52,17 @@ export function CursosGratis() {
       <h2 className={TITULO}>Cursos gratis</h2>
       <ul className="flex flex-col gap-4">
         {obtenerCursosGratis().map((c) => (
-          <li key={c.enlace}>
-            <EnlaceExterno href={c.enlace} lang={c.idioma === "en" ? "en" : undefined} className={ENLACE}>
-              {c.titulo}
-            </EnlaceExterno>
-            <p className="mt-1 flex items-center gap-2 text-xs text-text-3">
-              {c.plataforma}
-              {c.idioma === "en" && <EnIngles />}
-            </p>
+          <li key={c.enlace} className="flex gap-3">
+            <Miniatura src={c.logo} tipo="curso" logo className="size-10 rounded-md border border-border" />
+            <div className="min-w-0">
+              <EnlaceExterno href={c.enlace} lang={c.idioma === "en" ? "en" : undefined} className={ENLACE}>
+                {c.titulo}
+              </EnlaceExterno>
+              <p className="mt-1 flex items-center gap-2 text-xs text-text-3">
+                {c.plataforma}
+                {c.idioma === "en" && <EnIngles />}
+              </p>
+            </div>
           </li>
         ))}
       </ul>

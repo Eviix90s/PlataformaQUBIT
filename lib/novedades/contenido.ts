@@ -39,6 +39,7 @@ const esquemaCursoGratis = z.object({
   idioma: z.enum(['es', 'en']),
   enlace: https,
   categoria,
+  logo: https.optional(),
 }).strict()
 
 export type Destacado = z.infer<typeof esquemaDestacado>
