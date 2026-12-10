@@ -494,17 +494,18 @@ describe("Menú principal del encabezado", () => {
     expect(within(nav).getByRole("link", { name: "Novedades" })).not.toHaveAttribute("aria-current");
   });
 
-  it("bajo sm va en su propia fila; de sm a lg solo íconos con aria-label y title; desde lg ícono y texto", () => {
+  it("bajo lg va con la búsqueda en su propia fila; bajo sm solo íconos con aria-label y title", () => {
     ruta.actual = "/tablero";
     render(<Encabezado />, { wrapper: envoltorio });
     const nav = screen.getByRole("navigation", { name: "Principal" });
     expect(screen.getAllByRole("navigation")).toHaveLength(1);
-    expect(nav).toHaveClass("order-last", "w-full", "sm:order-none", "sm:w-auto");
+    expect(nav.parentElement).toHaveClass("order-last", "w-full", "lg:order-none", "lg:w-auto");
+    expect(within(nav.parentElement!).getByRole("search")).toBeInTheDocument();
     for (const texto of ["Mi aprendizaje", "Novedades"]) {
       const enlace = within(nav).getByRole("link", { name: texto });
       expect(enlace).toHaveAttribute("aria-label", texto);
       expect(enlace).toHaveAttribute("title", texto);
-      expect(within(enlace).getByText(texto)).toHaveClass("sm:max-lg:sr-only");
+      expect(within(enlace).getByText(texto)).toHaveClass("max-sm:sr-only");
     }
   });
 });

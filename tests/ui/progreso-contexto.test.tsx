@@ -191,7 +191,7 @@ describe("BarraProgreso", () => {
 });
 
 describe("Encabezado", () => {
-  it("muestra logo, nivel/XP, tema y perfil", () => {
+  it("muestra logo, nivel/XP, campana, ajustes y perfil", () => {
     render(<Encabezado />, { wrapper: envoltorio });
     expect(screen.getByRole("link", { name: "QUBIT — ir a Mi aprendizaje" })).toHaveAttribute("href", "/tablero");
     expect(screen.getByRole("banner")).toHaveTextContent("Nivel 1 · 0 XP");
@@ -201,7 +201,9 @@ describe("Encabezado", () => {
     expect(screen.getByRole("banner").querySelector("img")).toHaveClass("shrink-0");
     expect(screen.getByText("QUBIT").parentElement).not.toHaveClass("min-w-0");
     expect(screen.getByText("TecNM · Plataforma Educativa")).toHaveClass("hidden", "sm:block", "uppercase");
-    expect(screen.getByRole("button", { name: /cambiar a tema/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Perfil y configuración" })).toHaveAttribute("href", "/perfil");
+    expect(screen.getByRole("button", { name: "Notificaciones" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /cambiar a tema/i })).toBeNull();
+    expect(screen.getByRole("link", { name: "Ajustes" })).toHaveAttribute("href", "/ajustes");
+    expect(screen.getByRole("link", { name: "Perfil" })).toHaveAttribute("href", "/perfil");
   });
 });

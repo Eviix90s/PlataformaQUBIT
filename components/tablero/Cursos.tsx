@@ -49,7 +49,7 @@ export default function Cursos({ cursos, claves }: { cursos: Curso[]; claves: Re
         )}
       </section>
 
-      <section id="explorar" className="scroll-mt-32 sm:scroll-mt-20" aria-labelledby="explorar-cursos">
+      <section id="explorar" className="scroll-mt-32 lg:scroll-mt-20" aria-labelledby="explorar-cursos">
         <h2 id="explorar-cursos" className="mb-4 text-base font-bold">
           Explorar cursos
         </h2>

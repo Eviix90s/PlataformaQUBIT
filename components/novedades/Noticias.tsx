@@ -42,7 +42,7 @@ export default function Noticias({ noticias, children }: { noticias: Noticia[]; 
       <div className="flex min-w-0 flex-col gap-8">
         {children}
         <section aria-labelledby="explorar">
-          <h2 id="explorar" className="mb-4 scroll-mt-32 text-base font-bold sm:scroll-mt-20">
+          <h2 id="explorar" className="mb-4 scroll-mt-32 text-base font-bold lg:scroll-mt-20">
             Explorar
           </h2>
           {noticias.length === 0 ? (

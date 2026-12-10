@@ -10,6 +10,9 @@ const GENERICAS = [
   { id: "racha-3", nombre: "Racha de 3 días", como: "Estudia tres días seguidos.", Icono: Flame },
 ];
 
+/** Nombre para la campana; las de curso completo no traen aquí el título del curso. */
+export const nombreInsignia = (id: string) => GENERICAS.find((g) => g.id === id)?.nombre ?? "Curso completo";
+
 export default function Insignias({ cursos, className = "" }: { cursos: { id: string; titulo: string }[]; className?: string }) {
   const { estado } = useProgreso();
   const ganadas = new Set(estado.insignias);

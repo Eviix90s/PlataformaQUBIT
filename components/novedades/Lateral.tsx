@@ -6,7 +6,7 @@ import { EnIngles, EnlaceExterno } from "./piezas";
 import { Miniatura } from "./Portada";
 
 const MAX_EVENTOS = 6;
-// id para las anclas del menú lateral; scroll-mt deja libre el encabezado fijo (113 px bajo sm).
+// id para las anclas del menú lateral; scroll-mt deja libre el encabezado fijo (113 px bajo lg).
 const SECCION = "scroll-mt-32";
 const TITULO = "mb-3 text-xs font-bold uppercase tracking-wider text-text-3";
 const ENLACE =
