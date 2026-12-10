@@ -7,7 +7,8 @@ import Tarjeta from "@/components/ui/Tarjeta";
 import { CATEGORIAS_NOVEDAD, type Noticia } from "@/lib/novedades/tipos";
 import MenuLateral from "./MenuLateral";
 import { Miniatura } from "./Portada";
-import { ETIQUETA, EnIngles, EnlaceExterno } from "./piezas";
+import { OFICIALES } from "@/lib/novedades/redes";
+import { ETIQUETA, EnIngles, EnlaceExterno, RedesOficiales } from "./piezas";
 
 const FILTROS = [{ id: "todas", nombre: "Todas" }, ...CATEGORIAS_NOVEDAD];
 // Misma zona horaria en servidor y cliente: la hora no cambia según dónde se pinte.
@@ -78,7 +79,7 @@ export default function Noticias({ noticias, children }: { noticias: Noticia[]; 
                                 {FECHA.format(new Date(n.fecha))}
                               </time>
                             )}
-                            <span className={ETIQUETA}>Noticia</span>
+                            <span className={ETIQUETA}>{OFICIALES[n.fuente] ? "Oficial" : "Noticia"}</span>
                             {n.idioma === "en" && <EnIngles />}
                           </p>
                           <h3 className="mt-1.5 break-words text-base font-semibold leading-snug">
@@ -90,7 +91,10 @@ export default function Noticias({ noticias, children }: { noticias: Noticia[]; 
                               {n.titulo}
                             </EnlaceExterno>
                           </h3>
-                          <p className="mt-2 text-xs font-semibold text-text-3">#{n.categoria === "ia" ? "ia-generativa" : n.categoria}</p>
+                          <div className="mt-2 flex min-h-7 items-center justify-between gap-2">
+                            <p className="text-xs font-semibold text-text-3">#{n.categoria === "ia" ? "ia-generativa" : n.categoria}</p>
+                            {OFICIALES[n.fuente] && <RedesOficiales fuente={n.fuente} redes={OFICIALES[n.fuente]} />}
+                          </div>
                         </div>
                         {/* Cuadrícula y celular: arriba y a todo lo ancho (16:9). Lista desde sm: a la derecha, de 7rem. */}
                         <Miniatura src={n.imagen} tipo={n.categoria} className={`order-first aspect-video w-full rounded-md ${lista ? "sm:order-none sm:aspect-square sm:size-28" : ""}`} />

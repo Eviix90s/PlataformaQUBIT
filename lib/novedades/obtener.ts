@@ -6,9 +6,9 @@ import { leerGdg } from './gdg'
 import { imagenDePagina, leerFeed } from './rss'
 import { CATEGORIAS_NOVEDAD, type Evento, type Noticia } from './tipos'
 
-const MAX_POR_CATEGORIA = 9
-// Para que un medio que publica mucho no llene su categoría.
-const MAX_POR_FUENTE = 3
+const MAX_POR_CATEGORIA = 12
+// Para que un medio que publica mucho no llene su categoría y los blogs oficiales, que publican poco, sí salgan.
+const MAX_POR_FUENTE = 2
 const CABECERAS = { 'User-Agent': 'QUBIT/1.0 (lector RSS)' }
 
 async function pedir(url: string): Promise<Response> {

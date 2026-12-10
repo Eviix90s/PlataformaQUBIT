@@ -322,6 +322,22 @@ describe("Noticias", () => {
     expect(within(sin).getByText("#automatizacion")).toBeInTheDocument();
   });
 
+  it("una fuente oficial lleva insignia Oficial e íconos a sus redes; un medio no", () => {
+    render(<Noticias noticias={[{ ...noticia("De OpenAI", "ia", "en"), fuente: "OpenAI" }, noticia("De un medio", "ia")]} />);
+    const oficial = screen.getByRole("link", { name: /De OpenAI/ }).closest("li")!;
+    expect(within(oficial).getByText("Oficial")).toBeInTheDocument();
+    expect(within(oficial).queryByText("Noticia")).toBeNull();
+    const x = within(oficial).getByRole("link", { name: /OpenAI en X ?\(abre en otra pestaña\)/ });
+    expect(x).toHaveAttribute("href", "https://x.com/OpenAI");
+    expect(x).toHaveAttribute("target", "_blank");
+    expect(x.getAttribute("rel")).toContain("noopener");
+    expect(within(oficial).getByRole("link", { name: /OpenAI en Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/openai");
+    expect(within(oficial).queryByRole("link", { name: /Facebook/ })).toBeNull();
+    const medio = screen.getByRole("link", { name: /De un medio/ }).closest("li")!;
+    expect(within(medio).getByText("Noticia")).toBeInTheDocument();
+    expect(within(medio).queryByRole("list")).toBeNull();
+  });
+
   it("una imagen que no carga deja la portada en el mismo marco", () => {
     render(<Noticias noticias={[{ ...noticia("Rota", "linux"), imagen: "https://i.com/rota.jpg" }]} />);
     const fila = screen.getByRole("link", { name: /Rota/ }).closest("li")!;

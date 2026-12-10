@@ -30,22 +30,22 @@ describe('juntarNoticias', () => {
     expect(r.map((x) => x.titulo)).toEqual(['t2', 't4', 't1', 't3'])
   })
 
-  it('quita repetidos, máx 9 por categoría, más nuevas primero y sin fecha al final', () => {
-    const ia = Array.from({ length: 9 }, (_, i) => ({ ...n(i, 'ia', `2026-12-0${i + 1}T00:00:00.000Z`), fuente: `f${i % 4}` }))
-    const r = juntarNoticias([[...ia, n(99, 'ia', null), n(100, 'ia', '2026-12-09T00:00:00.000Z', ia[0].enlace)], [n(1, 'linux', null), n(2, 'linux', '2026-01-01T00:00:00.000Z')]])
+  it('quita repetidos, máx 12 por categoría, más nuevas primero y sin fecha al final', () => {
+    const ia = Array.from({ length: 13 }, (_, i) => ({ ...n(i, 'ia', `2026-12-${String(i + 1).padStart(2, '0')}T00:00:00.000Z`), fuente: `f${i % 7}` }))
+    const r = juntarNoticias([[...ia, n(99, 'ia', null), n(100, 'ia', '2026-12-13T00:00:00.000Z', ia[0].enlace)], [n(1, 'linux', null), n(2, 'linux', '2026-01-01T00:00:00.000Z')]])
     const rIa = r.filter((x) => x.categoria === 'ia')
-    expect(rIa).toHaveLength(9)
-    expect(rIa[0].fecha).toBe('2026-12-09T00:00:00.000Z')
+    expect(rIa).toHaveLength(12)
+    expect(rIa[0].fecha).toBe('2026-12-13T00:00:00.000Z')
     expect(new Set(r.map((x) => x.enlace)).size).toBe(r.length)
     expect(r.filter((x) => x.categoria === 'linux').map((x) => x.fecha)).toEqual(['2026-01-01T00:00:00.000Z', null])
   })
 })
 
 describe('juntarNoticias: tope por fuente', () => {
-  it('un medio que publica mucho deja como máximo 3 notas en su categoría', () => {
+  it('un medio que publica mucho deja como máximo 2 notas en su categoría', () => {
     const n = (i: number, fuente: string) => ({ titulo: `t${i}`, enlace: `https://x.com/${i}`, fuente, fecha: `2026-12-0${i}T00:00:00.000Z`, categoria: 'ia' as const, idioma: 'es' as const, imagen: null })
     const r = juntarNoticias([[n(1, 'a'), n(2, 'a'), n(3, 'a'), n(4, 'a'), n(5, 'a'), n(6, 'b')]])
-    expect(r.map((x) => x.titulo)).toEqual(['t6', 't5', 't4', 't3'])
+    expect(r.map((x) => x.titulo)).toEqual(['t6', 't5', 't4'])
   })
 })
 
@@ -73,5 +73,13 @@ describe('juntarEventos', () => {
     const r = juntarEventos([ia, [e('c0'), e('c1')]]).map((x) => x.enlace)
     expect(r.slice(0, 6)).toEqual(['ia0', 'c0', 'ia1', 'c1', 'ia2', 'ia3'])
     expect(r).toHaveLength(9)
+  })
+})
+
+describe('OFICIALES', () => {
+  it('cada fuente oficial existe en FUENTES con el mismo nombre', async () => {
+    const { OFICIALES } = await import('@/lib/novedades/redes')
+    const nombres = new Set(FUENTES.map((f) => f.nombre))
+    expect(Object.keys(OFICIALES).filter((k) => !nombres.has(k))).toEqual([])
   })
 })
