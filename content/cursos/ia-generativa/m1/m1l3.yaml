@@ -1,0 +1,72 @@
+# Usos reales de la IA para un docente y por qué el curso va de criterio a herramienta (marco UNESCO 2024): el docente decide siempre.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "De todo lo que haces en una semana como docente, ¿qué tarea le encargarías primero a un asistente?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Planear, preparar material y dar retroalimentación se llevan buena parte de tu semana. En esas tres tareas la IA generativa ya le sirve a un docente:
+
+        - **Planear:** proponer la secuencia de una clase de Cálculo o actividades para un tema que siempre cuesta trabajo.
+        - **Preparar material:** redactar ejercicios con distintos niveles de dificultad, un caso práctico de Contabilidad o un banco de preguntas.
+        - **Retroalimentar:** sugerir comentarios a partir de tu rúbrica, para que cada equipo reciba algo más que un número.
+
+        En los tres casos la IA entrega un **borrador**. No conoce a tu grupo ni sabe qué tema se les atoró la semana pasada. Tú revisas, corriges y decides qué se usa. La calificación la pones tú.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Le pides a la IA la planeación de una unidad y te propone quitar la práctica de laboratorio para ahorrar tiempo. ¿Quién tiene la última palabra?"
+      opciones:
+        - texto: "Tú, que conoces a tu grupo y tu programa"
+          correcta: true
+          retro: "La IA propone y tú decides. Solo tú sabes si esa práctica es justo lo que tu grupo necesita, y eres tú quien responde por lo que pasa en tu clase."
+        - texto: "La IA, porque revisó más información de la que tú podrías leer"
+          correcta: false
+          retro: "Haber leído mucho no es conocer a tu grupo. La IA no sabe qué les cuesta trabajo ni qué pide tu programa, y no responde por el resultado."
+        - texto: La empresa que desarrolló la herramienta
+          correcta: false
+          retro: "La empresa hace la herramienta, pero no da tu clase ni conoce a tus alumnos. Las decisiones pedagógicas son tuyas."
+        - texto: "Nadie: se aplica lo que salga para no perder tiempo"
+          correcta: false
+          retro: "Aplicar un borrador sin revisarlo es el riesgo que este curso quiere evitar. Lo que te ahorras hoy lo paga tu grupo después."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        En 2024 la UNESCO publicó un **marco de competencias de IA para docentes**. Describe lo que un profesor necesita saber hacer con la IA, en cinco áreas. Las dos primeras de la lista son la mentalidad centrada en lo humano y la ética; después vienen los fundamentos y aplicaciones, la pedagogía con IA y el desarrollo profesional.
+
+        El marco insiste en que las decisiones y su responsabilidad siguen siendo de las personas, no de la herramienta.
+
+        Este curso sigue esa lógica, **primero el criterio y después la herramienta**:
+
+        1. Entender qué es la IA (este módulo).
+        2. Usarla con ética y conocer sus límites (módulo 2).
+        3. Aprender a pedirle bien (módulo 3).
+        4. Aplicarla a tus clases (módulos 4 y 5).
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "Ordena la ruta de este curso, del primer paso al último."
+      pasos:
+        - "Entender qué es la IA: no puedes juzgar lo que no entiendes"
+        - "Ética y límites: saber cuándo desconfiar antes de usarla en serio"
+        - "Aprender a pedirle bien: ya con criterio, toca escribir instrucciones"
+        - "Aplicarla a tus clases: planear, evaluar y preparar material"
+      retro: "Primero el criterio, después la herramienta. Si aprendieras a generar exámenes antes de saber detectar un error de la IA, el riesgo se lo llevaría tu grupo."
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "Piensa en una tarea tuya de esta semana. ¿Qué parte le dejarías a la IA como borrador y qué parte no soltarías por ningún motivo?"
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "En tu próxima clase, cuéntale a tu grupo en dos minutos cómo usas o piensas usar la IA para preparar tu materia y qué decides siempre tú. Después pregúntales qué parte de sus tareas creen que nunca debería hacer una IA por ellos. Anota lo que digan: te va a servir en el módulo 2, cuando definas tus reglas de uso."

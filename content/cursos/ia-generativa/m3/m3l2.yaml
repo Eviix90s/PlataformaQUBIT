@@ -1,0 +1,82 @@
+# Cuatro ideas para afinar un prompt: decir para quién es, usar el rol para el tono, enseñar un ejemplo y conversar para ajustar la primera respuesta.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Cuando le encargas algo a un colega nuevo en tu academia, ¿le das la instrucción y ya, o le enseñas un ejemplo de cómo lo quieres?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        En la lección anterior armaste un prompt por partes. Ahora van cuatro ideas para afinarlo. Empezamos con dos.
+
+        **Di para quién es.** No es lo mismo explicar un tema a alumnos de primer semestre que a tus colegas de academia. Si no lo dices, la IA escribe para un lector cualquiera. Con una frase cambian el vocabulario, la profundidad y los ejemplos: «Es para alumnos que nunca han usado una hoja de cálculo».
+
+        **Usa el rol para el tono.** «Actúa como tutor paciente» y «actúa como revisor estricto» pueden darte respuestas muy distintas a la misma pregunta. Pero el rol no vuelve más cierta la respuesta. Aunque escribas «eres especialista en Redes», lo que te entregue se verifica igual.
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "Vas a explicar qué es una dirección IP en tu primera clase de Redes. ¿Cuál instrucción te da un texto que puedes usar con ese grupo?"
+      a:
+        prompt: Explica qué es una dirección IP.
+        respuesta: "Una dirección IP es un identificador numérico asignado a cada interfaz de red que usa el Protocolo de Internet. Existen dos versiones, IPv4 (32 bits) e IPv6 (128 bits), y permite el direccionamiento y el enrutamiento de paquetes entre redes."
+      b:
+        prompt: "Explica qué es una dirección IP a alumnos de primer semestre que nunca han configurado una red. Usa una comparación con algo de su vida diaria y no pases de cuatro renglones."
+        respuesta: "Una dirección IP es como el domicilio de tu casa, pero para un equipo conectado a una red. Así como el cartero necesita calle y número para entregar un paquete, la red necesita la dirección IP para saber a qué equipo mandarle la información."
+      mejor: b
+      retro: "Las dos respuestas son correctas. La A quedó escrita para alguien que ya sabe de redes, porque nadie le dijo quién iba a leerla. La B dice para quién es, pide una comparación y pone un límite; por eso llega con palabras que tu grupo ya conoce."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        **Enseña un ejemplo.** Si ya tienes un reactivo, un aviso o un ejercicio como te gusta, pégalo y pide «hazme tres más con este estilo». Un ejemplo le dice a la IA cosas que cuesta describir: el largo, el tono, la dificultad. Antes de pegarlo, revisa que no traiga datos de nadie.
+
+        **Conversa.** La primera respuesta es un punto de partida. Dile qué cambiar, como se lo dirías a un colega: «Hazlo más corto». «El segundo ejercicio está muy fácil, súbele». «Cambia el ejemplo del futbol por uno de un taller mecánico». Dentro de una misma conversación la IA toma en cuenta lo que ya se dijo, así que cada ajuste parte de lo anterior.
+
+        También puedes pedirle que te pregunte a ti: «Antes de escribir, hazme las preguntas que necesites».
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Si la primera respuesta no te convence, puedes pedirle a la IA en el mismo chat que la ajuste."
+          verdadera: true
+          retro: "Dentro de la conversación toma en cuenta lo anterior. Le dices qué cambiar y trabaja sobre lo que ya había, sin que tengas que repetir todo."
+        - afirmacion: "Escribirle «eres especialista en Contabilidad» garantiza que sus datos sean correctos."
+          verdadera: false
+          retro: "El rol cambia el tono y el nivel de la respuesta, pero no garantiza que sea exacta. Sigue siendo texto generado: los datos y las cuentas se comprueban."
+        - afirmacion: "Un ejemplo de lo que quieres le sirve a la IA para imitar el largo, el tono y la dificultad."
+          verdadera: true
+          retro: "Hay cosas más fáciles de mostrar que de explicar. Con un reactivo tuyo a la vista, la IA tiene un modelo que seguir."
+        - afirmacion: "Como el ejemplo es solo para que la IA vea el estilo, puedes pegar un examen ya calificado con el nombre del alumno."
+          verdadera: false
+          retro: "Para qué lo pegas no cambia lo que sale de tu computadora. Usa el examen en blanco o borra el nombre, la matrícula y la calificación antes."
+        - afirmacion: "Si olvidas decir para quién es el texto, la IA siempre te lo pregunta antes de contestar."
+          verdadera: false
+          retro: "Lo usual es que conteste de una vez, para un lector cualquiera. Si quieres que te pregunte antes de escribir, pídeselo."
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Pediste un aviso para tu grupo de Administración sobre el cambio de fecha de entrega del proyecto. La IA te dio tres párrafos muy formales con la fecha y la hora correctas, y tú lo quieres para el chat del grupo. ¿Qué le escribes después?"
+      opciones:
+        - texto: "«Déjalo en tres renglones, con tono cordial, como mensaje para el chat del grupo. Conserva la fecha y la hora.»"
+          correcta: true
+          retro: "Dices qué cambia (el largo y el tono), para qué medio es y qué se queda igual. La IA no tiene que adivinar nada."
+        - texto: "«Hazlo mejor.»"
+          correcta: false
+          retro: "«Mejor» puede ser más largo, más formal o más detallado. Sin decir qué cambiar, la IA elige por ti y puede alejarse de lo que querías."
+        - texto: "La misma instrucción del principio, sin cambiarle nada"
+          correcta: false
+          retro: "Puede salir otra redacción, pero nada le indica que la quieres corta y cordial. Si llega a quedar bien, será por suerte."
+        - texto: "«Agrégale una introducción y un cierre más formales.»"
+          correcta: false
+          retro: "Eso lo alarga y lo hace más formal, justo lo contrario de lo que necesitas para un mensaje al grupo."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Elige un reactivo o un ejercicio tuyo que te guste cómo quedó. Pégalo en una IA, sin datos de nadie, di para qué grupo es y pide tres más con ese estilo. Después haz al menos dos ajustes conversando. Revisa el que más te guste, úsalo en tu próxima clase y cuéntale al grupo qué le pediste cambiar: así ven que una primera respuesta se trabaja."

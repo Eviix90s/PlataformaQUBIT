@@ -1,0 +1,57 @@
+# Cierre del curso: lo que te llevas de los seis módulos, un repaso rápido de las ideas que se repitieron y el siguiente paso (tu plan de 30 días).
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si tuvieras que quedarte con una sola idea de todo el curso, ¿cuál sería?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Llegaste al final del curso. Esto es lo que te llevas:
+
+        - **Módulo 1:** qué es la IA generativa y por qué puede sonar segura y equivocarse.
+        - **Módulo 2:** sus límites, la honestidad académica, la privacidad y tu política de aula.
+        - **Módulo 3:** cómo escribir un prompt y afinarlo conversando.
+        - **Módulos 4 y 5:** planear, evaluar y preparar material, documentos, presentaciones e imágenes.
+        - **Módulo 6:** tu perfil con IA y tu plan de 30 días.
+
+        En todos se repitió la misma idea: la IA entrega un borrador; tú lo revisas, decides qué se usa y respondes por ello.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: Que una respuesta de la IA esté bien redactada indica que sus datos son correctos.
+          verdadera: false
+          retro: "Una redacción fluida no dice nada sobre el dato: la IA puede sonar igual de segura cuando se equivoca. Por eso un dato se comprueba en otra fuente antes de llevarlo a clase."
+        - afirmacion: "Antes de pegar un texto en un chat de IA conviene quitarle nombres, matrículas y calificaciones."
+          verdadera: true
+          retro: "Lo que escribes en el chat sale de tu equipo. Casi siempre puedes pedir lo mismo con datos inventados y aplicarlo después en tu propio archivo."
+        - afirmacion: "Un prompt con rol, tarea, contexto y formato suele darte un borrador más cercano a lo que necesitas que una instrucción de una línea."
+          verdadera: true
+          retro: "Con esos datos la IA tiene de dónde partir: para quién es, qué quieres y cómo lo quieres. Aun así es un borrador, y se ajusta conversando."
+        - afirmacion: "Si el examen lo generó la IA, la clave de respuestas ya no hace falta revisarla."
+          verdadera: false
+          retro: "La clave puede traer errores, igual que cualquier otra respuesta. Resolver los reactivos tú antes de aplicarlos sigue siendo tu parte."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        **El siguiente paso** es tu plan de 30 días. Empieza esta semana, con la tarea que escribiste en la lección anterior.
+
+        Las herramientas cambian seguido, y es probable que la pantalla que hoy conoces se vea distinta dentro de un tiempo. Lo que practicaste aquí (pedir con claridad, comparar, desconfiar a tiempo, verificar y cuidar los datos de tus alumnos) no depende de una herramienta en particular.
+
+        Puedes volver a cualquier lección cuando la necesites. Y cuéntale a alguien de tu academia qué te funcionó y qué no: comparar notas con un colega es otra forma de seguir aprendiendo.
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "¿Qué vas a hacer distinto en tu trabajo a partir de esta semana, y con qué colega vas a compartir lo que aprendiste?"
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Cierra el ciclo con tu grupo. En tu próxima clase cuéntales en un minuto qué aprendiste en este curso y cuáles son tus reglas de uso de IA para la materia. Después pregunta qué regla agregarían o cambiarían ellos y anota lo que digan: te sirve para afinar tu política el siguiente semestre."

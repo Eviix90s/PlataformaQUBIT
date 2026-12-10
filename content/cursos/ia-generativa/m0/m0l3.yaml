@@ -1,0 +1,85 @@
+# Recorrido por QUBIT, parte 2 de 2 (la parte 1 es m0l2): entre las dos usan cada tipo de actividad una vez.
+# Los datos de XP deben coincidir con lib/xp.ts.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si pudieras practicar sin miedo a equivocarte ni a descomponer nada, ¿qué te animarías a probar?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Esta es la segunda parte del recorrido por QUBIT. Ya sabes cómo está armada una lección y cómo ganas XP; ahora vas a probar las cinco actividades que faltan.
+
+        Empieza con un acertijo. Si te atoras, abre una pista.
+
+  - discriminant: acertijo
+    value:
+      id: ac1
+      enigma: "No se ve ni se toca, pero crece cada vez que aciertas. Cuando juntas suficiente, subes de nivel. ¿Qué es?"
+      respuestas: ["XP", "el XP", "experiencia", "la experiencia", "puntos de experiencia", "los puntos de experiencia"]
+      pistas:
+        - Lo ves en la píldora de arriba, junto a tu nivel.
+        - Se escribe con dos letras.
+      retro: Es el XP, tus puntos de experiencia. Cada actividad, lección y módulo completo te suma.
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Tu avance se guarda **en este navegador**: no necesitas crear una cuenta, entras como invitado. Si cambias de computadora o de navegador, o si borras los datos de navegación, empiezas de cero.
+
+        En **Perfil** puedes cambiar el tema y el tamaño del texto, apagar las animaciones y reiniciar tu progreso cuando quieras.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada parte de la pantalla con lo que te muestra.
+      pares:
+        - { izquierda: "La píldora de arriba", derecha: "Tu nivel y tu XP total" }
+        - { izquierda: "La barra de la lección", derecha: "Cuántas actividades llevas resueltas" }
+        - { izquierda: "Llévalo a tu aula", derecha: "Una idea para aplicar con tu grupo" }
+        - { izquierda: "Perfil", derecha: "Tema, tamaño del texto y animaciones" }
+      retro: Con estas cuatro piezas siempre sabes cómo vas y cómo ajustar la plataforma a tu gusto.
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Ahora prueba las otras dos prácticas simuladas que te presentamos en la lección anterior: la terminal y el comparador de instrucciones para la IA.
+
+  - discriminant: terminal
+    value:
+      id: te1
+      objetivo: "En el curso de Linux practicarás en una terminal como esta. Escribe pwd para ver en qué carpeta estás y después ls para ver qué hay dentro."
+      pasos:
+        - comando: pwd
+          salida: /home/docente
+          pista: Escribe pwd, tres letras en minúscula, y presiona Enter.
+        - comando: ls
+          salida: "cursos  notas.txt  planeaciones"
+          pista: Escribe ls (ele y ese, en minúscula) y presiona Enter.
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "¿Cuál de estas instrucciones le da a la IA lo que necesita para ayudarte de verdad?"
+      a:
+        prompt: Hazme un examen.
+        respuesta: "Claro, aquí tienes un examen:\n1. ¿Qué es la historia?\n2. Menciona tres colores primarios.\n3. ¿Cuánto es 7 × 8?"
+      b:
+        prompt: "Eres docente de Química en el TecNM. Escribe 2 preguntas de opción múltiple sobre enlaces químicos para alumnos de primer semestre y marca la respuesta correcta."
+        respuesta: "1. ¿Qué enlace se forma entre el sodio y el cloro?\na) Covalente  b) Iónico (correcta)  c) Metálico\n2. ¿Qué comparten los átomos en un enlace covalente?\na) Protones  b) Neutrones  c) Electrones (correcta)"
+      mejor: b
+      retro: "La opción B le dice a la IA quién eres, el tema, el nivel de tus alumnos y el formato. En el módulo 3 aprenderás a escribir instrucciones así."
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "¿Qué te gustaría lograr con este curso y cuánto tiempo a la semana puedes dedicarle?"
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Haz con tu grupo lo mismo que hiciste en la reflexión: al empezar un tema, pide que cada quien escriba en dos líneas qué quiere lograr y cuánto tiempo puede dedicarle a la semana. Con esas respuestas ajusta el ritmo y la carga de tareas."

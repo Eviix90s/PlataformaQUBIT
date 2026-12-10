@@ -1,0 +1,93 @@
+# Honestidad académica con IA: el problema es ocultar el uso, los detectores no son prueba, y conviene más diseñar tareas con proceso y pedir que se declare y se cite.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si un alumno te entrega un ensayo impecable y sospechas que lo escribió una IA, ¿qué es lo primero que haces?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Un alumno le pide a una IA un ensayo completo, le pone su nombre y lo entrega. ¿Es plagio? Hay quien dice que no, porque no copió a otra persona. El nombre importa menos que el fondo: presentó como propio un trabajo que no hizo, y eso falta a la honestidad académica.
+
+        Fíjate dónde está el problema. No está en haber abierto la herramienta, sino en usarla donde la actividad no lo permitía, o en callarlo cuando había que decirlo.
+
+        Por eso no todo uso es trampa. Pedirle a la IA que te explique un tema, que revise tu ortografía o que te proponga un esquema puede ser tan legítimo como consultar a un compañero, si la actividad lo permite y se dice.
+
+        Lo mismo va para ti: si preparaste material con IA, dilo. Es más fácil pedir que declaren el uso cuando tú haces lo mismo.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Usar una IA en una tarea es trampa en cualquier caso."
+          verdadera: false
+          retro: "Depende de dos cosas: si la actividad lo permitía y si se dijo. Usarla para entender un tema y declararlo no es lo mismo que entregar un texto ajeno con tu nombre."
+        - afirmacion: "Entregar como propio un texto que redactó una IA, sin decirlo, falta a la honestidad académica."
+          verdadera: true
+          retro: "Se presenta como propio un trabajo que no se hizo. Da igual que el texto venga de un compañero, de una página o de una IA."
+        - afirmacion: "Si un alumno usó IA para ordenar sus ideas, la actividad lo permitía y lo anotó al final, actuó con honestidad."
+          verdadera: true
+          retro: "Cumplió las dos condiciones: el uso estaba permitido y lo declaró. Tú sabes qué ayuda recibió y puedes evaluar lo que sí es suyo."
+        - afirmacion: Decirle a tu grupo cuándo preparaste material con IA te ayuda a pedirles que ellos también lo declaren.
+          verdadera: true
+          retro: "No es una obligación: es coherencia. Si tú lo dices, tu grupo ve cómo se declara y la regla deja de sentirse solo para ellos."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Cuando sospechas, lo primero que se antoja es un detector de IA. Piénsalo dos veces: **no son confiables** como prueba, y pegar ahí el trabajo de un alumno es mandar su texto a un tercero. Si lo usas, quita antes el nombre y cualquier dato que lo identifique.
+
+        OpenAI, creadora de ChatGPT, retiró en 2023 su propio detector por su baja exactitud. También advierte a los docentes que estos programas pueden marcar como «hecho con IA» un texto escrito por una persona.
+
+        Un falso positivo es acusar a alguien que sí hizo su trabajo.
+
+        Su resultado es, cuando mucho, una razón para platicar; no alcanza para sancionar. Quien sí te da información es el alumno: que te explique su texto y te enseñe sus notas o borradores. No tener borradores no prueba nada si no los pediste desde el principio. Si el caso avanza, sigue el procedimiento de tu institución.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Una alumna que suele escribir con dificultad te entrega un ensayo muy bien redactado y sospechas que lo hizo una IA. ¿Qué haces primero?"
+      opciones:
+        - texto: Platicas con ella y le pides que te explique sus ideas y te enseñe sus notas o borradores
+          correcta: true
+          retro: "La conversación te dice si entiende lo que entregó y cómo lo hizo. También le da a ella la oportunidad de mostrar que mejoró."
+        - texto: "La repruebas: un cambio así solo se explica con una IA"
+          correcta: false
+          retro: "Una mejora repentina es motivo para preguntar, no una prueba. Pudo pedir ayuda, corregir varias veces o esforzarse más; con solo la sospecha podrías sancionar a alguien que sí trabajó."
+        - texto: "Pegas el ensayo con su nombre en dos detectores y, si coinciden, la sancionas"
+          correcta: false
+          retro: "Mandarías su texto con su nombre a un tercero, y estos programas pueden marcar como IA textos escritos por personas. Dos resultados poco confiables no hacen una prueba."
+        - texto: Le pones la calificación y no dices nada para evitarte el problema
+          correcta: false
+          retro: "Si usó IA sin decirlo, no se entera de que eso importa; si no la usó, nadie le reconoce el avance. Una plática breve atiende las dos cosas."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Más que perseguir, conviene armar la tarea para que el proceso se vea:
+
+        - **Borradores y avances.** Pide el esquema, un primer borrador y la versión final.
+        - **Explicación oral.** Dos minutos por alumno o por equipo para defender su idea principal.
+        - **Declaración de uso.** Una nota al final: qué herramienta usaron, para qué y qué cambiaron después.
+
+        Para citar, el estilo APA ya tiene una forma de hacerlo. En la referencia de la herramienta, el autor es la empresa que la hizo; siguen la fecha, el nombre de la herramienta, una descripción entre corchetes y el enlace. Para citar un chat en particular el formato cambia un poco. APA también pide explicar en el texto cómo se usó. El formato se ha actualizado, así que consulta el vigente en apastyle.apa.org.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada situación con la práctica honesta que le corresponde.
+      pares:
+        - { izquierda: "Un equipo copia en su ensayo un párrafo tal como lo redactó la IA", derecha: "Lo marcan como cita y ponen la referencia en formato APA" }
+        - { izquierda: "Un alumno le pidió ideas a la IA para elegir el tema de su proyecto", derecha: "Escribe una nota al final: qué herramienta usó y para qué" }
+        - { izquierda: "Tú generaste con IA los ejercicios de una práctica", derecha: "Los revisas y le dices al grupo que te apoyaste en una IA" }
+        - { izquierda: "Un detector marca como «hecho con IA» el reporte de una alumna", derecha: "Platicas con ella antes de decidir cualquier cosa" }
+      retro: "Texto tomado tal cual se cita; ayuda recibida se declara; material tuyo hecho con IA se revisa y se dice; y una sospecha se platica antes de sancionar. En los cuatro casos la salida es la misma: que se sepa cómo se hizo el trabajo."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "En tu próxima tarea escrita agrega una línea a las instrucciones: «Al final, anota si usaste IA, cuál y para qué». Antes de encargarla, dile al grupo qué pasa si lo declaran y qué pasa si lo ocultan, y enséñales un ejemplo de nota hecho por ti."

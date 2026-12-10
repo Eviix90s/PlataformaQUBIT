@@ -1,0 +1,32 @@
+# Cursos gratuitos curados. Enlaces verificados (HTTP 200) el 2026-12-10.
+# idioma: es | en. categoria: ia | ciberseguridad | automatizacion | linux. enlace: https://
+- titulo: Introducción a las aplicaciones y agentes de inteligencia artificial en Azure
+  plataforma: Microsoft Learn
+  idioma: es
+  enlace: https://learn.microsoft.com/es-mx/training/paths/introduction-generative-ai/
+  categoria: ia
+- titulo: Introducción a los conceptos de seguridad, cumplimiento e identidad
+  plataforma: Microsoft Learn
+  idioma: es
+  enlace: https://learn.microsoft.com/es-mx/training/paths/describe-concepts-of-security-compliance-identity/
+  categoria: ciberseguridad
+- titulo: Introduction to Cybersecurity
+  plataforma: Cisco Networking Academy
+  idioma: en
+  enlace: https://www.netacad.com/courses/introduction-to-cybersecurity
+  categoria: ciberseguridad
+- titulo: Linux Unhatched
+  plataforma: Cisco Networking Academy
+  idioma: en
+  enlace: https://www.netacad.com/courses/linux-unhatched
+  categoria: linux
+- titulo: n8n Academy
+  plataforma: n8n
+  idioma: en
+  enlace: https://docs.n8n.io/courses/
+  categoria: automatizacion
+- titulo: Anthropic Academy
+  plataforma: Anthropic
+  idioma: en
+  enlace: https://anthropic.skilljar.com/
+  categoria: ia

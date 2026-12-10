@@ -1,0 +1,90 @@
+# Reto final del módulo 4: cuatro actividades que mezclan la planeación de clase, los reactivos y rúbricas, y el material didáctico, sin conceptos nuevos.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si mañana tuvieras que preparar una clase, un examen y un material de apoyo, ¿con cuál empezarías a probar lo de este módulo?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Este es el reto final del módulo 4. No hay nada nuevo: son cuatro actividades con lo que viste sobre planear una clase, generar reactivos y rúbricas, y preparar material.
+
+        Si alguna se te atora, lee la retroalimentación: te recuerda la idea que necesitas.
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "Vas a preparar un examen con ayuda de la IA. Ordena los pasos, del primero al último."
+      pasos:
+        - Ubicas en tu programa los temas que entran y lo que el alumno debe saber hacer
+        - "Escribes el prompt con esos temas, el nivel del grupo y cómo quieres los reactivos"
+        - Lees el borrador y descartas los reactivos de temas que no viste en clase
+        - Resuelves tú los reactivos que quedaron y corriges la clave
+        - Aplicas el examen
+      retro: "El programa va primero porque de ahí sale lo que pides. Descartas antes de resolver para no gastar tiempo en reactivos que no vas a usar, y la clave se corrige sobre los que quedaron. Nada llega al grupo sin que tú lo hayas resuelto."
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada situación con lo que te toca hacer.
+      pares:
+        - { izquierda: "La secuencia de clase incluye un subtema que no es de tu unidad", derecha: "Pides que lo quite y vuelves a compararla con tu programa" }
+        - { izquierda: "La clave marca la opción b, pero al resolver el reactivo te sale la c", derecha: "Revisas tu cuenta y, si se confirma, corriges la clave" }
+        - { izquierda: "Dos niveles de la rúbrica dicen casi lo mismo", derecha: "Reescribes los descriptores para que se distingan" }
+        - { izquierda: "Un alumno necesita las instrucciones de la práctica en pasos cortos", derecha: "Pides la adaptación describiendo la necesidad, sin datos de la persona" }
+      retro: "La secuencia se compara con el programa, la clave se resuelve, los descriptores se afinan y una adaptación se pide sin datos de nadie. En los cuatro casos la IA entrega el borrador y la revisión es tuya."
+
+  - discriminant: acertijo
+    value:
+      id: ac1
+      enigma: "Soy una opción incorrecta, pero no cualquiera: me parezco al error de quien todavía no domina el tema. Si nadie me elige, no sirvo. ¿Qué soy?"
+      respuestas:
+        - distractor
+        - un distractor
+        - el distractor
+        - distractores
+        - los distractores
+        - unos distractores
+        - es un distractor
+        - eres un distractor
+        - distractor creíble
+        - un distractor creíble
+        - el distractor creíble
+        - distractores creíbles
+        - los distractores creíbles
+        - buen distractor
+        - un buen distractor
+        - distractor de un reactivo
+        - un distractor de un reactivo
+        - el distractor de un reactivo
+        - distractora
+        - opción distractora
+        - una opción distractora
+      pistas:
+        - "Lo viste en la lección de exámenes: es una de las tres piezas de un reactivo."
+        - "Empieza con D. Su trabajo es distraer a quien no sabe la respuesta."
+      retro: "El distractor: la opción incorrecta de un reactivo. Cuando sale de un error típico es creíble, y además te deja ver qué está entendiendo mal tu grupo."
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Para pedir la secuencia de una clase conviene darle a la IA el tema, la competencia y el tiempo que dura la sesión."
+          verdadera: true
+          retro: "Con la competencia puede elegir actividades que apunten a lo que el alumno debe lograr, y con el tiempo, repartir los minutos. Sin esos datos suele armar la clase más común."
+        - afirmacion: Una rúbrica generada por IA ya trae los criterios y los puntos correctos para tu materia.
+          verdadera: false
+          retro: "Trae una propuesta. Los criterios se comparan con lo que pide tu programa y los puntos los decides tú, igual que la calificación."
+        - afirmacion: "Para adaptar un material basta con describir la necesidad; no hace falta decir de quién se trata ni su diagnóstico."
+          verdadera: true
+          retro: "«Pasos numerados y frases cortas» le dice a la IA todo lo que necesita. El nombre y el diagnóstico son datos personales y no cambian el resultado."
+        - afirmacion: "Si pides ejercicios en tres niveles, el nivel básico de la IA coincide con lo que tu grupo ya sabe hacer."
+          verdadera: false
+          retro: "La IA no conoce a tu grupo: su «básico» puede quedar arriba o abajo. Por eso resuelves los ejercicios y ajustas el nivel antes de repartirlos."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Arma tu primer paquete completo para un tema: la secuencia de la clase, cinco reactivos con la clave revisada y un material de apoyo. Úsalo con tu grupo y, al terminar, apunta cuánto tiempo te llevó revisar y qué tuviste que corregir. Ese apunte te dice en qué tareas te conviene apoyarte en la IA y en cuáles no."

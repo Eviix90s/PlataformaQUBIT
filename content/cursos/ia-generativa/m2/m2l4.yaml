@@ -1,0 +1,73 @@
+# Reto final del módulo 2: cuatro actividades que mezclan alucinaciones, honestidad académica, privacidad y política de aula, sin conceptos nuevos.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "De lo que viste en este módulo, ¿qué vas a hacer distinto la próxima vez que abras un chat de IA?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Este es el reto final del módulo 2. No hay nada nuevo: son cuatro actividades con lo que viste sobre alucinaciones, honestidad académica, privacidad y reglas para tu aula.
+
+        Si alguna se te atora, lee la retroalimentación: te recuerda la idea que necesitas.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Un colega te pasa la bibliografía que le dio una IA para la antología de la academia: cinco libros con autor, año y editorial. ¿Qué haces antes de incluirla?"
+      opciones:
+        - texto: Buscas cada libro y dejas solo los que encuentres y traten el tema
+          correcta: true
+          retro: "Una referencia generada puede tener todos sus datos y no existir. Solo al buscarla sabes si es real y si sirve para la antología."
+        - texto: "La incluyes: con autor, año y editorial se ve que los libros son reales"
+          correcta: false
+          retro: "Esos datos son la forma de una referencia, y la IA produce la forma aunque el libro no exista. Así se cuelan las alucinaciones."
+        - texto: Le pides a la misma IA que confirme que los cinco libros existen
+          correcta: false
+          retro: "Le preguntas a quien redactó la lista. Su confirmación es más texto generado; la comprobación está fuera del chat."
+        - texto: Pasas la lista por un detector de IA
+          correcta: false
+          retro: "Ya sabes que la hizo una IA, y un detector no dice si un libro existe. Además, sus resultados no son confiables."
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "El resultado de un detector de IA, por sí solo, no alcanza para sancionar a un alumno."
+          verdadera: true
+          retro: "Estos programas pueden marcar como IA un texto escrito por una persona. Sirve, cuando mucho, para decidir platicar con el alumno."
+        - afirmacion: "Si cambias los nombres por «Alumno 1» y «Alumno 2» pero dejas las matrículas, ya puedes pegar la lista en el chat."
+          verdadera: false
+          retro: "La matrícula identifica a cada alumno igual que su nombre. Se quita todo lo que permita saber de quién se trata."
+        - afirmacion: Tu regla de uso de IA puede ser distinta en un examen y en un proyecto del mismo grupo.
+          verdadera: true
+          retro: "El nivel se decide por actividad, según lo que quieres evaluar: sin ayuda en el examen, con apoyo declarado en el proyecto."
+        - afirmacion: Una cifra con decimales es más confiable que una redonda cuando la da una IA.
+          verdadera: false
+          retro: "Lo exacto suena a evidencia, pero la IA lo redacta con la misma facilidad. Las cifras muy precisas son de lo primero que conviene comprobar."
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "Vas a encargar un ensayo. Ordena lo que pasa, de principio a fin, cuando aplicas tu política de IA."
+      pasos:
+        - Decides qué nivel de uso de IA tendrá el ensayo
+        - Lo escribes en las instrucciones y lo explicas al grupo al encargarlo
+        - Los alumnos trabajan y anotan al final cómo usaron la IA
+        - Recibes los ensayos y lees cada nota de uso junto con el texto
+        - "Si algo no cuadra, platicas con el alumno antes de decidir"
+      retro: "La regla va antes del trabajo, no después: primero decides y avisas, luego ellos trabajan y declaran, y al final lees y, si hay dudas, platicas. Sancionar sin haber avisado la regla o sin escuchar al alumno es lo que este módulo busca evitar."
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "Una [[alucinación]] es un dato falso que la IA redacta con seguridad. Antes de usar un dato, pides la [[fuente]] y la abres. Y antes de pegar algo en el chat, quitas todo lo que [[identifique]] a tus alumnos."
+      opciones: ["alucinación", "fuente", "identifique", "invente", "calculadora"]
+      retro: "Tres ideas del módulo en tres palabras: las alucinaciones existen, la fuente se abre y los datos que identifican a tus alumnos no se pegan."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Dedica diez minutos de tu próxima clase a acordar con el grupo las reglas de uso de IA de tu materia: qué se verifica, qué se declara y qué datos no se comparten. Escríbelas en el pizarrón, pide que las copien y vuelve a ellas cada vez que encargues una actividad."

@@ -1,0 +1,80 @@
+# Qué es la IA generativa y cómo funciona (predice la siguiente palabra), para que el docente entienda por qué puede sonar segura y equivocarse.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Cuando una IA te contesta en segundos con un texto bien redactado, ¿de dónde crees que saca la respuesta?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Le escribes a un chat: «Explícame la ley de Ohm con un ejemplo de la vida diaria». En segundos tienes tres párrafos claros. Ese texto no estaba guardado en ningún lado: se generó en ese momento, para ti.
+
+        Eso es la **IA generativa**: programas que crean contenido nuevo a partir de una instrucción escrita en lenguaje común. Según la herramienta, el resultado puede ser texto, imágenes, audio o código.
+
+        No funciona como un buscador. Un buscador te lleva a páginas que ya existen; la IA generativa redacta una respuesta nueva cada vez. Algunas herramientas además buscan en internet y te muestran enlaces. Aun así, el texto lo redacta el modelo, y puede equivocarse al resumir lo que encontró.
+
+        Antes de ver cómo lo hace, revisa qué tanto de lo que has oído sobre ella es cierto.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: La IA generativa busca tu respuesta en una página de internet y te la copia.
+          verdadera: false
+          retro: "No copia y pega: redacta el texto en el momento, palabra por palabra, a partir de lo que aprendió en su entrenamiento. Por eso también puede redactar cosas que no son ciertas."
+        - afirmacion: Si le haces dos veces la misma pregunta, puede darte dos respuestas distintas.
+          verdadera: true
+          retro: "Sí. Cada respuesta se genera de nuevo, así que la redacción cambia, y a veces también el contenido. Es normal: por eso, cuando un dato importa, no te quedas con una sola respuesta."
+        - afirmacion: "Si la respuesta está bien redactada y suena segura, es correcta."
+          verdadera: false
+          retro: "Redactar bien y tener razón son cosas distintas. La IA escribe con el mismo tono seguro cuando acierta y cuando se equivoca; en esta lección verás por qué."
+        - afirmacion: Para usar una IA generativa necesitas saber programar.
+          verdadera: false
+          retro: "Le escribes como le escribirías a un colega, en español de todos los días. En este curso no vas a escribir una sola línea de código."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        ¿Cómo lo hace? El modelo detrás del chat se entrenó con una cantidad enorme de textos. No los usa como un archivo donde va a buscar la respuesta. Lo que le quedó de ese entrenamiento son **patrones**: qué palabras suelen ir juntas y en qué orden.
+
+        Cuando le escribes, hace una sola cosa, muchas veces: calcular qué palabra es más probable que siga. Pone esa palabra, vuelve a calcular y pone la siguiente. Así arma una oración, un párrafo y hasta un examen completo.
+
+        Se parece al teclado de tu celular cuando te sugiere la siguiente palabra, solo que con muchísimo más entrenamiento.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "El modelo lee tu instrucción y calcula qué [[palabra]] es más probable que siga. No va a un archivo a buscar la respuesta: se apoya en los [[patrones]] que aprendió de muchísimos [[textos]]."
+      opciones: ["palabra", "patrones", "textos", "página", "sentimientos"]
+      retro: "Esa es toda la mecánica: predecir la siguiente palabra con los patrones que aprendió de muchísimos textos. No siente nada, aunque su redacción a veces lo parezca."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Fíjate en lo que el modelo **no** hizo: no comprobó si lo que escribió es cierto. Elige palabras que suelen ir juntas, y muchas veces eso coincide con la verdad, porque aprendió de textos escritos por personas. Cuando no coincide, redacta el error con la misma seguridad que un dato correcto.
+
+        Por eso la IA no «sabe» como sabe una persona. Tampoco conoce a tu grupo, ni tu programa, ni lo que pasó ayer en tu clase. Tú sí.
+
+        Piensa en ella como un asistente que redacta muy rápido y necesita que alguien revise su trabajo. Ese alguien eres tú. En el módulo 2 verás cómo hacer esa revisión.
+
+        Y no solo escribe. Relaciona cada tipo de contenido con un uso en tu trabajo.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada tipo de contenido que genera la IA con un ejemplo de tu trabajo docente.
+      pares:
+        - { izquierda: "Texto", derecha: "El borrador de un aviso para tu grupo sobre la entrega del proyecto" }
+        - { izquierda: "Imagen", derecha: "Una ilustración para la portada de tu presentación de Administración" }
+        - { izquierda: "Audio", derecha: "La lectura en voz alta de las instrucciones de una práctica" }
+        - { izquierda: "Código", derecha: "Un programa corto de ejemplo para tu clase de Programación" }
+      retro: "La idea es la misma en los cuatro casos: tú escribes una instrucción y la herramienta genera el contenido. Y en los cuatro te toca revisar el resultado antes de usarlo."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "La próxima clase, pide a tu grupo que complete en voz alta: «En México, el 16 de septiembre se celebra…». Diles que la IA hace eso mismo, palabra por palabra, y pregunta: ¿qué pasaría si la continuación más común fuera un error? Con eso tienes cinco minutos de discusión sobre por qué lo que entrega una IA se revisa."

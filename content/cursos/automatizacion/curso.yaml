@@ -1,0 +1,40 @@
+id: automatizacion
+titulo: Automatización con IA
+lema: Haz más sin escribir código
+descripcion: Automatiza tareas repetitivas de tu trabajo docente con herramientas sin código y asistentes de IA.
+estado: pronto
+objetivos:
+  - Identificar qué tareas conviene automatizar y cuánto tiempo ahorran.
+  - Conectar aplicaciones con herramientas sin código como Zapier, Make o Power Automate.
+  - Diseñar y presentar tu primer flujo automatizado.
+modulos:
+  - id: m1
+    num: M1
+    titulo: "¿Qué es automatizar y cuánto tiempo te puede ahorrar?"
+    descripcion: Qué significa automatizar y cómo calcular el tiempo que recuperas.
+    lecciones: []
+  - id: m2
+    num: M2
+    titulo: Herramientas No-Code
+    descripcion: Un recorrido por Zapier, Make y Power Automate y sus diferencias.
+    lecciones: []
+  - id: m3
+    num: M3
+    titulo: Automatiza tu productividad personal
+    descripcion: Flujos para tu correo, tus recordatorios y tus archivos en Drive.
+    lecciones: []
+  - id: m4
+    num: M4
+    titulo: Automatización para el aula
+    descripcion: Formularios, reportes y seguimiento de alumnos sin trabajo manual.
+    lecciones: []
+  - id: m5
+    num: M5
+    titulo: "IA + Automatización: el combo poderoso"
+    descripcion: Cómo incluir ChatGPT o Claude dentro de tus flujos automáticos.
+    lecciones: []
+  - id: m6
+    num: M6
+    titulo: Tu primer flujo real
+    descripcion: Diseña y presenta tu propia automatización de principio a fin.
+    lecciones: []

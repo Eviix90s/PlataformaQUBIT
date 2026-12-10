@@ -1,0 +1,104 @@
+# Panorama de las cinco herramientas del curso: se elige por dónde trabaja el docente, con cuidado de privacidad y el hábito de comparar dos IAs.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si un colega te dice «yo uso ChatGPT» y otra te dice «yo prefiero Gemini», ¿crees que están usando cosas muy distintas?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Hay muchas IAs generativas. En este curso vas a ubicar cinco:
+
+        - **Copilot**, de Microsoft: puede aparecer dentro de Word, Excel, PowerPoint y Teams.
+        - **Gemini**, de Google: puede estar integrado en Gmail, Documentos y Drive.
+        - **ChatGPT**, de OpenAI: de uso general, un buen primer contacto.
+        - **Claude**, de Anthropic: te lo sugerimos para documentos largos y para cuidar la redacción.
+        - **DeepSeek**, de una empresa china del mismo nombre: otra opción de uso general, que pide cuidado extra con la privacidad.
+
+        Las cinco funcionan con la idea que viste en la lección anterior: escribes una instrucción y el modelo genera una respuesta. Cambian la pantalla, el estilo y los programas con los que se conectan. Lo que aprendas con una te sirve en las demás.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada herramienta con la situación en la que más te conviene.
+      pares:
+        - { izquierda: "Copilot", derecha: "Tu academia arma todo en Word, Excel y Teams" }
+        - { izquierda: "Gemini", derecha: "Tu escuela trabaja con Gmail, Documentos y Drive" }
+        - { izquierda: "ChatGPT", derecha: "Quieres un primer contacto de uso general" }
+        - { izquierda: "Claude", derecha: "Vas a trabajar con un documento largo y cuidar la redacción" }
+        - { izquierda: "DeepSeek", derecha: "Quieres probar una opción más y ya revisaste que tu consulta no lleva datos de nadie" }
+      retro: "Ninguna es la mejor para todo. Copilot y Gemini te ahorran pasos cuando ya vienen en los programas que usas; ChatGPT y Claude se abren aparte; con DeepSeek, la privacidad va primero."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        La pregunta útil no es cuál es la mejor, porque eso cambia seguido. La pregunta es **dónde trabajas tú**.
+
+        Si tus planeaciones están en Word y tus juntas de academia son por Teams, con Copilot no tienes que copiar y pegar entre ventanas. Si tu escuela vive en Gmail y Drive, lo mismo pasa con Gemini. Con menos pasos es más probable que sí lo uses.
+
+        Que Copilot o Gemini aparezcan dentro de tus programas depende de la cuenta que tenga tu institución. Si no los ves, pregunta en tu área de sistemas; mientras tanto, Gemini y Copilot también se pueden usar desde su propia página.
+
+        ChatGPT y Claude se usan desde su propia página o aplicación. Sirven con cualquier materia y no dependen de la cuenta de tu escuela.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Tu escuela trabaja con Gmail, Documentos y Drive, y tu cuenta institucional ya incluye IA. Quieres ayuda para redactar un aviso sin salir de tu correo. ¿Con cuál te conviene empezar?"
+      opciones:
+        - texto: Gemini
+          correcta: true
+          retro: "Es la de Google y está integrada en Gmail y Documentos: redactas el aviso ahí mismo, sin cambiar de ventana."
+        - texto: Copilot
+          correcta: false
+          retro: "Copilot es de Microsoft y puede aparecer en Word, Excel, PowerPoint y Teams. En una escuela que trabaja con Google tendrías que salir de tu correo."
+        - texto: ChatGPT
+          correcta: false
+          retro: "Te ayudaría a redactar el aviso, pero en otra ventana: tendrías que copiar y pegar. El caso pide no salir del correo."
+        - texto: DeepSeek
+          correcta: false
+          retro: "También tendrías que salir del correo, y con DeepSeek hay que cuidar más la privacidad. Enseguida verás por qué."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Antes de escribirle a cualquier IA, recuerda que lo que tecleas sale de tu computadora y llega a los servidores de una empresa. Cada una tiene su política sobre qué guarda y para qué lo usa.
+
+        Con **DeepSeek** hay un dato que conviene conocer. Su política de privacidad dice que recopila lo que escribes y los archivos que subes, y que procesa y guarda los datos personales en la República Popular China. Eso no la vuelve inservible. Sí te obliga a pensar qué le escribes.
+
+        La regla vale para las cinco: **nada de nombres, matrículas, calificaciones ni datos de salud de tus alumnos**. Si necesitas un ejemplo, inventa los datos.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: Lo que aprendas a hacer en ChatGPT te sirve también en Claude o en Gemini.
+          verdadera: true
+          retro: "Todas funcionan con la misma idea: instrucción y respuesta. Cambia la pantalla, no la forma de trabajar."
+        - afirmacion: Hay una IA que es la mejor para todas las tareas.
+          verdadera: false
+          retro: "Depende de la tarea y de los programas que ya usas. Además las herramientas cambian seguido: la que hoy te gusta más puede no serlo el próximo semestre."
+        - afirmacion: "Si solo quieres probar DeepSeek, no hay problema en pegarle la lista de tu grupo con calificaciones."
+          verdadera: false
+          retro: "Que sea solo una prueba no cambia nada. Su política dice que recopila lo que escribes y guarda los datos en China. Y la regla es para cualquier IA: los datos de tus alumnos no se pegan."
+        - afirmacion: "Copilot te conviene sobre todo si trabajas en Word, Excel, PowerPoint y Teams."
+          verdadera: true
+          retro: "Es de Microsoft y puede aparecer dentro de esos programas, según la cuenta que tengas; cuando está, no tienes que cambiar de ventana."
+
+  - discriminant: texto
+    value:
+      id: t4
+      markdown: |
+        Este curso tiene un hábito que vas a repetir en las prácticas: **hacer la misma tarea en dos IAs y comparar**.
+
+        Escribes la misma instrucción en las dos, lees ambas respuestas y te preguntas: ¿cuál entendió mejor lo que pedí?, ¿cuál tendría que corregir menos?
+
+        Comparar te deja dos cosas. Si las respuestas se contradicen, ya sabes que hay algo que verificar. Y aprendes a trabajar con la IA en general, no con una marca. Las herramientas van a cambiar; el hábito de comparar te va a seguir sirviendo.
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Elige una tarea pequeña de esta semana, por ejemplo redactar las instrucciones de una práctica de laboratorio. Escribe la misma instrucción en dos IAs y proyecta las dos respuestas en clase sin decir cuál es cuál. Pide al grupo que vote cuál usaría y que explique por qué. Usa datos inventados, nunca los de tus alumnos."

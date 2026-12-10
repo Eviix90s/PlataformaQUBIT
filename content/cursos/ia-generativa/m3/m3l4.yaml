@@ -1,0 +1,85 @@
+# Reto final del módulo 3: cuatro actividades que mezclan las partes del prompt, los ejemplos, el ajuste conversando y la comparación en dos IAs, sin conceptos nuevos.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si un colega te pide un solo consejo para escribirle mejor a la IA, ¿cuál le darías?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Este es el reto final del módulo 3. No hay nada nuevo: son cuatro actividades con lo que viste sobre las partes de un prompt, los ejemplos, los ajustes y la comparación en dos IAs.
+
+        Si alguna se te atora, lee la retroalimentación: te recuerda la idea que necesitas.
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "Necesitas el orden del día para la junta de academia del jueves. ¿Cuál instrucción te da un borrador que casi puedes mandar?"
+      a:
+        prompt: Escribe un orden del día para una junta.
+        respuesta: "Orden del día\n1. Bienvenida\n2. Lectura del acta anterior\n3. Asuntos generales\n4. Cierre"
+      b:
+        prompt: "Actúa como secretario de una academia de ingeniería. Redacta el orden del día de una junta de una hora con tres temas: avance de programas, fechas de exámenes y propuestas de proyectos integradores. Es para docentes que ya conocen los temas. Entrégalo como lista numerada con los minutos de cada punto."
+        respuesta: "Orden del día (60 min)\n1. Avance de programas por materia: 20 min\n2. Fechas de exámenes del periodo: 15 min\n3. Propuestas de proyectos integradores: 20 min\n4. Acuerdos y cierre: 5 min"
+      mejor: b
+      retro: "La B trae las cuatro partes: rol (secretario de academia), tarea (el orden del día con tres temas), contexto (una hora, docentes que ya conocen los temas) y formato (lista con minutos). La A sirve para cualquier junta, y por eso no sirve todavía para la tuya."
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada situación con lo que te conviene hacer.
+      pares:
+        - { izquierda: "La explicación salió con palabras demasiado técnicas para tu grupo", derecha: "Dices para quién es: qué semestre y qué saben del tema" }
+        - { izquierda: "Quieres reactivos nuevos que se parezcan a los que ya usas", derecha: "Pegas uno tuyo como ejemplo, sin datos de nadie" }
+        - { izquierda: "Te llegó un texto corrido y lo querías en tabla", derecha: "Agregas el formato a tu instrucción" }
+        - { izquierda: "Todo va bien, pero dos ejercicios quedaron muy fáciles", derecha: "Pides en el mismo chat que suba la dificultad de esos dos y deje lo demás igual" }
+      retro: "A cada problema le falta una pieza distinta: contexto cuando el nivel no es el de tu grupo, un ejemplo cuando buscas un estilo, formato cuando la entrega no te acomoda y un ajuste concreto cuando casi todo ya quedó."
+
+  - discriminant: acertijo
+    value:
+      id: ac1
+      enigma: "Soy lo que le escribes a la IA para pedirle algo. Si me dejas en tres palabras, ella adivina el resto; si me armas con rol, tarea, contexto y formato, te entiende mejor. ¿Cómo me llaman?"
+      respuestas:
+        - prompt
+        - el prompt
+        - un prompt
+        - prompts
+        - los prompts
+        - promt
+        - el promt
+        - un promt
+        - prompting
+        - el prompting
+        - instrucción
+        - la instrucción
+        - una instrucción
+        - instrucciones
+        - las instrucciones
+        - indicación
+        - la indicación
+        - una indicación
+        - indicaciones
+        - las indicaciones
+        - petición
+        - la petición
+        - una petición
+        - peticiones
+        - las peticiones
+      pistas:
+        - "Es una palabra en inglés; el título de este módulo trae una de su misma familia."
+        - "Empieza con P; en español también puedes decirle instrucción."
+      retro: "El prompt: la instrucción que le escribes a la IA. Como no conoce a tu grupo ni tu materia, todo lo que no le digas lo llena con lo más común."
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "Un prompt claro dice la [[tarea]] con un verbo, da el [[contexto]] de tu grupo y pide un [[formato]]. La primera respuesta se [[ajusta]] en el mismo chat, y el mismo prompt se prueba en [[dos]] IAs para comparar."
+      opciones: ["tarea", "contexto", "formato", "ajusta", "dos", "acepta", "matrícula"]
+      retro: "Tarea, contexto y formato son lo que la IA no puede adivinar. La primera respuesta se ajusta, no se acepta tal cual, y comparar en dos IAs te dice si hay algo que verificar. La matrícula no va en ningún prompt."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Escribe en el pizarrón una instrucción vaga de tu materia, por ejemplo «explícame el tema 3», y pide al grupo que la complete entre todos: qué se pide exactamente, para quién y en qué formato. Sirve para pedirle algo a una IA y también para que te escriban dudas más claras a ti."

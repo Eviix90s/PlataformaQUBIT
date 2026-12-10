@@ -1,0 +1,93 @@
+# Exámenes y rúbricas con IA: reactivos de opción múltiple con distractores creíbles, rúbricas con criterios, niveles y descriptores, y la clave de respuestas que siempre se revisa.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Te ha tocado descubrir un error en la clave de un examen cuando ya lo estabas calificando?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Un reactivo de opción múltiple tiene tres piezas: la **base** (la pregunta o el planteamiento), la **respuesta correcta** y los **distractores**, que son las opciones incorrectas.
+
+        Un distractor sirve cuando es creíble: se parece a lo que contestaría un alumno que todavía no domina el tema. Si nadie lo elegiría, el reactivo se contesta por descarte.
+
+        Las guías para redactar reactivos recomiendan, entre otras cosas:
+
+        - que solo una opción sea correcta;
+        - que los distractores salgan de errores típicos de los alumnos;
+        - que las opciones tengan un largo parecido;
+        - evitar «todas las anteriores».
+
+        Son buenas prácticas, no un reglamento. La IA redacta reactivos rápido, pero no adivina que los quieres así: hay que pedírselo.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "«Actúa como docente de Física. Redacta cuatro reactivos de opción múltiple sobre la ley de Ohm para alumnos de segundo semestre. Cada reactivo lleva [[una sola]] respuesta correcta y tres [[distractores]] creíbles, basados en [[errores típicos]] de los alumnos. No uses la opción “[[todas las anteriores]]”. Pon la [[clave]] al final, con el procedimiento.»"
+      opciones: ["una sola", "distractores", "errores típicos", "todas las anteriores", "clave", "varias", "aciertos típicos"]
+      retro: "Una sola correcta, tres distractores creíbles y la clave con procedimiento, para que puedas revisar cada cuenta. Los distractores salen de errores, no de aciertos: imitan lo que contesta quien aún no domina el tema. Y con «varias» respuestas correctas el reactivo deja de tener una clave."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        La IA también se equivoca al marcar la respuesta correcta. Puede fallar en una cuenta, señalar una opción que no es o dejar dos opciones defendibles. Por eso la clave **se revisa siempre**: resuelve tú cada reactivo sin verla y después compara.
+
+        Revisa además:
+
+        - que cada reactivo sea de un tema de tu programa que sí viste en clase;
+        - que el nivel sea el de tu grupo;
+        - que ningún distractor sea también correcto.
+
+        Un ejemplo: «Un resistor de 6 Ω se conecta a una batería de 12 V. ¿Qué corriente circula?». Opciones: a) 0.5 A, b) 2 A, c) 18 A, d) 72 A. La correcta es b, porque I = V/R = 12/6. Los distractores vienen de tres errores típicos: dividir al revés, sumar y multiplicar.
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "Necesitas reactivos de la ley de Ohm para tu examen parcial. ¿Cuál instrucción te da un borrador que podrías usar después de revisarlo?"
+      a:
+        prompt: Haz 2 preguntas de opción múltiple de la ley de Ohm.
+        respuesta: "1. ¿Qué magnitudes relaciona la ley de Ohm?\na) Voltaje, corriente y resistencia\nb) Masa y volumen\nc) El color y el largo del cable\nd) Todas las anteriores\n2. ¿En qué unidad se mide la resistencia eléctrica?\na) Ohm  b) Litro  c) Kilómetro  d) Ohmio\nClave: 1-a, 2-a"
+      b:
+        prompt: "Actúa como docente de Física en ingeniería. Redacta 2 reactivos de opción múltiple sobre la ley de Ohm para segundo semestre, en los que el alumno calcule y no solo recuerde. Una sola respuesta correcta y tres distractores basados en errores típicos. Sin «todas las anteriores». Pon la clave al final, con el procedimiento."
+        respuesta: "1. Un resistor de 8 Ω se conecta a 24 V. ¿Qué corriente circula?\na) 3 A  b) 0.33 A  c) 32 A  d) 192 A\n2. Por un resistor circulan 2 A cuando se le aplican 10 V. ¿Cuánto vale su resistencia?\na) 20 Ω  b) 0.2 Ω  c) 5 Ω  d) 12 Ω\nClave: 1-a, porque I = V/R = 24/8 = 3 A. 2-c, porque R = V/I = 10/2 = 5 Ω."
+      mejor: b
+      retro: "La B pide calcular, una sola correcta, distractores de errores típicos y la clave con procedimiento; así puedes seguir cada cuenta. En la A, sin esas indicaciones, salieron distractores que nadie elegiría, un «todas las anteriores» y, en la pregunta 2, dos opciones correctas: ohm y ohmio son la misma unidad. Aun con la B, resuelve tú los reactivos antes de imprimir el examen."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Una **rúbrica** es una tabla con tres piezas:
+
+        - **Criterios:** los aspectos del trabajo que vas a evaluar.
+        - **Niveles de desempeño:** los grados de logro; por ejemplo, excelente, suficiente e insuficiente.
+        - **Descriptores:** lo que se observa en el trabajo en cada nivel de cada criterio.
+
+        Los descriptores son lo más tardado de escribir, y ahí un borrador ayuda. Pídelo con tus criterios: «Redacta una rúbrica para un reporte de práctica de laboratorio con cuatro criterios (procedimiento, datos, análisis y conclusiones) y tres niveles. Describe lo que se observa en cada nivel».
+
+        Después revísala: que los criterios evalúen lo que pide tu programa, que dos niveles no digan lo mismo y que los puntos sean los que tú decidiste. Si tu academia ya tiene un formato, se respeta. La calificación la pones tú.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Si la IA entrega la clave junto con los reactivos, ya no hace falta resolverlos."
+          verdadera: false
+          retro: "La IA puede fallar en una cuenta o marcar una opción que no es. Resolver tú cada reactivo, sin ver la clave, es la forma de encontrar el error antes que tus alumnos."
+        - afirmacion: Un buen distractor se parece al error que cometería un alumno que aún no domina el tema.
+          verdadera: true
+          retro: "Por eso es creíble. Además, cuando revisas qué distractor eligió cada quien, te enteras de qué error está cometiendo tu grupo."
+        - afirmacion: "En una rúbrica, los descriptores dicen qué se observa en cada nivel de cada criterio."
+          verdadera: true
+          retro: "Son los que vuelven útil la tabla: el alumno sabe qué se espera y tú calificas con la misma vara todos los trabajos."
+        - afirmacion: "Para ahorrar tiempo, puedes pegar en el chat los exámenes contestados, con nombre, y pedirle a la IA que los califique."
+          verdadera: false
+          retro: "Un examen contestado con nombre es un dato personal de tu alumno y no se pega, como viste en el módulo 2. Y la calificación la pones tú: la IA te ayuda a preparar el instrumento, no a decidir la nota."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Para tu próximo examen, pide cinco reactivos en dos IAs con el prompt de esta lección adaptado a tu tema. Resuélvelos sin ver la clave, corrige lo necesario y quédate con los tres mejores. Después de aplicarlo, cuenta cuántos alumnos eligieron cada distractor, sin anotar nombres: el más elegido te dice qué error repasar la siguiente clase."

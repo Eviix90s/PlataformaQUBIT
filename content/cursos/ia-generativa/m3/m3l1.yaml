@@ -1,0 +1,82 @@
+# Las partes de un prompt (rol, tarea, contexto, formato y restricciones) como lista de apoyo, con un ejemplo de Probabilidad y Estadística armado pieza por pieza.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Te ha pasado que le pides algo a la IA y te contesta algo tan general que no te sirve para tu clase?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Le escribes a la IA «Hazme ejercicios de estadística» y te devuelve una lista de libro de texto: unos muy fáciles, otros de temas que no has visto. La IA no falló; le faltó información. No conoce a tu grupo ni tu programa, así que llena los huecos con lo más común.
+
+        A la instrucción que le escribes se le llama **prompt**. Una forma útil de armarlo es pensar en cuatro partes:
+
+        - **Rol:** desde qué papel quieres que te conteste.
+        - **Tarea:** qué quieres que haga, con un verbo claro.
+        - **Contexto:** para quién es y en qué situación.
+        - **Formato:** cómo quieres recibir la respuesta.
+
+        No es una fórmula oficial. Es una lista para no olvidar lo que la IA no puede adivinar.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: "Estos fragmentos son de un prompt para una clase de Programación. Relaciona cada uno con la parte que le corresponde."
+      pares:
+        - { izquierda: "«Actúa como docente de Programación que da clase a principiantes.»", derecha: "Rol" }
+        - { izquierda: "«Escribe una explicación de qué es un ciclo.»", derecha: "Tarea" }
+        - { izquierda: "«Mis alumnos son de primer semestre y nunca han programado.»", derecha: "Contexto" }
+        - { izquierda: "«Entrégala en una tabla de dos columnas: idea y ejemplo.»", derecha: "Formato" }
+      retro: "El rol dice desde dónde contesta, la tarea qué hace, el contexto para quién y el formato cómo lo entrega. Si quitas cualquiera de las cuatro, la IA decide esa parte por ti, y suele irse por lo más común."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Vamos a armar uno, pieza por pieza, para Probabilidad y Estadística:
+
+        - **Rol:** «Actúa como docente de Probabilidad y Estadística en una carrera de ingeniería.»
+        - **Tarea:** «Redacta tres ejercicios sobre media, mediana y moda.»
+        - **Contexto:** «Son para alumnos de segundo semestre que ya vieron el tema, pero confunden cuándo conviene cada medida.»
+        - **Formato:** «Numera los ejercicios y pon las respuestas al final, en una lista aparte.»
+
+        A veces conviene una quinta pieza, las **restricciones**: lo que no quieres o el límite que pones. Por ejemplo: «No pongas más de ocho datos por ejercicio».
+
+        Cada pieza le quita a la IA una decisión que habría tomado a ciegas. Y fíjate en que el prompt no lleva nombres ni datos de nadie: describes a tu grupo en general, como quedó en el módulo 2.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "Una plantilla para empezar. [[Rol]]: «Actúa como…». [[Tarea]]: «Necesito que…». [[Contexto]]: «Es para…». [[Formato]]: «Entrégalo en…». [[Restricciones]]: «No incluyas…»."
+      opciones: ["Rol", "Tarea", "Contexto", "Formato", "Restricciones", "Saludo", "Fuente"]
+      retro: "Cada arranque de frase te lleva a una parte: «actúa como» al rol, «necesito que» a la tarea, «es para» al contexto, «entrégalo en» al formato y «no incluyas» a las restricciones. Un saludo no estorba, pero no le dice a la IA qué hacer; y la fuente se la pides después y la abres, para verificar."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        No todo prompt necesita todas las piezas. Para una duda rápida basta con la tarea. Entre más cerca de tu grupo vaya a quedar lo que pides, más te conviene dar contexto y formato.
+
+        Un prompt bien armado tampoco te quita la revisión. Mejora el borrador, pero las cuentas y las respuestas de los ejercicios se siguen comprobando, como viste en el módulo 2.
+
+        Compara ahora dos instrucciones para la misma clase.
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "Quieres ejercicios para tu clase de Probabilidad y Estadística. ¿Cuál de estas instrucciones te da un borrador más cercano a lo que tu grupo necesita?"
+      a:
+        prompt: Hazme ejercicios de estadística.
+        respuesta: "Claro, aquí tienes algunos ejercicios:\n1. Calcula la media de 2, 4, 6 y 8.\n2. Si lanzas una moneda 10 veces, ¿cuál es la probabilidad de obtener 3 águilas?\n3. Explica qué es la desviación estándar."
+      b:
+        prompt: "Actúa como docente de Probabilidad y Estadística en ingeniería. Redacta dos ejercicios sobre media, mediana y moda para alumnos de segundo semestre que confunden cuándo conviene cada medida. Numera los ejercicios y pon las respuestas al final. No pongas más de ocho datos por ejercicio."
+        respuesta: "1. Cinco operadores armaron 12, 14, 14, 15 y 45 piezas en un turno. ¿Qué describe mejor a un operador típico: la media o la mediana? ¿Por qué?\n2. Una máquina tuvo 2, 3, 3, 3 y 4 paros por día en una semana. ¿Cuál es la moda y qué le dice al supervisor?\n\nRespuestas:\n1. La mediana (14). La media es 20 porque el 45 la jala hacia arriba.\n2. La moda es 3: es el número de paros más frecuente."
+      mejor: b
+      retro: "La B dice desde qué papel contestar, qué hacer y cuánto, para quién es y cómo entregarlo. Por eso sus ejercicios van a la confusión de tu grupo. La A no contestó mal: sin más información eligió lo más común y mezcló temas que quizá no has visto. Aun con la B, revisa las cuentas antes de repartir los ejercicios."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Toma una instrucción que ya le hayas escrito a una IA, o la que usarías para tu próxima clase, y reescríbela con rol, tarea, contexto y formato. Pide las dos versiones y lleva ambas respuestas al salón: en cinco minutos tu grupo ve cómo cambia el resultado cuando la instrucción es clara."

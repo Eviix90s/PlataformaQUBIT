@@ -1,0 +1,40 @@
+id: ciberseguridad
+titulo: Ciberseguridad
+lema: Protégete en el mundo digital
+descripcion: Aprende a reconocer riesgos y a proteger tus cuentas, tus archivos y tus dispositivos como docente.
+estado: pronto
+objetivos:
+  - Identificar los riesgos digitales más comunes en el entorno académico.
+  - Crear contraseñas seguras y activar la verificación en dos pasos.
+  - Reconocer correos y mensajes de phishing.
+modulos:
+  - id: m1
+    num: M1
+    titulo: "¿Qué tan vulnerable eres?"
+    descripcion: Casos reales de ataques a docentes y cómo identificar tu nivel de riesgo.
+    lecciones: []
+  - id: m2
+    num: M2
+    titulo: Seguridad en el entorno académico
+    descripcion: Buenas prácticas para el correo institucional, los archivos y los proyectos.
+    lecciones: []
+  - id: m3
+    num: M3
+    titulo: Contraseñas y cuentas seguras + 2FA
+    descripcion: Cómo crear contraseñas fuertes y activar la verificación en dos pasos, paso a paso.
+    lecciones: []
+  - id: m4
+    num: M4
+    titulo: Phishing y engaños digitales
+    descripcion: Practica con simulaciones para detectar correos y mensajes fraudulentos.
+    lecciones: []
+  - id: m5
+    num: M5
+    titulo: Tu huella digital y privacidad en redes
+    descripcion: Qué información dejas en línea y cómo controlar quién puede verla.
+    lecciones: []
+  - id: m6
+    num: M6
+    titulo: WiFi, dispositivos y buenas prácticas en el celular
+    descripcion: Cómo usar redes públicas y proteger tu celular y tu computadora.
+    lecciones: []

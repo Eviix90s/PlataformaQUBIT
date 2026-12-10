@@ -1,0 +1,73 @@
+# Plan de acción de 30 días: una tarea, una herramienta, medir el tiempo antes y después para la propia reflexión, revisar y ajustar.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Te ha pasado que sales de un curso con ganas de cambiar todo y un mes después sigues trabajando igual?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Este curso te dejó muchas ideas. Para que alguna se quede en tu trabajo, te proponemos un plan corto: **30 días, una tarea y una herramienta**.
+
+        **Una tarea.** Elige algo que hagas cada semana, para tener con qué comparar: los ejercicios de repaso, el aviso semanal al grupo, la planeación de una sesión. Que cumpla tres condiciones: se puede hacer sin datos personales, sabes revisar el resultado y la decisión final sigue siendo tuya. Puede ser la tarea repetitiva que pensaste en la bienvenida, o salir de lo que anotaste en la lección anterior.
+
+        **Una herramienta.** Usa la que ya probaste en el curso. Si cambias de IA cada semana, es difícil saber si la diferencia vino de la herramienta, del prompt o de la práctica.
+
+        Treinta días alcanzan para repetir la tarea unas cuatro veces.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "Para mi plan elijo una sola [[tarea]] de las que hago cada semana y la trabajo siempre con la misma [[herramienta]] de IA. Tiene que ser algo que pueda hacer sin datos [[personales]] y cuyo resultado yo sepa [[revisar]]."
+      opciones: ["tarea", "herramienta", "personales", "revisar", "materia", "inventados"]
+      retro: "Una tarea y una herramienta, para que puedas comparar una semana con otra. Sin datos personales, porque lo que pegas en el chat sale de tu equipo; los datos inventados sí se valen. Y que sepas revisar el resultado, porque un borrador sin revisar no está terminado."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        **Mide antes.** La primera semana haz la tarea como siempre y anota cuántos minutos te lleva: es tu punto de comparación.
+
+        **Mide después, completo.** Las semanas 2 y 3 hazla con la IA (en la 3, con el prompt ajustado según lo que corregiste) y cuenta todo: escribir el prompt, leer la respuesta, corregirla y pasarla a tu formato. Si solo cuentas lo que tarda la IA en contestar, la cuenta engaña.
+
+        **Anota también la calidad.** ¿Qué tuviste que corregir? ¿Lo usarías en clase tal como quedó?
+
+        **Revisa y ajusta.** La semana 4 repítela, compara tus notas del mes y decide: sigues igual, cambias el prompt o pruebas otra tarea.
+
+        Medir es para ti. Puede que ahorres tiempo, que tardes lo mismo con un mejor resultado o que descubras que esa tarea no conviene encargarla. Los tres resultados te sirven.
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "Ordena los pasos del plan de 30 días, del primero al último."
+      pasos:
+        - Eliges una tarea que haces cada semana y la herramienta con la que vas a trabajar
+        - Haces la tarea como siempre y anotas cuántos minutos te lleva
+        - "Haces la tarea con la IA y anotas el tiempo completo, con todo y revisión"
+        - Ajustas el prompt con lo que tuviste que corregir y repites la tarea
+        - Comparas las notas de las cuatro semanas y decides qué sigue
+      retro: "Primero eliges, porque no puedes medir una tarea que no has escogido. La medida sin IA va antes que la medida con IA: es tu punto de comparación. El ajuste necesita una primera prueba que corregir, y la decisión llega al final, cuando ya tienes notas de todo el mes."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Tu registro puede ser un renglón por semana, en una libreta o en una hoja de cálculo:
+
+        *Fecha · minutos totales · qué corregí · ¿lo usaría tal como quedó?*
+
+        Un ejemplo inventado: una docente de Contabilidad elige los ejercicios de repaso que prepara cada viernes y la IA que usó en el módulo 4. En la semana 2 anota que dos ejercicios traían un resultado equivocado y que su prompt no decía el nivel del grupo. En la semana 3 agrega el nivel y pide el procedimiento de cada ejercicio, para revisarlos con más facilidad. En la semana 4 los prepara una vez más, lee sus cuatro renglones y decide si sigue.
+
+        Fíjate en que el registro no lleva nombres ni datos de alumnos: habla de tu tarea, no de tu grupo.
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "Escribe tu plan de 30 días: la tarea, la herramienta, el día en que vas a medir cuánto tardas sin IA y la fecha en que vas a revisar tus notas."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Lleva la misma idea a tu grupo. En tu próxima clase pide que cada quien elija una tarea de estudio que repite cada semana, como resolver la serie de ejercicios, y que anote cuánto tarda antes de cambiar nada. La semana siguiente prueban un solo cambio en su forma de estudiar y comparan. Si el cambio incluye IA, que sea dentro de la regla de uso que diste para la materia."

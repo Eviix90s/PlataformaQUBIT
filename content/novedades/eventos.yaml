@@ -1,0 +1,11 @@
+# Eventos curados (GDG, Claude, universidades, TecNM...). Se muestran junto a los de Devpost.
+# Los eventos pasados se borran a mano: la página todavía no los oculta.
+# Para agregar uno, quita los corchetes [] de abajo y escribe una entrada por evento:
+#
+# - titulo: Nombre del evento
+#   enlace: https://ejemplo.com/evento      # debe empezar con https://
+#   inicio: "2027-03-15"                    # YYYY-MM-DD, sirve para ordenar (primero el más próximo)
+#   fechas: "15 y 16 de marzo de 2027"      # texto que se muestra tal cual
+#   lugar: Ciudad de México / En línea
+#   organizador: GDG CDMX
+[]

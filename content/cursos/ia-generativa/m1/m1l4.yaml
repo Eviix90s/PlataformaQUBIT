@@ -1,0 +1,96 @@
+# Reto final del módulo 1: cuatro actividades que mezclan las tres lecciones anteriores, sin conceptos nuevos.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si mañana un colega te pregunta en el pasillo qué es eso de la IA generativa, ¿qué le dirías en una frase?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Este es el reto final del módulo 1. No hay nada nuevo: son cuatro actividades con lo que viste en las tres lecciones anteriores.
+
+        Si alguna se te atora, lee la retroalimentación: te recuerda la idea que necesitas.
+
+  - discriminant: acertijo
+    value:
+      id: ac1
+      enigma: "No compruebo si lo que digo es cierto; solo calculo cuál sigue. Una tras otra, con ellas armo oraciones, párrafos y exámenes completos. ¿Qué predigo una y otra vez?"
+      respuestas:
+        - palabra
+        - palabras
+        - la palabra
+        - las palabras
+        - una palabra
+        - la siguiente palabra
+        - siguiente palabra
+        - la palabra siguiente
+        - palabra siguiente
+        - la palabra que sigue
+        - la próxima palabra
+        - próxima palabra
+        - las siguientes palabras
+        - la palabra más probable
+        - la siguiente
+        - palabras siguientes
+        - las palabras siguientes
+        - qué palabra sigue
+        - token
+        - tokens
+        - el siguiente token
+      pistas:
+        - Es lo mismo que te sugiere el teclado del celular mientras escribes.
+        - "Lo viste en la primera lección: el modelo calcula cuál es más probable que siga."
+      retro: "La siguiente palabra. Un modelo de lenguaje redacta prediciendo, palabra por palabra, cuál es más probable que siga. No comprueba si el resultado es cierto; por eso lo revisas tú."
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: La IA generativa tiene las respuestas guardadas y te entrega la que corresponde a tu pregunta.
+          verdadera: false
+          retro: "No tiene un archivo de respuestas. Genera cada texto en el momento, con los patrones que aprendió en su entrenamiento."
+        - afirmacion: Una respuesta de la IA puede sonar muy segura y estar equivocada.
+          verdadera: true
+          retro: "Redacta con el mismo tono cuando acierta y cuando falla, porque predice palabras y no comprueba datos."
+        - afirmacion: Para aprovechar la IA hay que casarse con una sola herramienta.
+          verdadera: false
+          retro: "Las cinco que viste funcionan con la misma idea, y el hábito del curso es probar la misma tarea en dos y comparar."
+        - afirmacion: "En el marco de la UNESCO para docentes, la mentalidad centrada en lo humano y la ética van primero en la lista."
+          verdadera: true
+          retro: "Por eso este curso va en ese orden: primero el criterio y después la herramienta."
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada situación con lo que te conviene hacer.
+      pares:
+        - { izquierda: "Vas a pegar en el chat una lista con nombres y calificaciones", derecha: "Te detienes y cambias los datos por unos inventados" }
+        - { izquierda: "La IA te da una fecha con mucha seguridad", derecha: "La compruebas en una fuente confiable antes de usarla" }
+        - { izquierda: "Tu academia trabaja todo en Word y Teams", derecha: "Empiezas con Copilot, si tu cuenta ya lo trae en esos programas" }
+        - { izquierda: "La IA te entrega una planeación completa", derecha: "La tomas como borrador y decides tú qué se queda" }
+      retro: "Cuatro costumbres del módulo: cuidar los datos de tus alumnos, verificar lo que suena seguro, elegir la herramienta por dónde trabajas y quedarte siempre con la última palabra."
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Vas a preparar una guía de estudio de Química y quieres aplicar el hábito de este curso. ¿Qué haces?"
+      opciones:
+        - texto: Escribes la misma instrucción en dos IAs y comparas las respuestas
+          correcta: true
+          retro: "Ese es el hábito. Con la misma instrucción puedes ver cuál entendió mejor, y si se contradicen ya sabes qué verificar."
+        - texto: Le pides la guía a una sola IA y la repartes tal como salió
+          correcta: false
+          retro: "Sin comparar y sin revisar no tienes forma de notar un error. Lo que entrega la IA es un borrador."
+        - texto: Pruebas dos IAs con una instrucción distinta en cada una
+          correcta: false
+          retro: "Si cambias la instrucción, ya no sabes si la diferencia viene de la herramienta o de lo que pediste. Para comparar, la instrucción es la misma."
+        - texto: Esperas a que salga una herramienta mejor para empezar
+          correcta: false
+          retro: "Siempre va a salir otra. Lo que aprendas hoy te sirve con la que venga, porque todas funcionan con la misma idea."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Cierra el tema con tu grupo: escribe en el pizarrón «La IA predice la siguiente palabra; no comprueba si es cierta» y pide tres ejemplos de tu materia donde eso podría causar un error. Guarda la lista: te servirá para explicar por qué en tu clase todo lo que viene de una IA se revisa."

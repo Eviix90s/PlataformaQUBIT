@@ -1,0 +1,97 @@
+# Documentos con IA: resumir, redactar y ajustar el tono de informes y oficios a partir de tus notas, sin datos personales, y revisar todo porque el documento lo firmas tú.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Qué documento se te queda siempre para el último día: el informe de fin de semestre, la minuta de la junta o un oficio?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Buena parte del trabajo docente es papeleo: informes de fin de semestre, minutas de academia, oficios. Ahí la IA te puede ayudar de tres formas:
+
+        - **Resumir:** le das un texto largo y le pides los puntos principales o los acuerdos.
+        - **Redactar:** le das tus notas y le pides un primer borrador.
+        - **Ajustar:** le das tu texto y le pides otro tono, menos palabras o mejor ortografía.
+
+        En las tres, el resultado depende de lo que tú le das. Si le pides un informe sin darle tus datos, puede rellenarlo con cifras y actividades que suenan bien y no ocurrieron. Por eso conviene este orden: primero tus notas y después la redacción.
+
+        Si tu plantel tiene un formato para ese documento, se usa ese. A la IA le pides el texto que va dentro, no el formato.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Te toca el informe de fin de semestre de tu grupo de Programación. Tienes tus notas: temas cubiertos, prácticas realizadas y cuántos alumnos aprobaron. ¿Cómo le pides ayuda a la IA?"
+      opciones:
+        - texto: "Pegas tus notas, sin nombres, y pides que las redacte en los apartados del formato de tu plantel, sin agregar datos que no vengan en ellas"
+          correcta: true
+          retro: "La IA redacta con tus datos y tú conservas el formato que te piden. Decirle que no agregue nada ayuda, pero no te quita la revisión: compara el borrador con tus notas."
+        - texto: "Escribes «redacta mi informe semestral de Programación» y después corriges lo que no coincida"
+          correcta: false
+          retro: "Sin tus notas, la IA no sabe qué temas viste ni cuántos aprobaron, y puede inventarlo. Corregir un informe ajeno a tu semestre suele llevar más trabajo que darle los datos desde el principio."
+        - texto: "Pegas tu concentrado de calificaciones, con nombres, para que cuente los aprobados y redacte el informe"
+          correcta: false
+          retro: "Un nombre junto a una calificación es un dato personal de tu alumno y no se pega. La cuenta de aprobados la haces en tu hoja de cálculo y a la IA le das solo el total."
+        - texto: "Le pides que diseñe un formato de informe más moderno que el de tu plantel"
+          correcta: false
+          retro: "Si tu plantel ya tiene formato, ese es el que te van a pedir. Lo que te toca es el contenido, y ahí es donde un borrador te ayuda."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Los documentos escolares suelen traer datos personales: una minuta con nombres, un reporte de tutoría, un oficio sobre un alumno. Antes de pegar cualquiera en un chat, quita lo que identifique a alguien: nombres, matrículas, calificaciones individuales, correos y firmas. Los datos del grupo en conjunto, como «aprobaron 28 de 35», normalmente no identifican a nadie; en un grupo muy pequeño, cuida que no señalen a una persona.
+
+        Para un oficio, describe el asunto y pide que deje marcas: «[NOMBRE]», «[FECHA]», «[HORARIO]». Las llenas tú en tu archivo.
+
+        Di también el **tono**. No se le escribe igual a la jefatura de tu departamento que a tu grupo. Con «tono formal y directo, sin frases de relleno» suele bastar. Si no lo dices, la IA puede entregarte un texto más ceremonioso o más largo de lo que necesitas.
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "Necesitas pedir por escrito el laboratorio de cómputo para una práctica. ¿Cuál instrucción te da un borrador que podrías enviar después de revisarlo?"
+      a:
+        prompt: Escribe un oficio para pedir un laboratorio.
+        respuesta: "A quien corresponda:\nPor medio de la presente me permito solicitar de la manera más atenta el uso del laboratorio el próximo lunes, de 9:00 a 11:00, para llevar a cabo diversas actividades académicas de gran importancia para la formación integral de los estudiantes.\nSin otro particular por el momento, quedo de usted."
+      b:
+        prompt: "Redacta el cuerpo de un oficio para solicitar el laboratorio de cómputo. Es para una práctica de Programación con un grupo de 30 alumnos, en una sesión de dos horas. Va dirigido a la jefatura del departamento. Tono formal y directo, máximo dos párrafos. Deja entre corchetes el destinatario, la fecha y el horario. No inventes ningún dato."
+        respuesta: "[NOMBRE Y CARGO DEL DESTINATARIO]\nPor este medio solicito el laboratorio de cómputo el [FECHA], en el horario de [HORARIO], para realizar una práctica de la asignatura de Programación con un grupo de 30 alumnos. La sesión dura dos horas.\nAgradezco su apoyo y quedo al pendiente de su respuesta."
+      mejor: b
+      retro: "La B dice para qué es el laboratorio, a quién va el oficio, el tono y el largo, y pide dejar en corchetes lo que la IA no puede saber. La A no tenía de dónde sacar el día ni la hora: en este ejemplo los inventó y llenó el resto con frases de cortesía. Aun con la B falta tu parte: llenar los corchetes, pasar el texto al formato de tu plantel y leerlo completo antes de firmarlo."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Al **resumir**, la IA puede dejar fuera un acuerdo, cambiar una fecha o atribuirle una idea a quien no la dijo. Si vas a mandar el resumen de una junta, compáralo con tus notas: acuerdos, responsables y fechas. El resumen de un documento que no leíste no lo puedes revisar; te sirve para decidir si lo lees, no para citarlo.
+
+        El documento sale con tu nombre. Si una cifra no cuadra, la explicación te la van a pedir a ti. Antes de firmar, revisa:
+
+        - **Datos:** cifras, fechas y nombres, contra tus registros.
+        - **Hechos:** que no diga que hiciste algo que no hiciste.
+        - **Tono:** que sea el adecuado para quien lo lee y que suene a ti.
+
+        Pregunta también en tu plantel si hay reglas sobre el uso de IA en documentos oficiales.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Si le pides a la IA un informe sin darle tus datos, puede rellenarlo con cifras y actividades que no ocurrieron."
+          verdadera: true
+          retro: "No conoce tu semestre. Sin tus notas puede armar un informe con forma de informe y datos inventados, igual que puede armar una referencia con forma de referencia, como viste en el módulo 2."
+        - afirmacion: "Si un oficio redactado con IA lleva un error, la responsabilidad es de la herramienta y no de quien lo firmó."
+          verdadera: false
+          retro: "Quien firma responde por el documento. La IA entregó un borrador; revisarlo y decidir enviarlo fue cosa tuya."
+        - afirmacion: "Antes de pegar la minuta de una junta para pedir un resumen, conviene quitar los nombres y lo que identifique a alguien."
+          verdadera: true
+          retro: "Puedes cambiarlos por «Docente A» y «Docente B» y regresar los nombres tú, en tu archivo. El resumen te sirve igual y esos datos no salen de tu equipo."
+        - afirmacion: "Si el resumen de la junta quedó bien redactado, ya puedes mandarlo sin compararlo con tus notas."
+          verdadera: false
+          retro: "Que esté bien escrito no dice si está completo. Un resumen puede omitir un acuerdo o mover una fecha sin que la redacción lo delate; eso solo se ve al compararlo."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "La próxima vez que encargues un reporte de práctica, lleva dos cosas a la clase: unas notas sueltas tuyas sobre una práctica inventada y el párrafo de conclusiones que una IA redactó con ellas. Pide al grupo que marque qué dice el párrafo que no venía en las notas. Si el párrafo agregó algo, ahí se ve por qué un borrador se compara con los datos antes de entregarlo."

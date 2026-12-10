@@ -1,0 +1,85 @@
+# La IA como parte de la actualización del docente (área de desarrollo profesional del marco UNESCO 2024): qué se le encarga, qué no, y cómo describir lo que ya sabes hacer.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si un colega te preguntara qué sabes hacer hoy con la IA que no sabías al empezar este curso, ¿qué le contestarías?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        En el módulo 1 viste que el marco de la UNESCO para docentes tiene cinco áreas. La quinta es el **desarrollo profesional**: usar la IA también para tu propia actualización, no solo para preparar clases.
+
+        A grandes rasgos, habla de tres cosas: reconocer qué te falta aprender, seguir aprendiendo a lo largo de tu carrera y hacerlo junto con otros docentes.
+
+        En la práctica puede verse así:
+
+        - Pides que te explique un tema nuevo de tu disciplina, a tu nivel, y lo contrastas con una fuente confiable.
+        - Pides preguntas sobre un tema para ver en cuáles dudas.
+        - Preparas con su ayuda lo que vas a compartir en tu academia.
+
+        Como en el módulo 2: la explicación puede traer errores, y lo que vayas a enseñar se verifica antes.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada meta de actualización con una forma de apoyarte en la IA.
+      pares:
+        - { izquierda: "Ponerte al día en un tema nuevo de tu disciplina", derecha: "Pides una explicación a tu nivel y la contrastas con un libro o un artículo confiable" }
+        - { izquierda: "Saber qué te falta estudiar de ese tema", derecha: "Pides que te haga preguntas y anotas en cuáles dudaste" }
+        - { izquierda: "Compartir en tu academia lo que probaste en clase", derecha: "Pides el borrador del guion de una plática corta y lo corriges con tu experiencia" }
+        - { izquierda: "Decidir si vale la pena leer un artículo largo de tu área", derecha: "Pides un resumen del artículo y, si te interesa, lees el original antes de citarlo" }
+      retro: "En los cuatro casos la IA te acerca al tema y tú haces la parte con la que aprendes: contrastar, contestar, corregir con tu experiencia y leer el original. Si te quedas solo con lo que dijo la IA, te enteras del tema, pero no puedes responder por él frente a tu grupo."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Actualizarte también es decidir qué le encargas a la IA y qué no. Dos preguntas ayudan:
+
+        **¿Puedo revisar el resultado?** Un borrador de oficio, una lista de ideas o un banco de ejercicios de tu materia los puedes revisar, porque conoces el tema. Lo que no sabrías revisar no conviene encargarlo todavía; primero toca aprenderlo.
+
+        **¿Quién responde por esto?** Una calificación, una opinión sobre un alumno o lo que se enseña en tu clase son decisiones tuyas. La IA puede darte opciones, pero no conoce a tu grupo ni responde por el resultado.
+
+        Hay un tercer caso: lo que quieres aprender a hacer tú. Si la IA lo resuelve siempre por ti, la tarea sale, pero tú no practicas.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Termina el semestre y tienes cuatro pendientes. ¿Cuál no le encargarías a la IA ni como borrador?"
+      opciones:
+        - texto: "Decidir la calificación final de un alumno que quedó en el límite"
+          correcta: true
+          retro: "Es una decisión sobre una persona y tú respondes por ella. La IA no conoce el trabajo de ese alumno ni lo que pasó en el semestre. Aquí cuentan tus criterios de evaluación y tus registros."
+        - texto: "El primer borrador de tu informe de fin de semestre, a partir de tus notas sin datos personales"
+          correcta: false
+          retro: "Este sí se puede encargar como borrador: conoces los hechos y puedes comparar cada dato con tus registros antes de firmar, como en el módulo 5."
+        - texto: "Tres formas distintas de acomodar los temas de tu materia para el siguiente semestre"
+          correcta: false
+          retro: "Son opciones para pensar, no una decisión. Tú las comparas con tu programa y eliges una, o ninguna."
+        - texto: "Preguntas de repaso a partir de tus apuntes de una unidad"
+          correcta: false
+          retro: "Es material de tu tema: puedes resolver cada pregunta y corregir la que esté mal antes de usarla, como en el módulo 4."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Con lo anterior ya puedes describir tu **perfil profesional con IA**. No hace falta llamarte experto; sirve más decir qué sabes hacer, con ejemplos:
+
+        - «Sé pedirle a una IA la secuencia de una clase y revisarla contra mi programa.»
+        - «Sé qué datos de mis alumnos no se pegan en un chat.»
+        - «Tengo una regla de uso de IA para cada actividad que encargo.»
+
+        Sirve igual decir qué te falta: una herramienta que no has probado, un uso que todavía no te sale, un tema de tu disciplina que no has revisado con calma. Esa lista de pendientes es el punto de partida de la siguiente lección.
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "Escribe tres cosas que hoy sabes hacer con la IA en tu trabajo docente y una que te falta aprender. Que sean tareas concretas, no adjetivos."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "En tu próxima clase, muéstrale a tu grupo cómo usas la IA para aprender y no para que haga el trabajo por ti. Pide frente a ellos que te explique un concepto reciente de tu área y después busquen juntos, en el libro o en otra fuente confiable, un dato de esa respuesta para comprobarlo. Al final diles qué parte del estudio no le encargarías."

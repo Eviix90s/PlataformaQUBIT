@@ -1,0 +1,91 @@
+# Práctica guiada: el docente arma un prompt para su propia materia, mejora la respuesta en pasos y prueba el mismo prompt en dos IAs.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Piensa en la próxima clase que te toca preparar. ¿Qué parte te gustaría tener ya en borrador?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Esta lección es de práctica. Vas a armar un prompt para tu propia materia, mejorarlo y probarlo en dos IAs. Ten a la mano un tema de tu próxima clase.
+
+        **Empieza por algo pequeño.** No pidas «la planeación del semestre». Pide una pieza: cinco preguntas de repaso, las instrucciones de una práctica, un ejemplo para abrir el tema. Una tarea chica se revisa rápido y te deja ver si tu prompt funciona.
+
+        Escribe la tarea con un verbo y una cantidad: «Redacta cinco preguntas de repaso sobre…». Después agrega lo que la IA no puede adivinar: para quién es, qué han visto ya y dónde se atoran. Al final, di cómo lo quieres recibir.
+
+        Antes de escribir el tuyo, completa este de un colega de Contabilidad.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "«Actúa como [[docente de Contabilidad]]. [[Redacta cinco preguntas de repaso]] sobre la partida doble. Son para [[alumnos de primer semestre]] que apenas vieron el tema. Entrégalas en [[una lista numerada]], con las respuestas al final.»"
+      opciones: ["docente de Contabilidad", "Redacta cinco preguntas de repaso", "alumnos de primer semestre", "una lista numerada", "especialistas en auditoría", "la lista de mi grupo"]
+      retro: "Rol, tarea con verbo y cantidad, contexto y formato. «Especialistas en auditoría» no cuadra con un grupo que apenas vio el tema, y la lista de tu grupo no entra en ningún prompt: al grupo se le describe, no se le nombra."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Con el prompt escrito viene la parte que más rinde: mejorar lo que te entregó. Hazlo en este orden.
+
+        1. **Lee completa** la respuesta antes de pedir nada.
+        2. **Ubica qué no te sirve:** ¿el nivel, el largo, el formato?
+        3. **Pide un cambio concreto**, uno o dos a la vez, y di qué se queda igual.
+        4. **Lee la nueva versión** y repite si hace falta.
+        5. **Verifica** datos y respuestas antes de usarla, como en el módulo 2.
+
+        Si después de varios intentos la respuesta sigue lejos de lo que buscas, revisa tu prompt original: puede faltarle contexto. Suele rendir más completarlo que seguir pidiendo parches.
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "La IA te entregó cinco preguntas de repaso. Ordena lo que haces para mejorarlas, del primer paso al último."
+      pasos:
+        - Lees completa la primera respuesta
+        - "Ubicas qué no te sirve: el nivel, el largo o el formato"
+        - Le pides un cambio concreto y le dices qué conservar
+        - Lees la nueva versión para ver si el cambio quedó
+        - "Ya con la versión que te convence, verificas datos y respuestas y la llevas a clase"
+      retro: "No puedes pedir un cambio concreto sin haber leído y ubicado qué falla, y no sabes si quedó hasta leer la nueva versión. La verificación va al final porque se hace sobre el texto que sí vas a usar; cada ajuste puede meter un error nuevo."
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "La IA te dio cinco preguntas de repaso de Contabilidad, pero la 2 y la 4 son de pura memoria. ¿Cuál mensaje de seguimiento te acerca más a lo que quieres?"
+      a:
+        prompt: Mejora las preguntas.
+        respuesta: "Claro, aquí tienes una versión mejorada:\n1. Explica con un ejemplo por qué en la partida doble todo cargo lleva un abono.\n2. ¿Cómo se define un cargo en contabilidad?\n3. Da un ejemplo de una operación que aumente el activo y el pasivo a la vez.\n4. ¿Qué es una cuenta de activo?\n5. ¿Qué pasa con el balance si registras un cargo sin su abono?"
+      b:
+        prompt: "La 2 y la 4 son de memoria. Cámbialas por casos cortos donde el alumno decida qué cuenta se carga y cuál se abona. Deja las otras tres igual."
+        respuesta: "Listo. Cambié la 2 y la 4; las demás quedan igual.\n2. Una papelería compra mercancía por $5,000 y la paga en efectivo. ¿Qué cuenta se carga y cuál se abona?\n4. Un cliente paga $2,000 que debía desde el mes pasado. ¿Qué cuenta se carga y cuál se abona?"
+      mejor: b
+      retro: "La B dice cuáles preguntas cambiar, por qué tipo de pregunta y qué dejar igual. La A no está mal contestada: «mejora» puede significar muchas cosas y la IA pulió la redacción, y la 2 y la 4 siguen siendo de memoria. Al pedir un ajuste, nombra qué cambia y qué se conserva."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Ahora el hábito del curso: **el mismo prompt en dos IAs**. Copia tu prompt tal cual y pégalo en dos herramientas distintas. Si le cambias algo, ya no sabes de dónde viene la diferencia.
+
+        Lee las dos respuestas con estas preguntas:
+
+        - ¿Cuál entendió mejor para quién era?
+        - ¿Cuál respetó el formato que pediste?
+        - ¿En cuál tendrías que corregir menos?
+        - ¿Se contradicen en algún dato? Si es así, ese dato se verifica.
+
+        No busques una ganadora definitiva. La misma herramienta puede salir mejor en una tarea y peor en otra, y eso cambia con el tiempo. Lo que te llevas es tu prompt afinado, que puedes llevar a la herramienta que uses.
+
+        Te toca.
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "Escribe aquí el prompt para tu materia, con rol, tarea, contexto y formato, y sin datos de nadie. Cuando lo pruebes en dos IAs, ahora o antes de tu próxima clase, vuelve y agrega una línea: ¿qué le cambiarías al prompt después de leer las dos respuestas?"
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Proyecta en tu próxima clase el prompt que escribiste y una de las respuestas. Pide al grupo que diga qué le falta a la respuesta para servirles mejor y entre todos redacten el ajuste. Escríbelo frente a ellos y comparen el antes y el después. Guarda el prompt afinado: en el módulo 4 vas a planear una clase completa y conviene tenerlo a la mano."

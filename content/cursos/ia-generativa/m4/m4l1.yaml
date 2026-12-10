@@ -1,0 +1,99 @@
+# Planear una clase con IA: pedir una secuencia de inicio, desarrollo y cierre con el tema, la competencia y el tiempo, y revisarla contra el programa oficial de la asignatura.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Cuánto tardas en planear una clase cuando el tema te toca por primera vez?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        En el módulo 3 guardaste un prompt afinado para tu materia. Tenlo a la mano: hoy lo vas a hacer crecer hasta una clase completa.
+
+        Una forma común de planear una clase es en tres momentos:
+
+        - **Inicio:** recuperas lo que el grupo ya sabe y planteas para qué sirve el tema.
+        - **Desarrollo:** explicas, muestras cómo se hace y pones a practicar.
+        - **Cierre:** el grupo resume lo aprendido y tú compruebas qué quedó.
+
+        Para pedirle esa secuencia a la IA necesitas dos datos que salen del programa oficial de tu asignatura: el **tema** y la **competencia**, es decir, lo que el alumno debe ser capaz de hacer al terminar. Si solo le das el tema, la IA suele planear para «ver el tema». Con la competencia tiene de dónde planear para que el alumno haga algo con él.
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "Vas a planear una clase con ayuda de la IA. Ordena los pasos, del primero al último."
+      pasos:
+        - Buscas en tu programa oficial el tema y la competencia
+        - "Escribes el prompt con esos dos datos, la duración de la clase y cómo es tu grupo"
+        - Lees completa la secuencia que te entrega la IA
+        - La comparas con tu programa y marcas lo que sobra y lo que falta
+        - Pides los ajustes que marcaste y te quedas con la versión que vas a dar
+      retro: "El programa va primero porque de ahí salen los datos del prompt, y regresa en la revisión: es contra lo que comparas. No puedes marcar qué sobra sin haber leído toda la secuencia, ni pedir ajustes sin haber marcado nada."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Así queda un prompt para una clase de Cálculo Diferencial:
+
+        «Actúa como docente de Cálculo Diferencial en ingeniería. Diseña la secuencia de una clase de 100 minutos sobre la derivada como razón de cambio. Al terminar, el alumno debe poder interpretar la derivada como la rapidez con que cambia una cantidad. Es un grupo de primer semestre que ya deriva polinomios, pero no relaciona la derivada con situaciones reales. Entrégala en una tabla con inicio, desarrollo y cierre: actividad, minutos y material. No uses software ni equipo de laboratorio.»
+
+        Son las piezas del módulo 3. Lo nuevo es que la tarea lleva la **competencia** y el **tiempo**: con el tiempo la IA puede repartir los minutos, y con la competencia tiene hacia dónde apuntar las actividades.
+
+        Copia el tema y la competencia como vienen en tu programa.
+
+  - discriminant: comparador
+    value:
+      id: cm1
+      pregunta: "Quieres la secuencia de tu clase de Cálculo Diferencial. ¿Cuál instrucción te da un borrador más cercano a lo que tu grupo necesita?"
+      a:
+        prompt: Planea una clase sobre derivadas.
+        respuesta: "Clase: Derivadas\n1. Introducción: definición de derivada (10 min)\n2. Explicación de las reglas de derivación (30 min)\n3. Ejercicios del libro (15 min)\n4. Tarea para casa"
+      b:
+        prompt: "Actúa como docente de Cálculo Diferencial en ingeniería. Diseña la secuencia de una clase de 100 minutos sobre la derivada como razón de cambio. Al terminar, el alumno debe poder interpretar la derivada como la rapidez con que cambia una cantidad. Es un grupo de primer semestre que ya deriva polinomios, pero no relaciona la derivada con situaciones reales. Entrégala con inicio, desarrollo y cierre, y los minutos de cada parte."
+        respuesta: "Inicio (15 min): Pregunta al grupo: el velocímetro de un coche que arranca cambia a cada instante, ¿qué está midiendo? Lluvia de ideas.\nDesarrollo (65 min): Ejemplo guiado: la posición del coche es s(t) = 2t² metros, con t en segundos. Calculan s'(t) = 4t y la interpretan: a los 3 s va a 12 m/s. Después resuelven en parejas dos problemas parecidos.\nCierre (20 min): Cada pareja escribe en una frase qué significa la derivada en su problema. Tres parejas la leen al grupo."
+      mejor: b
+      retro: "La B dice el tema, lo que el alumno debe lograr, los minutos y cómo es el grupo. Por eso reparte el tiempo y sus actividades apuntan a interpretar, no solo a derivar. La A no contestó mal: sin más datos armó la clase más común, centrada en reglas que tu grupo ya domina. Aun con la B falta un paso: compararla con tu programa y comprobar las cuentas del ejemplo."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        La secuencia que recibes es un borrador. Antes de darla, ponla junto al programa oficial de tu asignatura y hazle tres preguntas:
+
+        - **¿El tema es el que toca?** La IA puede meter contenidos de otra unidad o saltarse un subtema.
+        - **¿Las actividades llevan a la competencia?** Si pide «interpretar» y todo el desarrollo es exposición tuya, algo falta.
+        - **¿El nivel y los tiempos son los de tu grupo?** Tú sabes cuánto tardan de verdad y qué hay en tu salón.
+
+        Comprueba también los ejemplos resueltos: las cuentas se revisan, como en el módulo 2.
+
+        Lo que queda es un insumo para tu planeación. Los documentos que te pide tu plantel, como la instrumentación didáctica, los sigues llenando tú en su formato.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "La IA te entregó una secuencia clara y bien repartida, pero dedica 30 minutos a un tema que en tu programa viene hasta la unidad siguiente. ¿Qué haces?"
+      opciones:
+        - texto: "Le pides que quite esa parte y use esos 30 minutos en práctica del tema de hoy, y vuelves a compararla con tu programa"
+          correcta: true
+          retro: "Dices qué cambia y a dónde va el tiempo, y lo demás se conserva. La nueva versión también se compara: un ajuste puede mover otras partes."
+        - texto: "La das como está: se ve completa y bien organizada"
+          correcta: false
+          retro: "Que esté ordenada no significa que corresponda a tu programa. Esos 30 minutos se los quitas al tema que sí toca hoy."
+        - texto: Le preguntas a la IA si la secuencia cumple con tu programa
+          correcta: false
+          retro: "Si no le diste el programa, no lo conoce; y si se lo pegaste, su comparación te ayuda a ubicar diferencias, pero puede pasar por alto algo. La revisión final la haces tú, con el programa en la mano."
+        - texto: Descartas todo y planeas la clase desde cero
+          correcta: false
+          retro: "No hace falta. El resto de la secuencia te sirve; lo que toca es corregir la parte que se salió del programa."
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "Parte del prompt que guardaste en el módulo 3 y escribe aquí el de tu próxima clase: tema y competencia de tu programa, duración, cómo es tu grupo y el formato en que quieres la secuencia. Sin datos de nadie."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Pega el prompt que acabas de escribir en dos IAs. Compara las dos secuencias con tu programa, arma una sola con lo mejor de cada una y da la clase con esa versión. Al terminar, anota en dos renglones qué actividad funcionó y cuál cambiarías: ese apunte mejora tu siguiente prompt."

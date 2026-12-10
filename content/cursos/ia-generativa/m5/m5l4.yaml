@@ -1,0 +1,99 @@
+# Reto final del módulo 5: cuatro actividades que mezclan documentos, presentaciones e imágenes con IA, sin conceptos nuevos.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "De los documentos, presentaciones e imágenes que preparaste este semestre, ¿cuál harías distinto con lo que viste en este módulo?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Este es el reto final del módulo 5. No hay nada nuevo: son cuatro actividades con lo que viste sobre documentos, presentaciones e imágenes.
+
+        Si alguna se te atora, lee la retroalimentación: te recuerda la idea que necesitas.
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "Vas a redactar un oficio con ayuda de la IA. Ordena los pasos, del primero al último."
+      pasos:
+        - Reúnes tus notas y les quitas nombres y datos que identifiquen a alguien
+        - "Pides el borrador con esas notas: a quién va, el tono y corchetes para lo que falta"
+        - "Comparas el borrador con tus registros y corriges cifras, fechas y hechos"
+        - "Pasas el texto ya corregido al formato de tu plantel y llenas los corchetes"
+        - Lees completa la versión final y la firmas
+      retro: "Los datos personales se quitan antes de pegar, no después. El borrador se corrige contra tus registros antes de pasarlo al formato, para no arrastrar errores al documento oficial. Y la última lectura va justo antes de la firma, porque quien firma responde por todo el texto."
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Quieres una imagen para el cartel de la semana académica de tu carrera. ¿Cuál de estas peticiones sigue los cuidados que viste en el módulo?"
+      opciones:
+        - texto: "Una ilustración de engranes y circuitos en tonos azules, sin texto, y anotas en el cartel que la imagen se generó con IA"
+          correcta: true
+          retro: "No imita a nadie, no usa marcas, evita el texto dentro de la imagen y dice cómo se hizo. Te falta lo de siempre: revisar los términos de la herramienta y, si las hay, las reglas de tu plantel para carteles."
+        - texto: "El retrato de un científico famoso dando una conferencia en el auditorio de tu plantel"
+          correcta: false
+          retro: "Imita a una persona real en una situación que no ocurrió. Quien vea el cartel puede creer que esa persona va a venir."
+        - texto: "El logotipo de una empresa de tecnología conocida junto al nombre del evento"
+          correcta: false
+          retro: "Un logotipo es de su empresa. Generar uno que lo imite, y ponerlo en un cartel escolar, sugiere un patrocinio que no existe."
+        - texto: "Una foto de tu grupo: subes la foto real y pides que la IA le cambie el fondo"
+          correcta: false
+          retro: "La foto muestra a tus alumnos, y su imagen los identifica igual que su nombre. No se sube a un chat de IA."
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada situación con lo que te toca hacer.
+      pares:
+        - { izquierda: "El borrador del informe trae un porcentaje de aprobación que tú no le diste", derecha: "Lo cambias por el dato de tus registros o lo quitas" }
+        - { izquierda: "La minuta que quieres resumir trae nombres y un acuerdo sobre un alumno", derecha: "Quitas lo que identifique a alguien antes de pegarla" }
+        - { izquierda: "Una diapositiva quedó con dos ideas y un párrafo largo", derecha: "La divides en dos, cada una con un título y pocos renglones" }
+        - { izquierda: "La imagen de portada trae un letrero con letras deformadas", derecha: "Pides otra versión sin texto y el letrero lo escribes tú" }
+      retro: "Un dato que no diste se comprueba o se va; lo que identifica a alguien no se pega; una diapositiva lleva una idea; y el texto de una imagen lo pones tú. Lo que sale con tu nombre pasa primero por tus ojos."
+
+  - discriminant: acertijo
+    value:
+      id: ac1
+      enigma: "Me escribes antes de abrir el programa de presentaciones. Digo quién va a escuchar, qué quieres que se lleve y en qué orden van las ideas, una por renglón. ¿Qué soy?"
+      respuestas:
+        - guion
+        - el guion
+        - un guion
+        - tu guion
+        - mi guion
+        - guiones
+        - los guiones
+        - es el guion
+        - es un guion
+        - eres el guion
+        - eres un guion
+        - guion de la presentación
+        - el guion de la presentación
+        - un guion de la presentación
+        - guion de presentación
+        - el guion de una presentación
+        - guion de la exposición
+        - el guion de la exposición
+        - guion de exposición
+        - el guion de mi presentación
+        - guion de las diapositivas
+        - un guion de presentación
+        - esquema
+        - el esquema
+        - un esquema
+        - esquemas
+        - los esquemas
+        - esquema de la presentación
+        - el esquema de la presentación
+      pistas:
+        - "Lo viste en la lección de presentaciones: es lo que conviene tener listo antes de pedir las diapositivas."
+        - "Empieza con G. También lo usan en el cine y en el teatro."
+      retro: "El guion: la lista de ideas que armas antes del diseño. Con él, le das a la IA tu mensaje para trabajar; sin él, puede decidirlo por ti."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Lleva a tu próxima clase una sola diapositiva hecha con lo de este módulo: una idea, un título que la diga completa y una imagen generada con su nota «Imagen generada con IA». Al terminar, pide al grupo que escriba en un renglón qué se llevó de esa diapositiva y compáralo con la frase de tu guion. Si no coinciden, ya sabes qué ajustar."

@@ -1,0 +1,95 @@
+# Imágenes con IA: cómo describir la imagen, fallas comunes que hay que revisar (texto, manos, cantidades, detalles técnicos, estereotipos) y cuidados de uso: términos, sin personas reales ni marcas, y decir que se generó con IA.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Cuánto tiempo has pasado buscando en internet una imagen para tu clase, para terminar usando una que «casi» era la que necesitabas?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Algunas de las IAs que ya conoces pueden generar imágenes a partir de una descripción, según la herramienta y tu cuenta. Como con el texto, si la descripción es vaga, la IA suele llenar los huecos con lo más común.
+
+        Una descripción útil dice cuatro cosas:
+
+        - **Qué aparece:** el objeto o la escena principal.
+        - **Dónde y cómo se ve:** el entorno, el fondo, el encuadre.
+        - **Estilo:** fotografía, ilustración de trazo simple, acuarela.
+        - **Para qué es:** una portada, un cartel, una diapositiva horizontal.
+
+        Por ejemplo: «Ilustración de trazo simple, sobre fondo blanco, de una mesa de laboratorio con tres matraces. Sin personas y sin texto. Formato horizontal, para la portada de una presentación».
+
+        Si no queda, ajusta conversando, como en el módulo 3. Un cambio pequeño puede mover toda la imagen.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "«[[Ilustración de trazo simple]] de un circuito con una pila y un foco, sobre [[fondo blanco]] y vista desde arriba. Sin personas y [[sin texto]] dentro de la imagen. Formato [[horizontal]], para una diapositiva.»"
+      opciones: ["Ilustración de trazo simple", "fondo blanco", "sin texto", "horizontal", "Algo bonito", "como tú quieras"]
+      retro: "El estilo, el fondo, lo que no quieres y el formato: cuatro decisiones que tomas tú. «Algo bonito» no dice qué estilo buscas, y «como tú quieras» le deja la decisión a la IA, que suele irse por lo más común. Y recuerda: un circuito generado ilustra, no se usa para enseñar la conexión."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Una imagen generada se revisa con calma: sus errores no siempre saltan a la vista. Estos son comunes:
+
+        - **Texto dentro de la imagen.** Letreros, etiquetas o fórmulas pueden salir con letras deformadas o palabras que no existen. Suele ser más seguro pedirla sin texto y escribirlo tú.
+        - **Manos y cantidades.** Pueden aparecer dedos de más, o cuatro matraces cuando pediste tres.
+        - **Detalles técnicos.** Un circuito o un mapa puede verse convincente y estar mal. La imagen ilustra; no es una fuente.
+        - **Estereotipos.** Varios estudios encontraron que estas herramientas pueden repetir estereotipos de género y de tono de piel según la ocupación que pidas. Fíjate a quién dibuja dirigiendo una empresa y a quién haciendo limpieza.
+
+        Las herramientas han mejorado en varios de estos puntos; la revisión sigue siendo tuya.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Si una imagen generada se ve bien a primera vista, ya está lista para tu presentación."
+          verdadera: false
+          retro: "A primera vista no se cuentan los dedos ni se leen las etiquetas. Amplíala y recórrela por partes antes de usarla: proyectada en grande, es fácil que tu grupo lo note."
+        - afirmacion: "El texto dentro de una imagen generada puede salir con letras deformadas o palabras que no existen."
+          verdadera: true
+          retro: "Es una de las fallas más conocidas, aunque hay herramientas que ya la cometen menos. Por eso conviene pedir la imagen sin texto y agregarlo tú."
+        - afirmacion: "Un diagrama generado por IA sirve como fuente para explicar cómo se conecta un circuito."
+          verdadera: false
+          retro: "Puede verse convincente y tener conexiones que no funcionan. Para contenido técnico usa el diagrama de tu libro o dibújalo tú; la imagen generada sirve para ilustrar, no para enseñar el dato."
+        - afirmacion: "Al pedir imágenes de personas, la IA puede repetir estereotipos sobre quién hace cada trabajo."
+          verdadera: true
+          retro: "Aprendió de imágenes que ya traían esos estereotipos, como viste con los sesgos en el módulo 2. Si la imagen lleva personas, revisa a quién muestra y en qué papel."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Antes de usar la imagen, tres cuidados:
+
+        - **Lee los términos de uso** de la herramienta: ahí dice para qué puedes usar lo que generas. Revisa también las reglas de tu institución. De quién es una imagen generada es algo que las leyes y los tribunales de cada país todavía están resolviendo: no des por hecho que es tuya.
+        - **Sin personas reales ni marcas.** No pidas imágenes que imiten a alguien que existe, ni logotipos o personajes de una empresa. El escudo de tu escuela es el oficial, no uno generado.
+        - **Di que se generó con IA.** Una línea basta: «Imagen generada con IA». Como en el módulo 2: que se sepa cómo se hizo.
+
+        Tampoco subas fotos de tus alumnos para que la IA las edite: su imagen también los identifica.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Generaste la portada para tu presentación de Química: tres matraces sobre una mesa. Se ve bien, pero la etiqueta de un matraz trae letras que no forman ninguna palabra. ¿Qué haces?"
+      opciones:
+        - texto: "Pides otra versión sin texto, la revisas y, si necesitas la etiqueta, la escribes tú en tu programa de presentaciones"
+          correcta: true
+          retro: "Le quitas a la IA la parte en la que falló y esa la haces tú. La nueva versión también se revisa: al regenerar pueden cambiar otras cosas."
+        - texto: "La usas así: es solo la portada y nadie lee las etiquetas"
+          correcta: false
+          retro: "La portada suele quedarse proyectada mientras el grupo se acomoda, y un texto sin sentido en un material de Química invita a dudar del resto."
+        - texto: "Le pides que corrija la palabra y usas lo que entregue, sin volver a mirarlo"
+          correcta: false
+          retro: "Puede corregir la etiqueta, dejarla igual o cambiar otra parte de la imagen. Cada versión nueva se revisa como la primera."
+        - texto: "Le pides que ponga en la etiqueta el logotipo de una marca conocida de material de laboratorio"
+          correcta: false
+          retro: "Un logotipo es de su empresa, y uno de los cuidados es no generar imágenes que imiten marcas. Además, el texto de un logotipo puede salir tan deformado como el de la etiqueta."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Genera una imagen para tu próximo tema (un taller, un laboratorio, una oficina, sin personas reales) y proyéctala diciendo que la hizo una IA. Da dos minutos para que el grupo busque errores: texto ilegible, objetos imposibles, detalles técnicos equivocados. Anoten los hallazgos en el pizarrón. Les sirve para mirar con el mismo cuidado las imágenes que les llegan por redes."

@@ -1,0 +1,72 @@
+id: ia-generativa
+titulo: IA Generativa
+lema: Usa la IA a tu favor
+descripcion: Aprende a usar la inteligencia artificial generativa en tu trabajo docente, con criterio y sin escribir código.
+estado: activo
+objetivos:
+  - Explicar qué es la IA generativa y cómo funciona.
+  - Usarla con ética y responsabilidad en el aula.
+  - Escribir instrucciones claras para obtener resultados útiles.
+  - Preparar clases, exámenes y material didáctico con ayuda de la IA.
+modulos:
+  - id: m0
+    num: M0
+    titulo: Introducción al curso
+    descripcion: Conoce la plataforma, la metodología y lo que lograrás al finalizar el programa.
+    lecciones:
+      - { id: m0l1, titulo: Bienvenida al curso, minutos: 3 }
+      - { id: m0l2, titulo: "¿Cómo funciona la plataforma? (1 de 2)", minutos: 6 }
+      - { id: m0l3, titulo: "¿Cómo funciona la plataforma? (2 de 2)", minutos: 6 }
+  - id: m1
+    num: M1
+    titulo: "¿Qué es la IA Generativa?"
+    descripcion: Entiende qué es la IA generativa, cómo funciona y por qué es relevante para tu labor docente.
+    lecciones:
+      - { id: m1l1, titulo: "¿Qué es la IA Generativa?", minutos: 8 }
+      - { id: m1l2, titulo: "ChatGPT, Claude y Gemini: el panorama", minutos: 10 }
+      - { id: m1l3, titulo: La IA en la educación actual, minutos: 7 }
+      - { id: m1l4, titulo: Repaso del módulo, minutos: 5 }
+  - id: m2
+    num: M2
+    titulo: Uso ético y responsable
+    descripcion: "Aprende a usar la IA con criterio: alucinaciones, plagio, atribución y reglas para el aula."
+    lecciones:
+      - { id: m2l1, titulo: Alucinaciones y limitaciones de la IA, minutos: 9 }
+      - { id: m2l2, titulo: Plagio y atribución correcta, minutos: 8 }
+      - { id: m2l3, titulo: Define tu política de IA en el aula, minutos: 6 }
+      - { id: m2l4, titulo: Repaso del módulo, minutos: 5 }
+  - id: m3
+    num: M3
+    titulo: Cómo hablarle a la IA — Prompting
+    descripcion: "Domina la habilidad clave: escribir instrucciones claras para obtener resultados útiles."
+    lecciones:
+      - { id: m3l1, titulo: Anatomía de un buen prompt, minutos: 10 }
+      - { id: m3l2, titulo: Roles, contexto y ejemplos, minutos: 8 }
+      - { id: m3l3, titulo: Práctica guiada de prompting, minutos: 12 }
+      - { id: m3l4, titulo: Repaso del módulo, minutos: 5 }
+  - id: m4
+    num: M4
+    titulo: IA para enseñar
+    descripcion: "Aplica la IA a tu día a día: planeaciones, exámenes, rúbricas y material didáctico."
+    lecciones:
+      - { id: m4l1, titulo: Planea una clase completa con IA, minutos: 12 }
+      - { id: m4l2, titulo: Genera exámenes y rúbricas, minutos: 10 }
+      - { id: m4l3, titulo: Material didáctico en minutos, minutos: 9 }
+      - { id: m4l4, titulo: Repaso del módulo, minutos: 5 }
+  - id: m5
+    num: M5
+    titulo: IA para crear y producir
+    descripcion: Crea reportes, presentaciones e imágenes con herramientas generativas.
+    lecciones:
+      - { id: m5l1, titulo: Reportes y documentos con IA, minutos: 8 }
+      - { id: m5l2, titulo: Presentaciones impactantes, minutos: 9 }
+      - { id: m5l3, titulo: Generación de imágenes, minutos: 7 }
+      - { id: m5l4, titulo: Repaso del módulo, minutos: 5 }
+  - id: m6
+    num: M6
+    titulo: IA en tu carrera docente
+    descripcion: Integra la IA a tu desarrollo profesional y define tu plan de acción personal.
+    lecciones:
+      - { id: m6l1, titulo: Tu perfil profesional + IA, minutos: 8 }
+      - { id: m6l2, titulo: Plan de acción personal, minutos: 10 }
+      - { id: m6l3, titulo: Cierre del curso, minutos: 4 }

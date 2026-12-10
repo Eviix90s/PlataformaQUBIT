@@ -1,0 +1,73 @@
+# Privacidad (qué no se pega en un chat de IA) y una política de uso simple por actividad, en tres niveles, que se comunica el primer día.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si mañana un alumno te pregunta «¿puedo usar IA en esta tarea?», ¿ya sabes qué le vas a contestar?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Antes de las reglas para tus alumnos, una para ti. Lo que escribes en un chat de IA sale de tu computadora, como viste en el módulo 1. Por eso hay cosas que no se pegan:
+
+        - nombres y apellidos de alumnos,
+        - matrículas,
+        - calificaciones ligadas a una persona,
+        - correos, teléfonos, datos de salud o situaciones personales.
+
+        Casi siempre puedes pedir lo mismo sin esos datos. En lugar de pegar tu lista, escribe «Alumno 1, Alumno 2» con calificaciones inventadas y pide la fórmula o el formato; después lo aplicas tú a los datos reales, en tu propio archivo. Si quieres ayuda para contestar un mensaje delicado, describe la situación sin decir de quién se trata.
+
+        Revisa también qué dice tu institución sobre las herramientas que puedes usar con información escolar.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "¿Cuál de estos textos sí puedes pegar en un chat de IA tal como está?"
+      opciones:
+        - texto: "La rúbrica de tu proyecto final, que no menciona a nadie"
+          correcta: true
+          retro: "Es material tuyo y no identifica a ninguna persona. Puedes pedirle a la IA que la revise o que te proponga mejores descriptores."
+        - texto: "La lista de tu grupo con matrículas, para que la ordene alfabéticamente"
+          correcta: false
+          retro: "Nombres y matrículas identifican a cada alumno. Ordenar una lista lo hace tu hoja de cálculo sin que los datos salgan de tu equipo."
+        - texto: "El correo donde un alumno te cuenta un problema de salud, para que te ayude a responderle"
+          correcta: false
+          retro: "Lleva su nombre y un dato de salud. Puedes pedir ayuda describiendo la situación en general, sin copiar el correo ni decir de quién es."
+        - texto: "Tu concentrado de calificaciones con nombres, para sacar promedios"
+          correcta: false
+          retro: "Una calificación junto a un nombre es un dato personal de tu alumno. Pide la fórmula con datos inventados y aplícala tú en tu archivo."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Ahora sí, tus alumnos. Una política de IA no tiene que ser un reglamento. Basta con decidir, **actividad por actividad**, uno de tres niveles:
+
+        1. **No se permite.** Quieres ver lo que cada quien sabe hacer sin ayuda.
+        2. **Se permite declarándolo.** Pueden apoyarse en la IA si anotan cómo la usaron.
+        3. **Libre.** La IA es una herramienta más y no hace falta reportarla.
+
+        El nivel depende de lo que quieres evaluar, no de la materia: el mismo grupo puede tener un examen en el nivel 1 y un proyecto en el nivel 2.
+
+        Comunícala **el primer día**, por escrito, junto con tus criterios de evaluación, y repite el nivel en las instrucciones de cada actividad. Así nadie se entera de la regla al momento de calificar. Cuida que tu política quepa dentro de las reglas de tu institución.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada actividad con el nivel de uso de IA que mejor le queda.
+      pares:
+        - { izquierda: "Examen en el salón para comprobar que cada quien resuelve derivadas sin ayuda", derecha: "No se permite" }
+        - { izquierda: "Ensayo para casa: calificas el argumento propio y quieres saber qué apoyo tuvo cada quien", derecha: "Se permite declarándolo" }
+        - { izquierda: "Lluvia de ideas sin calificación para que lleguen con opciones de tema de proyecto", derecha: "Libre" }
+      retro: "El nivel sale de lo que quieres ver. Si evalúas lo que alguien hace sin ayuda, no se permite; si evalúas un trabajo donde el apoyo cuenta, pides que lo declaren; si solo buscas que lleguen con ideas y no hay calificación, no hace falta reportar nada."
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "Piensa en la próxima actividad que vas a encargar. Escribe en una frase tu regla de uso de IA para ella."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Toma la frase que acabas de escribir y ponla en las instrucciones de esa actividad, con su nivel: no se permite, se permite declarándolo o libre. Al encargarla, explica en un minuto por qué elegiste ese nivel y pregunta si hay dudas. Si en el módulo 1 anotaste lo que tu grupo opinaba, úsalo para afinar la regla."

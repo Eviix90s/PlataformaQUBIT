@@ -1,0 +1,40 @@
+id: linux
+titulo: Linux para todos
+lema: Linux para todos
+descripcion: Un primer acercamiento a Linux y a la terminal, pensado para quien nunca lo ha usado.
+estado: pronto
+objetivos:
+  - Explicar qué es Linux y dónde se usa.
+  - Instalar una distribución en una máquina virtual.
+  - Usar los comandos esenciales de la terminal.
+modulos:
+  - id: m1
+    num: M1
+    titulo: "¿Qué es Linux y por qué mueve el mundo?"
+    descripcion: Qué es Linux, de dónde viene y en qué lugares se usa todos los días.
+    lecciones: []
+  - id: m2
+    num: M2
+    titulo: Primeros pasos — instalación en máquina virtual
+    descripcion: Instala Linux en una máquina virtual sin tocar tu computadora.
+    lecciones: []
+  - id: m3
+    num: M3
+    titulo: "La Terminal: tu mejor herramienta"
+    descripcion: Los comandos esenciales para moverte, leer y organizar archivos.
+    lecciones: []
+  - id: m4
+    num: M4
+    titulo: El mundo de las distribuciones
+    descripcion: Ubuntu, Kali y Fedora comparadas, y cómo elegir una según lo que necesitas.
+    lecciones: []
+  - id: m5
+    num: M5
+    titulo: Linux en el mundo real
+    descripcion: Servidores, nube y scripting básico para automatizar tareas.
+    lecciones: []
+  - id: m6
+    num: M6
+    titulo: Elige tu camino con Linux
+    descripcion: Dos rutas de continuación, una para el perfil docente y otra para el perfil de TICs.
+    lecciones: []

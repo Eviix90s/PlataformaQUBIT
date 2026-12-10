@@ -1,0 +1,23 @@
+# Destacados del carrusel de /novedades.
+# tipo: aviso | evento | curso. fecha: YYYY-MM-DD. resumen: máximo 160 caracteres.
+# categoria (ia | ciberseguridad | automatizacion | linux), enlace y textoEnlace son opcionales.
+- id: ia-generativa-disponible
+  tipo: aviso
+  titulo: "IA Generativa ya está disponible: 26 lecciones"
+  resumen: "El primer curso de QUBIT ya está abierto, con 26 lecciones para aprender IA Generativa a tu ritmo."
+  fecha: "2026-12-10"
+  categoria: ia
+  enlace: /cursos/ia-generativa
+  textoEnlace: Ver el curso
+- id: mis-cursos-catalogo
+  tipo: aviso
+  titulo: "Nuevo: Mis cursos y catálogo con filtro"
+  resumen: "Ahora puedes ver tus cursos en un solo lugar y explorar el catálogo filtrando por tema."
+  fecha: "2026-12-10"
+  enlace: /tablero
+  textoEnlace: Ir al tablero
+- id: proximos-cursos
+  tipo: aviso
+  titulo: "Ciberseguridad, Linux y Automatización, próximamente"
+  resumen: "Estamos preparando los siguientes cursos de QUBIT. Pronto estarán disponibles en el catálogo."
+  fecha: "2026-12-10"

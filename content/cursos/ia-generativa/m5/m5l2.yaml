@@ -1,0 +1,94 @@
+# Presentaciones con IA: primero el guion y una idea por diapositiva como buenas prácticas; la IA ayuda con estructura, texto y notas, y el docente decide qué importa y revisa.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Te ha tocado una exposición en la que el ponente lee, una por una, diapositivas llenas de texto? ¿Qué recuerdas de ella?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Varias herramientas con IA pueden entregarte, a partir de una frase, diapositivas con diseño, títulos y texto. Se ven terminadas, y ahí está el riesgo: una presentación puede verse bien y no dejarle nada a quien la ve.
+
+        Por eso conviene empezar por el **guion**, antes de abrir el programa. El guion contesta tres preguntas:
+
+        - **¿Quién la va a ver?** Tu grupo de primer semestre no es tu academia.
+        - **¿Qué quieres que se lleven?** Escríbelo en una frase. Si no te sale en una, quizá el mensaje todavía no está claro.
+        - **¿En qué orden van las ideas?** Una lista, con una idea por renglón.
+
+        Esa lista es tu guion. No es una regla; es una buena práctica. Con el mensaje claro antes del diseño es más fácil ver qué sobra.
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "Vas a preparar una exposición con ayuda de la IA. Ordena los pasos, del primero al último."
+      pasos:
+        - Defines quién la va a ver y qué quieres que se lleve
+        - "Escribes el guion: una lista con una idea por renglón"
+        - Le pides a la IA un borrador de diapositivas a partir de tu guion
+        - "Revisas cada diapositiva del borrador: datos, texto que sobra e imágenes"
+        - "Ensayas en voz alta, con reloj, la versión ya revisada"
+      retro: "El guion sale de saber para quién es y qué quieres dejar, y el borrador sale del guion: si pides las diapositivas primero, la IA puede acabar eligiendo el mensaje por ti. Se revisa antes de ensayar porque el ensayo se hace con lo que de verdad vas a proyectar."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Otra buena práctica es **una idea por diapositiva**. A quien te escucha le cuesta leer un párrafo y ponerte atención al mismo tiempo. Si una diapositiva trae dos ideas, suele quedar mejor en dos.
+
+        Con el guion listo, la IA te puede ayudar con:
+
+        - **La estructura:** «Ordena estas ideas para una exposición de 15 minutos».
+        - **El texto:** «Deja cada diapositiva en un título que diga la idea completa y máximo tres renglones».
+        - **Las notas del orador:** «Escribe lo que voy a decir en cada una, en lenguaje hablado».
+        - **Las dudas:** «¿Qué preguntaría alguien que ve este tema por primera vez?».
+
+        Copilot en PowerPoint y Gemini en Presentaciones de Google pueden generar diapositivas dentro del programa, si tu cuenta lo incluye. Si no, pide el texto en cualquier chat y pásalo tú a tu plantilla.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada situación con lo que le pedirías a la IA.
+      pares:
+        - { izquierda: "Tu guion tiene doce ideas y solo tienes diez minutos", derecha: "Que proponga cuáles quitar o juntar, para que tú decidas" }
+        - { izquierda: "Una diapositiva quedó con un párrafo de ocho renglones", derecha: "Que la deje en un título y máximo tres renglones" }
+        - { izquierda: "No sabes qué decir mientras muestras la gráfica de resultados", derecha: "Notas del orador, en lenguaje hablado" }
+        - { izquierda: "Quieres llegar con respuestas a las dudas del grupo", derecha: "Las preguntas que haría alguien que ve el tema por primera vez" }
+      retro: "Con un mismo guion puedes pedir ayuda para la estructura, el texto, las notas y las dudas. En la primera, la IA propone y tú decides, porque solo tú sabes qué idea no puede faltar ante ese público."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        La IA solo sabe de tu público lo que le dijiste en el guion. El criterio de qué importa es tuyo. Al revisar el borrador, fíjate en:
+
+        - **Datos y fórmulas.** En una diapositiva todo se proyecta en grande, también el error. Verifica cifras, fechas, fórmulas y citas, como en el módulo 2.
+        - **Lo que sobra.** La IA suele llenar espacio: viñetas genéricas, una diapositiva final que repite todo. Quita lo que no ayude a tu mensaje.
+        - **Imágenes y gráficas.** Si la herramienta las puso, revisa que correspondan al tema y que la gráfica no traiga números que tú no diste.
+        - **Tu voz.** Cambia las frases que tú no dirías.
+
+        Si armaste el borrador a partir de un documento tuyo, revisa antes que no lleve datos de alumnos.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Tienes diez minutos en la junta de academia para presentar los resultados de tu proyecto integrador. El borrador que te entregó la IA trae 18 diapositivas, todas con buen diseño. ¿Qué haces?"
+      opciones:
+        - texto: "Regresas a la frase de lo que quieres que tus colegas se lleven, eliges las ideas que la sostienen y rehaces la presentación solo con esas"
+          correcta: true
+          retro: "El recorte sale de tu mensaje, no del diseño. Con esa frase a la vista sabes qué diapositivas trabajan para ella y cuáles solo ocupan tiempo."
+        - texto: Las dejas todas y hablas más rápido
+          correcta: false
+          retro: "Son casi dos diapositivas por minuto. Tus colegas verían pasar las pantallas sin alcanzar a leerlas ni a escucharte."
+        - texto: Reduces la letra y juntas dos o tres diapositivas en cada una
+          correcta: false
+          retro: "Quedan menos diapositivas con el mismo contenido, ahora en párrafos apretados. Es lo contrario de una idea por diapositiva."
+        - texto: "Le pides a la IA que deje las ocho más importantes y presentas con esas, sin revisarlas"
+          correcta: false
+          retro: "La IA puede proponerte un recorte, pero no sabe qué le importa a tu academia. Sin revisarlo, puede quedarse fuera justo el resultado que querías mostrar."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "La próxima vez que encargues una exposición por equipos, pide primero el guion en media cuartilla: para quién es, qué quieren que el grupo se lleve y la lista de ideas, una por diapositiva. Revísalo antes de que abran el programa de presentaciones. En las instrucciones di si pueden usar IA y cómo lo van a declarar, como en tu política del módulo 2."

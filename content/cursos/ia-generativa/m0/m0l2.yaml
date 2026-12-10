@@ -1,0 +1,116 @@
+# Recorrido por QUBIT, parte 1 de 2 (la parte 2 es m0l3): entre las dos usan cada tipo de actividad una vez.
+# Los datos de XP deben coincidir con lib/xp.ts.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Qué te haría volver a un curso en línea al día siguiente?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Esta lección y la siguiente son un recorrido por QUBIT. Entre las dos vas a probar las diez actividades que encontrarás en los cursos; aquí van las primeras cinco.
+
+        Cada lección sigue el mismo ritmo: una pregunta para empezar, explicaciones cortas, actividades para practicar y, al final, una idea para llevar a tu aula. La barra de arriba te dice cuántas actividades llevas. Cuando las resuelves todas, la lección se marca como completada sola.
+
+        Para moverte entre lecciones usa los botones **Anterior** y **Siguiente** del final, o las flechas ← y → de tu teclado.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "¿Cuándo se marca como completada una lección que tiene actividades?"
+      opciones:
+        - texto: En cuanto la abres
+          correcta: false
+          retro: "Abrirla no basta: la lección espera a que practiques."
+        - texto: Cuando resuelves todas sus actividades
+          correcta: true
+          retro: "Exacto. Al resolver la última actividad, la lección se completa sola y ganas su XP."
+        - texto: Cuando llegas al final de la página
+          correcta: false
+          retro: "Bajar hasta el final no cuenta; lo que cuenta es resolver las actividades."
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: Ordena las partes de una lección, de la primera a la última.
+      pasos:
+        - Una pregunta para empezar
+        - Una explicación breve
+        - Actividades para practicar
+        - Una idea para llevar a tu aula
+      retro: "Así está armada cada lección: primero despierta tu curiosidad, luego explica, después te pone a practicar y al final te propone algo para tu clase."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Con cada paso ganas **puntos de experiencia (XP)**. Cada actividad que resuelves te da **10 XP**. Al completar una lección ganas **50 XP**, y si terminas todas las lecciones de un módulo recibes un bono de **100 XP**.
+
+        Si te equivocas, inténtalo de nuevo: el XP llega cuando aciertas. Una actividad ya resuelta no vuelve a sumar; cada una cuenta una sola vez.
+
+        Algunas actividades te ofrecen **pistas**. Cada pista que abres le resta 3 XP a esa actividad, pero siempre ganas al menos 1 XP al resolverla. Úsalas sin pena cuando te atores.
+
+        Con el XP subes de nivel. Hay **7 niveles**, y la píldora de arriba te muestra en cuál vas y cuánto XP llevas. Cuando subes de nivel, QUBIT te avisa con una pequeña celebración.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: Cada actividad resuelta te da 10 XP.
+          verdadera: true
+          retro: "Así es: 10 XP por actividad. Si abres pistas, ganas un poco menos."
+        - afirmacion: Si resuelves dos veces la misma actividad, ganas el doble de XP.
+          verdadera: false
+          retro: Cada actividad suma XP una sola vez, aunque la vuelvas a responder.
+        - afirmacion: Al terminar todas las lecciones de un módulo recibes un bono de 100 XP.
+          verdadera: true
+          retro: "Sí: el bono premia que termines el módulo completo."
+        - afirmacion: En QUBIT hay 10 niveles.
+          verdadera: false
+          retro: Son 7 niveles. La píldora de arriba te dice en cuál vas.
+        - afirmacion: Si te equivocas en una actividad, pierdes XP.
+          verdadera: false
+          retro: "Equivocarte no te quita XP: lo intentas de nuevo y ganas los puntos al acertar."
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "Cada actividad resuelta vale [[10]] XP y cada pista que abres le resta [[3]] XP. Al completar una lección ganas [[50]] XP."
+      opciones: ["10", "3", "50", "100", "7"]
+      retro: "Ya conoces los números: 10 XP por actividad, 3 menos por pista, 50 por lección y 100 de bono por módulo completo."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        En los cursos también hay prácticas simuladas: una bandeja de correo para detectar engaños, una terminal para escribir comandos y un comparador de instrucciones para la IA. Son de práctica: ningún enlace funciona y nada sale de tu equipo.
+
+        Prueba ahora la bandeja de correo. La terminal y el comparador te esperan en la siguiente lección.
+
+  - discriminant: phishing
+    value:
+      id: ph1
+      correos:
+        - remitente: "Premios QUBIT <premios@qubit-recompensas.net>"
+          asunto: "¡Ganaste 5000 XP! Confirma tus datos hoy"
+          cuerpo: "Felicidades. Para recibir tus 5000 XP entra a http://qubit-recompensas.net/validar y escribe tu correo y tu contraseña antes de 24 horas, o perderás tu premio."
+          esPhishing: true
+          senales:
+            - El dominio qubit-recompensas.net no es de la plataforma ni del TecNM.
+            - Te presiona con un plazo de 24 horas.
+            - "Pide tu contraseña: QUBIT no te pide contraseñas, hoy entras como invitado."
+            - "El premio es demasiado bueno: el XP solo se gana resolviendo actividades."
+        - remitente: "Coordinación Académica <coordinacion.ejemplo@tlalnepantla.tecnm.mx>"
+          asunto: Junta de academia el jueves
+          cuerpo: "Buen día. Les recuerdo que la junta de academia será el jueves a las 12:00 en la sala 3. No es necesario responder este correo."
+          esPhishing: false
+          senales:
+            - Viene del dominio institucional tlalnepantla.tecnm.mx.
+            - No pide datos, no da prisa y no trae enlaces.
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Usa esta misma receta en tu clase: una idea breve, una práctica corta y una respuesta inmediata que explique por qué. Pruébala la próxima sesión con una sola pregunta de opción múltiple."

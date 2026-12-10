@@ -1,0 +1,85 @@
+# Material didáctico con IA: ejemplos, analogías, casos y ejercicios por nivel, y cómo adaptar un material para un alumno que lo necesita describiendo la necesidad y no a la persona.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Qué tema de tu materia explicas siempre con el mismo ejemplo porque no has tenido tiempo de buscar otro?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Con un prompt puedes pedir cuatro tipos de material:
+
+        - **Ejemplos:** el concepto aplicado a una situación concreta, con sus números.
+        - **Analogías:** una comparación con algo que el alumno ya conoce.
+        - **Casos:** una situación con contexto y una decisión que tomar.
+        - **Ejercicios por nivel:** el mismo tema en dificultad básica, intermedia y avanzada.
+
+        En los cuatro, lo que más cambia el resultado es el contexto: la carrera, el semestre y lo que ya vieron. «Dame un ejemplo de inventarios» te da uno cualquiera. «Dame un ejemplo de control de inventarios en una refaccionaria, para alumnos de Ingeniería Industrial de cuarto semestre» te acerca a uno que le sirva a tu grupo.
+
+        Las analogías ayudan a empezar, pero dejan de funcionar en algún punto. Pídele a la IA que te diga dónde falla la suya.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Relaciona cada petición con el tipo de material que estás pidiendo.
+      pares:
+        - { izquierda: "«Compara una variable de programación con algo que un alumno de primer semestre ya conozca.»", derecha: "Analogía" }
+        - { izquierda: "«Muestra, con números, cómo se calcula el punto de equilibrio de una cafetería escolar.»", derecha: "Ejemplo" }
+        - { izquierda: "«Describe la situación de una tortillería que debe decidir si compra una segunda máquina, con datos para discutir en equipo.»", derecha: "Caso" }
+        - { izquierda: "«Redacta nueve problemas de despeje de fórmulas: tres básicos, tres intermedios y tres avanzados.»", derecha: "Ejercicios por nivel" }
+      retro: "La analogía compara con algo conocido; el ejemplo aplica el concepto con números; el caso plantea una decisión para discutir; y los ejercicios por nivel dan el mismo tema en tres dificultades. Si nombras el tipo de material en tu prompt, la IA no tiene que adivinarlo."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Los ejercicios por nivel te sirven cuando el grupo va disparejo: quien ya entendió avanza y quien se atoró practica lo básico. Pide que cada nivel diga qué lo hace más difícil (más pasos, datos que sobran, un contexto nuevo) y pide las soluciones con procedimiento.
+
+        Lo que recibes se revisa como siempre:
+
+        - **Las respuestas**, resolviendo tú los ejercicios.
+        - **El contenido**, contra tu programa: que no meta temas que no tocan.
+        - **El nivel:** lo «básico» para la IA puede no ser lo básico para tu grupo.
+        - **Los casos y ejemplos:** que no traigan estereotipos. Si citan una empresa o una cifra real, verifícala o cambia el caso por uno ficticio y dilo.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Pediste ejercicios de despeje de fórmulas en tres niveles. Al resolverlos ves que el intermedio y el avanzado están bien, pero el «básico» ya pide despejar una variable que está dentro de una raíz, y tu grupo todavía no llega ahí. ¿Qué haces?"
+      opciones:
+        - texto: "Le dices a la IA qué sabe hacer tu grupo y le pides rehacer solo el nivel básico, dejando los otros dos igual"
+          correcta: true
+          retro: "Le das el contexto que le faltaba y nombras qué cambia y qué se conserva. Los ejercicios nuevos también los resuelves antes de repartirlos."
+        - texto: "Los repartes así: la IA ya los clasificó por dificultad"
+          correcta: false
+          retro: "La IA los clasificó sin conocer a tu grupo. Quien necesitaba practicar lo básico se topa con algo que no puede resolver."
+        - texto: Quitas el nivel básico y repartes solo el intermedio y el avanzado
+          correcta: false
+          retro: "Dejas sin material justo a quienes más lo necesitan. El nivel básico es el que le da entrada a quien se atoró."
+        - texto: "Le escribes «hazlos más fáciles»"
+          correcta: false
+          retro: "No dice cuáles ni cuánto. La IA puede bajar los tres niveles, incluidos los dos que ya estaban bien."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        A veces un material ya hecho no le sirve a un alumno tal como está. Puede necesitar las instrucciones en pasos cortos, un texto que su lector de pantalla pueda leer en lugar de una tabla en imagen, o por escrito lo que explicaste de viva voz. La IA puede hacer ese ajuste.
+
+        Dos cuidados:
+
+        **Describe la necesidad, no a la persona.** Escribe «reescribe estas instrucciones en pasos numerados y frases cortas» o «convierte esta tabla en una explicación en texto». No pongas el nombre del alumno, su diagnóstico ni su situación: son datos personales.
+
+        **Pregúntale a quien lo va a usar.** El alumno sabe qué le sirve. Y revisa que la versión adaptada conserve el contenido: cambia la forma de presentarlo, no lo que se aprende, salvo que tú decidas otra cosa.
+
+  - discriminant: reflexion
+    value:
+      id: rf1
+      pregunta: "Piensa en un material tuyo (una práctica, una presentación, unas instrucciones) y en una necesidad que hayas visto en tu salón. Sin nombrar ni describir a nadie, escribe el prompt con el que pedirías la adaptación."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Para el tema de tu próxima clase, pide una analogía, un ejemplo de la carrera de tu grupo y seis ejercicios en tres niveles. Revisa todo, lleva los ejercicios al salón y deja que cada quien empiece por el nivel que elija. Al final pregunta qué les ayudó más, la analogía o el ejemplo, y guarda la respuesta para tu siguiente tema."

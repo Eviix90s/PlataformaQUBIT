@@ -1,0 +1,119 @@
+# Alucinaciones y otros límites de la IA (fecha de corte, sesgos, cálculo), y tres costumbres para verificar un dato antes de llevarlo a clase.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Alguna vez una IA te dio un libro, una cita o una cifra que después no encontraste por ningún lado?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Le pides a la IA tres referencias sobre aprendizaje basado en proyectos para un documento de tu academia. Te da tres, con autor, año y revista. Buscas la segunda y no existe.
+
+        Eso es una **alucinación**: un dato falso que la IA redacta con la misma seguridad que uno cierto. Puede ser una cita, una referencia, un estudio o una cifra que nunca existió.
+
+        No es que quiera engañarte. Como viste en el módulo 1, el modelo predice qué palabra sigue y no comprueba si el resultado es cierto. Una referencia inventada tiene la forma correcta, y la forma es lo que el modelo sabe producir.
+
+        Le pasa a gente preparada. En 2023, un juez federal de Nueva York multó a dos abogados y a su despacho por entregar un escrito con sentencias que no existían. Las había generado ChatGPT y nadie las buscó antes.
+
+  - discriminant: acertijo
+    value:
+      id: ac1
+      enigma: "Tengo autor, año y hasta número de página, pero nadie me ha leído porque no existo. La IA me redactó sin dudar. ¿Cómo se llama este error?"
+      respuestas:
+        - alucinación
+        - una alucinación
+        - la alucinación
+        - alucinaciones
+        - las alucinaciones
+        - unas alucinaciones
+        - alucinar
+        - alucina
+        - alucinación de la IA
+        - una alucinación de la IA
+        - alucinaciones de la IA
+        - es una alucinación
+        - alucinación de IA
+      pistas:
+        - Es la palabra en negritas del texto de arriba.
+        - También se dice de quien ve cosas que no están ahí.
+      retro: "Alucinación: un dato falso redactado con seguridad. El nombre es prestado; la IA no ve visiones, solo arma un texto con forma de dato sin comprobar que sea cierto."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Las alucinaciones no son el único límite. Hay otros tres que te conviene tener presentes:
+
+        - **Fecha de corte.** El modelo aprendió de textos reunidos hasta cierta fecha. Si la herramienta no busca en internet, puede no saber lo que pasó después: una norma que cambió hace poco o la versión más nueva de un programa.
+        - **Sesgos.** Aprendió de textos escritos por personas y repite sus inclinaciones. Puede presentar una sola postura como si fuera la única en un tema discutido, o caer en estereotipos.
+        - **Errores de cálculo.** Es un modelo de lenguaje, no una calculadora. Puede fallar en un paso de un procedimiento y entregar el resultado final sin titubear. Algunas herramientas hacen las cuentas con un programa aparte, pero no siempre.
+
+        Ninguno de los tres avisa: la respuesta se ve igual de ordenada.
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Si la IA te da el autor, el año y el título de un libro, puedes dar por hecho que el libro existe."
+          verdadera: false
+          retro: "Autor, año y título son la forma de una referencia, y la forma es lo que el modelo sabe producir. Que el libro exista solo lo sabes cuando lo encuentras."
+        - afirmacion: Una IA que no busca en internet puede no saber lo que pasó el mes pasado.
+          verdadera: true
+          retro: "Su entrenamiento llega hasta una fecha de corte. De lo que pasó después no tiene textos, salvo que la herramienta consulte la web."
+        - afirmacion: "Como es un programa de computadora, la IA no se equivoca en las operaciones."
+          verdadera: false
+          retro: "Es un modelo de lenguaje: redacta el procedimiento prediciendo palabras, y puede fallar en un paso. Las operaciones de un ejercicio resuelto por IA se revisan."
+        - afirmacion: La IA puede repetir prejuicios que venían en los textos con los que se entrenó.
+          verdadera: true
+          retro: "Aprendió de lo que escribimos las personas, con todo y nuestras inclinaciones. Por eso conviene leer con ojo crítico los ejemplos y casos que te propone."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        Verificar no es desconfiar de todo: es comprobar lo que vas a usar. Si la IA te entrega una página de texto, no revisas cada palabra; revisas los datos que van a llegar a tu grupo.
+
+        Tres costumbres:
+
+        - **Pide la fuente y ábrela.** Que la IA te dé un título o un enlace no prueba nada. Cuenta cuando lo abres y lees ahí el dato. Si no encuentras la fuente, trata el dato como no comprobado.
+        - **Contrasta.** Busca el mismo dato en tu libro de texto, en un sitio oficial o con un colega de la materia.
+        - **Fíjate en lo muy exacto.** Cifras con decimales, citas textuales y números de página suenan a evidencia, y son justo lo que hay que comprobar.
+
+        Preguntarle a la misma IA «¿estás segura?» no cuenta como verificación: quien responde es quien redactó el dato.
+
+  - discriminant: ordenar
+    value:
+      id: or1
+      instruccion: "La IA te dio una cifra para tu clase. Ordena los pasos para verificarla, del primero al último."
+      pasos:
+        - Ubicas en la respuesta la cifra que piensas usar
+        - Le pides a la IA la fuente de esa cifra
+        - Abres la fuente y compruebas que existe
+        - Lees en ella si dice lo mismo que la IA
+        - La confirmas en una segunda fuente y entonces la pones en tu material
+      retro: "Primero eliges qué comprobar, luego pides la fuente, la abres, lees si de verdad dice eso y al final contrastas con otra. Si la fuente no aparece o dice otra cosa, la cifra no entra a tu material."
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Preparas una clase de Administración y la IA escribe: «Según un estudio de 2019, el 73.4 % de las pequeñas empresas…», con autor y revista. ¿Qué haces antes de poner la cifra en tu presentación?"
+      opciones:
+        - texto: Buscas el estudio por autor y título y lees ahí la cifra
+          correcta: true
+          retro: "Es la única forma de saber si el estudio existe y si dice eso. Si no lo encuentras, la cifra no va en tu presentación."
+        - texto: "La usas: trae autor, año y decimales, así que viene de un estudio real"
+          correcta: false
+          retro: "Esos detalles hacen que suene a evidencia, pero la IA los redacta igual cuando el estudio no existe. Un dato muy exacto es justo el que hay que comprobar."
+        - texto: "Le preguntas a la IA si está segura y, si dice que sí, la usas"
+          correcta: false
+          retro: "Le preguntas al mismo que redactó el dato. Conteste lo que conteste, sigue siendo texto generado y no una comprobación."
+        - texto: Borras toda la respuesta y preparas la clase sin IA
+          correcta: false
+          retro: "No hace falta tirar todo. El resto del borrador puede servirte; lo que toca es comprobar los datos que vas a mostrar al grupo."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Pídele a una IA cinco datos de un tema de tu materia, cada uno con su fuente. En clase reparte un dato por equipo y dales diez minutos para buscar la fuente y leer si dice eso. Cada equipo reporta una de tres cosas: comprobado, no encontrado o dice algo distinto. Con esa tabla en el pizarrón tu grupo ve por qué se verifica."

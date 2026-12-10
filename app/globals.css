@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* .tema-oscuro / .tema-claro fijan la paleta de una zona sin importar el tema (como en la demo). */
+:root,
+.tema-oscuro {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --surface: #111318;
+  --surface-2: #181b21;
+  --border: #23262d;
+  --border-soft: #1a1d23;
+  --text: #f2f4f8;
+  --text-2: #b6bdc9;
+  --text-3: #8b94a4;
+  --accent: #f2f4f8;
+  --accent-dim: rgba(242, 244, 248, 0.06);
+  --accent-brd: rgba(242, 244, 248, 0.3);
+  --on-accent: #0b0c0e;
+  --logro: #10b981;
+  --on-logro: #0b0c0e;
+  --primario: #f2f4f8;
+  --on-primario: #0b0c0e;
+  --violet: #a78bfa;
+  --warn: #fbbf24;
+  --red: #f87171;
+}
+
+:root.light,
+.tema-claro {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --border: #dbe0e6;
+  --border-soft: #e7eaef;
+  --text: #101318;
+  --text-2: #2b323f;
+  --text-3: #434c5b;
+  --accent: #101318;
+  --accent-dim: rgba(16, 19, 24, 0.05);
+  --accent-brd: rgba(16, 19, 24, 0.3);
+  --on-accent: #ffffff;
+  --logro: #047857;
+  --on-logro: #ffffff;
+  /* Botón principal verde solo en claro (decisión de Elías, 2026-12-09); en oscuro, blanco como el acento. */
+  --primario: #047857;
+  --on-primario: #ffffff;
+  --violet: #6d28d9;
+  --warn: #b45309;
+  --red: #dc2626;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-brd: var(--accent-brd);
+  --color-on-accent: var(--on-accent);
+  --color-logro: var(--logro);
+  --color-on-logro: var(--on-logro);
+  --color-primario: var(--primario);
+  --color-on-primario: var(--on-primario);
+  --color-violet: var(--violet);
+  --color-warn: var(--warn);
+  --color-red: var(--red);
+  /* Pantallas muy anchas (≥ 1696 px): Mi aprendizaje muestra los 4 cursos en una fila. */
+  --breakpoint-3xl: 106rem;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font-display: var(--font-instrument), system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+}
+
+/* Tamaño de texto de Perfil (cgia-config.texto): escala todo lo que se mide en rem. */
+html[data-texto="grande"] { font-size: 112.5%; }
+html[data-texto="muy-grande"] { font-size: 125%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ======================================================
+   PRESENTACIÓN (Entrar) — ver components/presentacion.tsx
+   [data-listo]: tipografía y escena listas → todo entra junto.
+   [data-quieto]: movimiento reducido o animaciones apagadas.
+   En @layer components para que las utilidades de Tailwind sigan ganando.
+====================================================== */
+/* Ángulo animable de la órbita de Entrar (.orbita-icono) */
+@property --angulo {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@layer components {
+  .splash {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.45s ease, visibility 0s 0.5s;
+  }
+  .splash-fuera { opacity: 0; visibility: hidden; }
+  /* Ícono de QUBIT: el contorno marca el cuadro sobre el fondo oscuro, como en el encabezado. */
+  .splash-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 25%;
+    box-shadow: 0 0 0 1px var(--border), 0 18px 40px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+    animation: pulso-logo 1.8s ease-in-out infinite;
+  }
+  .splash-puntos { display: flex; gap: 9px; }
+  .splash-puntos span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: onda-puntos 1.2s ease-in-out infinite;
+  }
+  .splash-puntos span:nth-child(2) { animation-delay: 0.15s; }
+  .splash-puntos span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes pulso-logo {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+  @keyframes onda-puntos {
+    0%, 100% { opacity: 0.25; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1.15); }
+  }
+
+  .letra {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.5em);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .revelar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease var(--d, 0s), transform 0.7s ease var(--d, 0s);
+  }
+  [data-listo] .letra,
+  [data-listo] .revelar { opacity: 1; transform: none; }
+
+  /* El degradado va en cada letra: Chrome ignora el transform de los hijos en background-clip:text */
+  .rotador {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: nowrap;
+    font-style: normal;
+  }
+  .rotador-caja { display: inline-flex; }
+  .rotador-letra {
+    display: inline-block;
+    background-clip: text;
+    color: transparent;
+    transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .titulo-degradado .letra {
+    background: linear-gradient(to bottom, var(--text) 30%, var(--text-2));
+    background-clip: text;
+    color: transparent;
+  }
+  .rotador-letra.pre { transform: translateY(115%); transition: none; }
+  .rotador-letra.out { transform: translateY(-118%); }
+
+  /* Respaldo 2D que flota (Escena3D flotar): solo celular, donde no hay 3D; sube, gira y respira en un ciclo */
+  @media (max-width: 47.99rem) {
+    .flotar { animation: flotar 7s ease-in-out infinite; }
+  }
+  @keyframes flotar {
+    50% { transform: translateY(-10px) rotate(1.5deg); opacity: 0.85; }
+  }
+  /* Robot 2D de Entrar (components/robot-2d.tsx), solo celular: parpadea ~150 ms cada 5 s y la antena pulsa */
+  @media (max-width: 47.99rem) {
+    .robot-ojos { animation: parpadeo 5s infinite; }
+    .robot-antena { animation: antena 2.4s ease-in-out infinite; }
+  }
+  .robot-ojos, .robot-antena { transform-box: fill-box; transform-origin: center; }
+  .robot-mirada { transition: transform 0.25s ease-out; } /* los ojos siguen al dedo (robot-2d.tsx) */
+  @keyframes parpadeo {
+    96%, 100% { transform: none; }
+    97.5% { transform: scaleY(0.1); }
+  }
+  @keyframes antena {
+    50% { transform: scale(0.8); opacity: 0.5; }
+  }
+
+  /* Órbita de herramientas en Entrar (HerramientasFlotantes): elipse centrada en el robot, en unidades del panel.
+     Una vuelta cada 140 s; cada ícono arranca desfasado (--i de --n). Del lado del título (cos < -0.45) se encoge
+     y se apaga: invisible entre 134° y 226°, es decir, desde abajo del texto hasta arriba del título. */
+  .orbita { container-type: size; }
+  .orbita-trazo {
+    position: absolute;
+    left: 33%;
+    top: 8%;
+    width: 58%;
+    height: 84%;
+    border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
+    border-radius: 50%;
+    mask-image: linear-gradient(to right, transparent 8%, black 45%);
+  }
+  .orbita-icono {
+    position: absolute;
+    left: 62%;
+    top: 50%;
+    translate: calc(29cqw * cos(var(--angulo)) - 50%) calc(42cqh * sin(var(--angulo)) - 50%);
+    animation: orbitar 140s linear infinite;
+    animation-delay: calc(var(--i) / var(--n) * -140s);
+  }
+  .orbita-ficha {
+    opacity: clamp(0, calc((cos(var(--angulo)) + 0.7) * 4), 1);
+    scale: clamp(0.5, calc(0.5 + (cos(var(--angulo)) + 0.7) * 2), 1);
+  }
+  @keyframes orbitar {
+    to { --angulo: 360deg; }
+  }
+
+  /* Entrada de resultados, pistas y huecos (useAparecer en components/actividades/comun.tsx): 180 ms, una vez.
+     Sin movimiento el componente no pone la clase. */
+  .aparecer { animation: aparecer 0.18s ease-out; }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(var(--aparecer-y, 0)) scale(var(--aparecer-escala, 0.98)); }
+  }
+
+  /* Subida de nivel (components/celebracion/ModalNivel.tsx): cada animación corre una vez y dura < 5 s (WCAG 2.2.2).
+     Con movimiento reducido o animaciones apagadas el componente no pone estas clases. */
+  .nivel-tarjeta { animation: nivel-entra 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .nivel-tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    width: 50%;
+    background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--text) 7%, transparent), transparent);
+    transform: skewX(-20deg);
+    animation: nivel-brillo 1.4s ease-in-out 0.5s both;
+    pointer-events: none;
+  }
+  .nivel-trofeo {
+    animation: nivel-trofeo 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards, nivel-balanceo 1.2s ease-in-out 0.9s;
+  }
+  .nivel-trofeo::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--warn) 45%, transparent);
+    animation: nivel-pulso 1.6s ease-out 0.3s 2 both;
+  }
+  @keyframes nivel-entra {
+    from { opacity: 0; transform: scale(0.85) translateY(14px); }
+  }
+  @keyframes nivel-brillo {
+    from { transform: skewX(-20deg) translateX(0); }
+    to { transform: skewX(-20deg) translateX(420%); }
+  }
+  @keyframes nivel-trofeo {
+    from { opacity: 0; transform: scale(0) rotate(-25deg); }
+  }
+  @keyframes nivel-balanceo {
+    20% { transform: rotate(-8deg) scale(1.04); }
+    45% { transform: rotate(6deg); }
+    70% { transform: rotate(-3deg); }
+  }
+  @keyframes nivel-pulso {
+    from { transform: scale(0.85); opacity: 0.9; }
+    to { transform: scale(1.8); opacity: 0; }
+  }
+
+  [data-quieto] .letra,
+  [data-quieto] .revelar,
+  [data-quieto] .splash,
+  [data-quieto] .robot-mirada { transition: none; }
+  [data-quieto] .orbita-icono { animation-play-state: paused; }
+  [data-quieto] .flotar,
+  [data-quieto] .robot-ojos,
+  [data-quieto] .robot-antena,
+  [data-quieto] .splash-puntos span,
+  [data-quieto] .splash-logo { animation: none; }
+  [data-quieto] .splash-puntos span { opacity: 0.7; }
+  @media (prefers-reduced-motion: reduce) {
+    .splash-puntos span { animation: none !important; opacity: 0.7; }
+    .flotar, .robot-ojos, .robot-antena { animation: none !important; }
+  }
+}
