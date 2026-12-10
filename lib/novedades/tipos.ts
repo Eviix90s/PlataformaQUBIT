@@ -7,6 +7,7 @@ export interface Noticia {
   fecha: string | null
   categoria: CategoriaNovedad
   idioma: 'es' | 'en'
+  imagen: string | null
 }
 
 export interface Evento {
@@ -14,8 +15,9 @@ export interface Evento {
   enlace: string
   fechas: string
   lugar: string
-  origen: 'devpost' | 'curado'
+  origen: 'devpost' | 'curado' | 'gdg'
   inicio?: string
+  imagen: string | null
 }
 
 export const CATEGORIAS_NOVEDAD: { id: CategoriaNovedad; nombre: string }[] = [

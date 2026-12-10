@@ -63,3 +63,16 @@ describe("validación", () => {
     expect(obtenerEventosCurados(f)[0]).toMatchObject({ origen: "curado", inicio: "2026-05-01", lugar: "CDMX" });
   });
 });
+
+describe("imagen en destacados y eventos", () => {
+  const dest = (img: string) => yaml(`- { id: a, tipo: aviso, titulo: T, resumen: R, fecha: "2026-01-01", imagen: "${img}" }`);
+  it("destacado acepta ruta local y https, rechaza el resto", () => {
+    expect(obtenerDestacados(dest("/novedades/a.webp"))[0].imagen).toBe("/novedades/a.webp");
+    expect(obtenerDestacados(dest("https://i.com/a.jpg"))[0].imagen).toBe("https://i.com/a.jpg");
+    expect(() => obtenerDestacados(dest("javascript:x"))).toThrow();
+  });
+  it("evento curado acepta imagen https", () => {
+    const f = yaml(`- { titulo: T, enlace: "https://a.com", inicio: "2026-05-01", fechas: "1 may", lugar: CDMX, organizador: GDG, imagen: "https://i.com/a.jpg" }`);
+    expect(obtenerEventosCurados(f)[0].imagen).toBe("https://i.com/a.jpg");
+  });
+});

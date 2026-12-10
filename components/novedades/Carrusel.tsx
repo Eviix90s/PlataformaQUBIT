@@ -1,44 +1,68 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, GraduationCap, Megaphone, Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useQuieto } from "@/components/presentacion";
 import Boton from "@/components/ui/Boton";
 import Tarjeta from "@/components/ui/Tarjeta";
 import type { Destacado } from "@/lib/novedades/contenido";
 import { CATEGORIAS_NOVEDAD } from "@/lib/novedades/tipos";
+import { Miniatura } from "./Portada";
+import { ETIQUETA } from "./piezas";
 
 const AVANCE_MS = 9000;
-const TIPOS = {
-  aviso: { texto: "Aviso", Icono: Megaphone },
-  evento: { texto: "Evento", Icono: CalendarDays },
-  curso: { texto: "Curso", Icono: GraduationCap },
-};
+const TIPOS = { aviso: "Aviso", evento: "Evento", curso: "Curso" };
 // Fecha sin hora (YYYY-MM-DD): se lee en UTC para que la zona horaria no la mueva al día anterior.
 const FECHA = new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const CONTROL =
   "inline-flex size-10 items-center justify-center rounded-lg border border-border bg-surface text-text-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** Destacados que rotan solos cada 9 s (patrón de carrusel de WAI-ARIA APG). Se detiene con el mouse encima, con el foco dentro, al pausar o sin movimiento. */
-export default function Carrusel({ destacados }: { destacados: Destacado[] }) {
+/**
+ * Destacados en páginas de 1, 2 (desde 512 px) o 3 (desde 896 px) tarjetas que avanzan solas cada 9 s (patrón de carrusel de WAI-ARIA APG).
+ * Se detiene con el mouse encima, con el foco dentro, al pausar o sin movimiento.
+ * Cuántas caben lo decide el CSS con el ancho del carrusel (container queries: la columna central cambia de ancho con los rieles laterales);
+ * aquí solo se lee. porVista fija ese número (pruebas).
+ */
+export default function Carrusel({ destacados, porVista: fijo }: { destacados: Destacado[]; porVista?: number }) {
   const quieto = useQuieto();
+  const pista = useRef<HTMLDivElement>(null);
+  // 3 en el servidor y en el primer render del cliente (la hidratación coincide); después se mide.
+  const [medido, setMedido] = useState(3);
   const [actual, setActual] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [encima, setEncima] = useState(false);
   const [foco, setFoco] = useState(false);
   const n = destacados.length;
-  const varios = n > 1;
-  const corriendo = varios && !quieto && !pausado && !encima && !foco;
+  // Con menos destacados que lugares no queda columna vacía.
+  const porVista = Math.max(1, Math.min(fijo ?? medido, n));
+  const paginas = Math.ceil(n / porVista);
+  const pagina = Math.min(actual, paginas - 1);
+  // La última página se recorre hacia atrás para llenarse: repite tarjetas en vez de dejar un hueco.
+  const inicio = Math.min(pagina * porVista, Math.max(0, n - porVista));
+  const varias = paginas > 1;
+  const corriendo = varias && !quieto && !pausado && !encima && !foco;
 
-  // Un temporizador por diapositiva: ir a mano a otra reinicia la cuenta.
+  // Ancho de la pista entre ancho de una tarjeta = tarjetas por vista.
+  useEffect(() => {
+    const el = pista.current;
+    if (fijo || !el) return;
+    const observador = new ResizeObserver(() => {
+      const ancho = (el.firstElementChild as HTMLElement | null)?.offsetWidth;
+      if (ancho) setMedido(Math.round(el.offsetWidth / ancho));
+    });
+    observador.observe(el);
+    return () => observador.disconnect();
+  }, [fijo]);
+
+  // Un temporizador por página: ir a mano a otra reinicia la cuenta.
   useEffect(() => {
     if (!corriendo) return;
-    const t = setTimeout(() => setActual((i) => (i + 1) % n), AVANCE_MS);
+    const t = setTimeout(() => setActual((pagina + 1) % paginas), AVANCE_MS);
     return () => clearTimeout(t);
-  }, [corriendo, actual, n]);
+  }, [corriendo, pagina, paginas]);
 
   if (n === 0) return null;
-  const ir = (i: number) => setActual((i + n) % n);
+  const ir = (i: number) => setActual((i + paginas) % paginas);
 
   return (
     <section
@@ -54,13 +78,14 @@ export default function Carrusel({ destacados }: { destacados: Destacado[] }) {
         if (!e.currentTarget.contains(e.relatedTarget)) setFoco(false);
       }}
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
+      {/* min-h-10: los controles aparecen tras medir y no deben empujar la página. */}
+      <div className="mb-3 flex min-h-10 items-center justify-between gap-3">
         <h2 id="destacados" className="text-base font-bold">
           Destacados
         </h2>
-        {varios && (
+        {varias && (
           <div className="flex gap-2">
-            <button type="button" aria-label="Anterior" onClick={() => ir(actual - 1)} className={CONTROL}>
+            <button type="button" aria-label="Anterior" onClick={() => ir(pagina - 1)} className={CONTROL}>
               <ChevronLeft aria-hidden="true" className="size-5" />
             </button>
             {/* Sin movimiento no hay rotación que pausar: solo quedan flechas y puntos. */}
@@ -73,73 +98,80 @@ export default function Carrusel({ destacados }: { destacados: Destacado[] }) {
                 {pausado ? <Play aria-hidden="true" className="size-4" /> : <Pause aria-hidden="true" className="size-4" />}
               </button>
             )}
-            <button type="button" aria-label="Siguiente" onClick={() => ir(actual + 1)} className={CONTROL}>
+            <button type="button" aria-label="Siguiente" onClick={() => ir(pagina + 1)} className={CONTROL}>
               <ChevronRight aria-hidden="true" className="size-5" />
             </button>
           </div>
         )}
       </div>
 
-      {/* Todas las diapositivas en la misma celda: la altura es la de la más alta y la página no salta. */}
-      <div aria-live={corriendo ? "off" : "polite"} className="grid">
-        {destacados.map((d, i) => {
-          const { texto, Icono } = TIPOS[d.tipo];
-          const activa = i === actual;
-          const externo = d.enlace?.startsWith("https://");
-          return (
-            <div
-              key={d.id}
-              role="group"
-              aria-roledescription="diapositiva"
-              aria-label={`${i + 1} de ${n}`}
-              aria-hidden={!activa}
-              className={`[grid-area:1/1] ${activa ? "visible opacity-100" : "invisible opacity-0"} ${quieto ? "" : "transition-[opacity,visibility] duration-500"}`}
-            >
-              <Tarjeta className="flex h-full flex-col gap-4 sm:flex-row sm:gap-5 sm:p-6">
-                <span
-                  aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-md border border-accent-brd bg-accent-dim text-accent"
-                >
-                  <Icono className="size-5" />
-                </span>
-                <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+      {/* overflow-clip (no hidden): el foco no puede desplazar la pista. -m-2 p-2: el recorte queda 8 px afuera y no corta el anillo de foco. */}
+      <div className="@container -m-2 overflow-clip p-2">
+        {/* -mx-2 con px-2 por tarjeta: cada tarjeta mide justo 1/porVista de la pista y el desplazamiento es exacto. */}
+        <div
+          ref={pista}
+          aria-live={corriendo ? "off" : "polite"}
+          className={`-mx-2 flex ${quieto ? "" : "transition-transform duration-500"}`}
+          style={{ transform: `translateX(-${(inicio * 100) / porVista}%)` }}
+        >
+          {destacados.map((d, i) => {
+            const visible = i >= inicio && i < inicio + porVista;
+            const externo = d.enlace?.startsWith("https://");
+            return (
+              <div
+                key={d.id}
+                role="group"
+                aria-roledescription="diapositiva"
+                aria-label={`${i + 1} de ${n}`}
+                aria-hidden={!visible}
+                inert={!visible}
+                className={`flex shrink-0 basis-full px-2 ${n >= 2 ? "@lg:basis-1/2" : ""} ${n >= 3 ? "@4xl:basis-1/3" : ""}`}
+              >
+                <Tarjeta className="flex w-full flex-col items-start gap-2">
+                  <Miniatura src={d.imagen} tipo={d.categoria ?? d.tipo} className="mb-2 aspect-video w-full rounded-md" />
                   <p className="flex flex-wrap items-center gap-x-2 text-xs text-text-3">
-                    <span className="font-semibold uppercase tracking-wider">{texto}</span>
+                    <span className="font-semibold uppercase tracking-wider">{TIPOS[d.tipo]}</span>
                     <span aria-hidden="true">·</span>
                     <time dateTime={d.fecha}>{FECHA.format(new Date(d.fecha))}</time>
                     {d.categoria && (
-                      <span className="rounded border border-border px-1.5 text-[10px] font-bold leading-4 tracking-wider text-text-2">
+                      <span className={ETIQUETA}>
                         {CATEGORIAS_NOVEDAD.find((c) => c.id === d.categoria)?.nombre}
                       </span>
                     )}
                   </p>
-                  <h3 className="font-display text-xl font-semibold tracking-tight">{d.titulo}</h3>
-                  <p className="max-w-prose text-sm text-text-2">{d.resumen}</p>
+                  <h3 className="font-display text-lg font-semibold leading-snug tracking-tight">{d.titulo}</h3>
+                  <p className="line-clamp-2 text-sm text-text-2">{d.resumen}</p>
                   {d.enlace && (
-                    <Boton href={d.enlace} className="mt-auto" target={externo ? "_blank" : undefined} rel={externo ? "noopener noreferrer" : undefined}>
+                    <Boton
+                      href={d.enlace}
+                      variante="secundario"
+                      className="mt-auto"
+                      target={externo ? "_blank" : undefined}
+                      rel={externo ? "noopener noreferrer" : undefined}
+                    >
                       {d.textoEnlace ?? "Ver más"}
                       {externo && <span className="sr-only"> (abre en otra pestaña)</span>}
                     </Boton>
                   )}
-                </div>
-              </Tarjeta>
-            </div>
-          );
-        })}
+                </Tarjeta>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      {varios && (
-        <div className="mt-2 flex justify-center gap-1">
-          {destacados.map((d, i) => (
+      {varias && (
+        <div className="mt-2 flex h-6 justify-center gap-1">
+          {Array.from({ length: paginas }, (_, i) => (
             <button
-              key={d.id}
+              key={i}
               type="button"
-              aria-label={`Ir a la diapositiva ${i + 1}`}
-              aria-current={i === actual ? "true" : undefined}
+              aria-label={`Ir a la página ${i + 1}`}
+              aria-current={i === pagina ? "true" : undefined}
               onClick={() => setActual(i)}
               className="group inline-flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-accent"
             >
-              <span aria-hidden="true" className={`h-1.5 rounded-full ${i === actual ? "w-5 bg-accent" : "w-1.5 bg-text-3 group-hover:bg-text"}`} />
+              <span aria-hidden="true" className={`h-1.5 rounded-full ${i === pagina ? "w-5 bg-accent" : "w-1.5 bg-text-3 group-hover:bg-text"}`} />
             </button>
           ))}
         </div>

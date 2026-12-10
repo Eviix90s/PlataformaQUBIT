@@ -1,7 +1,8 @@
 # Destacados del carrusel de /novedades.
 # tipo: aviso | evento | curso. fecha: YYYY-MM-DD. resumen: máximo 160 caracteres.
-# categoria (ia | ciberseguridad | automatizacion | linux), enlace y textoEnlace son opcionales.
+# categoria (ia | ciberseguridad | automatizacion | linux), imagen (/novedades/archivo.webp en public/ o https), enlace y textoEnlace son opcionales.
 - id: ia-generativa-disponible
+  imagen: /novedades/curso-ia-generativa.webp
   tipo: aviso
   titulo: "IA Generativa ya está disponible: 26 lecciones"
   resumen: "El primer curso de QUBIT ya está abierto, con 26 lecciones para aprender IA Generativa a tu ritmo."
@@ -10,6 +11,7 @@
   enlace: /cursos/ia-generativa
   textoEnlace: Ver el curso
 - id: mis-cursos-catalogo
+  imagen: /novedades/mi-aprendizaje.webp
   tipo: aviso
   titulo: "Nuevo: Mis cursos y catálogo con filtro"
   resumen: "Ahora puedes ver tus cursos en un solo lugar y explorar el catálogo filtrando por tema."
@@ -17,6 +19,7 @@
   enlace: /tablero
   textoEnlace: Ir al tablero
 - id: proximos-cursos
+  imagen: /novedades/entrar.webp
   tipo: aviso
   titulo: "Ciberseguridad, Linux y Automatización, próximamente"
   resumen: "Estamos preparando los siguientes cursos de QUBIT. Pronto estarán disponibles en el catálogo."

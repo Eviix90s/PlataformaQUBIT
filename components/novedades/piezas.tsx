@@ -13,10 +13,13 @@ export function EnlaceExterno({ href, className = "", lang, children }: { href: 
   );
 }
 
+/** Insignia pequeña con borde (Noticia, categoría, EN). */
+export const ETIQUETA = "rounded border border-border px-1.5 text-[10px] font-bold leading-4 tracking-wider text-text-2";
+
 /** Etiqueta "EN" de contenido en inglés; el lector de pantalla dice "en inglés" (no la preposición "en"). */
 export function EnIngles() {
   return (
-    <span className="rounded border border-border px-1.5 text-[10px] font-bold leading-4 tracking-wider text-text-2">
+    <span className={ETIQUETA}>
       <span aria-hidden="true">EN</span>
       <span className="sr-only">en inglés</span>
     </span>

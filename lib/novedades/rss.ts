@@ -28,6 +28,31 @@ function enlaceDe(bloque: string): string {
   return limpiar(atom ?? etiqueta(bloque, 'link') ?? '')
 }
 
+const atributo = (a: string, n: string) => a.match(new RegExp(`\\b${n}=["']([^"']+)["']`, 'i'))?.[1]
+
+// Solo https: http mezclaría contenido inseguro y javascript:/data: no son imágenes.
+export function soloHttps(url: string | undefined): string | null {
+  const u = url ? limpiar(url) : ''
+  return /^https:\/\/\S+$/i.test(u) ? u : null
+}
+
+// Orden: media:content (imagen) → media:thumbnail → enclosure de imagen → primer <img> del contenido (aquí sí se lee dentro del CDATA).
+function imagenDe(bloque: string): string | null {
+  const attrs = (tag: string) => [...bloque.matchAll(new RegExp(`<${tag}\\b([^>]*)>`, 'gi'))].map((m) => m[1])
+  const esImagen = (a: string) => { const t = atributo(a, 'type'), m = atributo(a, 'medium'); return (!t || /^image\//i.test(t)) && (!m || m === 'image') }
+  const url = (tag: string, filtro: (a: string) => boolean = () => true) => attrs(tag).filter(filtro).map((a) => soloHttps(atributo(a, 'url'))).find(Boolean) ?? null
+  return url('media:content', esImagen)
+    ?? url('media:thumbnail')
+    ?? url('enclosure', (a) => /^image\//i.test(atributo(a, 'type') ?? ''))
+    ?? soloHttps(bloque.match(/<img\b[^>]*?\bsrc=["']([^"']+)["']/i)?.[1])
+}
+
+/** og:image de una página (solo se lee esa etiqueta del <head>, nunca el texto de la nota). */
+export function imagenDePagina(html: string): string | null {
+  const meta = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]).find((m) => /\b(?:property|name)=["'](?:og:image|twitter:image)["']/i.test(m))
+  return soloHttps(meta && atributo(meta, 'content'))
+}
+
 function fechaIso(texto: string | undefined): string | null {
   const t = texto ? Date.parse(limpiar(texto)) : NaN
   return Number.isNaN(t) ? null : new Date(t).toISOString()
@@ -50,7 +75,7 @@ export function leerFeed(xml: string, fuente: { nombre: string; categoria: Categ
     noticias.push({
       titulo, enlace, fuente: nombre,
       fecha: fechaIso(etiqueta(bloque, 'pubDate') ?? etiqueta(bloque, 'updated') ?? etiqueta(bloque, 'published')),
-      categoria: fuente.categoria, idioma: fuente.idioma,
+      categoria: fuente.categoria, idioma: fuente.idioma, imagen: imagenDe(bloque),
     })
   }
   return noticias

@@ -1,26 +1,20 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { LayoutGrid, List } from "lucide-react";
 import { CATEGORIA, empezado } from "@/components/curso/datos";
 import TarjetaCurso from "@/components/tablero/TarjetaCurso";
 import { claseFiltro } from "@/components/ui/filtro";
-import { guardarConfig, leerConfig, suscribirConfig, type Config } from "@/lib/config";
+import SelectorVista, { useVista } from "@/components/ui/SelectorVista";
 import type { Curso } from "@/lib/contenido/tipos";
 import { useProgreso } from "@/lib/progreso/contexto";
 
 const CATEGORIAS = ["Todas", ...Object.values(CATEGORIA)];
-const OPCIONES_VISTA: { valor: Config["vista"]; texto: string; Icono: typeof List }[] = [
-  { valor: "cuadricula", texto: "Cuadrícula", Icono: LayoutGrid },
-  { valor: "lista", texto: "Lista", Icono: List },
-];
 
 export default function Cursos({ cursos, claves }: { cursos: Curso[]; claves: Record<string, string[]> }) {
   const { estado, listo } = useProgreso();
   const [filtro, setFiltro] = useState("Todas");
-  // Servidor y primer render: "cuadricula"; ya hidratado se lee lo guardado (y se sigue el evento de guardarConfig).
-  const vista = useSyncExternalStore(suscribirConfig, () => leerConfig().vista, () => "cuadricula" as const);
+  const vista = useVista();
   const propios = cursos.filter((c) => empezado(estado, c.id));
   const visibles = cursos.filter((c) => filtro === "Todas" || CATEGORIA[c.id] === filtro);
   const lista = vista === "lista";
@@ -67,20 +61,7 @@ export default function Cursos({ cursos, claves }: { cursos: Curso[]; claves: Re
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Vista" className="flex gap-2">
-            {OPCIONES_VISTA.map(({ valor, texto, Icono }) => (
-              <button
-                key={valor}
-                type="button"
-                aria-pressed={vista === valor}
-                onClick={() => guardarConfig({ vista: valor })}
-                className={claseFiltro(vista === valor)}
-              >
-                <Icono aria-hidden="true" className="size-4" />
-                {texto}
-              </button>
-            ))}
-          </div>
+          <SelectorVista />
         </div>
         <p aria-live="polite" className="mb-3 text-sm text-text-3">
           {visibles.length} {visibles.length === 1 ? "curso" : "cursos"}

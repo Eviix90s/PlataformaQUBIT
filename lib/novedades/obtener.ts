@@ -1,11 +1,14 @@
 // Solo servidor: lee fuentes externas (RSS y Devpost). No envía datos de usuarios.
 import { cacheLife } from 'next/cache'
 import { leerDevpost } from './devpost'
-import { FUENTES, URLS_DEVPOST } from './fuentes'
-import { leerFeed } from './rss'
+import { FUENTES, URLS_DEVPOST, URLS_GDG } from './fuentes'
+import { leerGdg } from './gdg'
+import { imagenDePagina, leerFeed } from './rss'
 import { CATEGORIAS_NOVEDAD, type Evento, type Noticia } from './tipos'
 
-const MAX_POR_CATEGORIA = 6
+const MAX_POR_CATEGORIA = 9
+// Para que un medio que publica mucho no llene su categoría.
+const MAX_POR_FUENTE = 3
 const CABECERAS = { 'User-Agent': 'QUBIT/1.0 (lector RSS)' }
 
 async function pedir(url: string): Promise<Response> {
@@ -25,7 +28,12 @@ export function juntarNoticias(resultados: Noticia[][]): Noticia[] {
   const todas = resultados.flat().filter((n) => !vistos.has(n.enlace) && vistos.add(n.enlace))
   const ms = (n: Noticia) => (n.fecha ? Date.parse(n.fecha) : Number.MIN_SAFE_INTEGER)
   todas.sort((a, b) => ms(b) - ms(a))
-  const porCategoria = CATEGORIAS_NOVEDAD.flatMap((c) => todas.filter((n) => n.categoria === c.id).slice(0, MAX_POR_CATEGORIA))
+  const porCategoria = CATEGORIAS_NOVEDAD.flatMap((c) => {
+    const cuenta = new Map<string, number>()
+    return todas
+      .filter((n) => n.categoria === c.id && cuenta.set(n.fuente, (cuenta.get(n.fuente) ?? 0) + 1).get(n.fuente)! <= MAX_POR_FUENTE)
+      .slice(0, MAX_POR_CATEGORIA)
+  })
   // "Todas" muestra la lista completa: otra vez de la más nueva a la más vieja.
   return porCategoria.sort((a, b) => ms(b) - ms(a))
 }
@@ -37,13 +45,21 @@ export function juntarEventos(resultados: Evento[][]): Evento[] {
   return mezclados.filter((e) => !vistos.has(e.enlace) && vistos.add(e.enlace))
 }
 
-// Si todo falló no se guarda 6 h el vacío (ni se pisa la última lista buena): se reintenta pronto.
-const VIDA = { stale: 300, revalidate: 21600, expire: 86400 }
+/** A las notas cuyo feed no trae imagen se les busca la og:image de su página; si falla, se quedan con la portada. */
+export async function completarImagenes(noticias: Noticia[]): Promise<Noticia[]> {
+  return Promise.all(noticias.map(async (n) => {
+    if (n.imagen || !n.enlace.startsWith('https://')) return n
+    try { return { ...n, imagen: imagenDePagina(await (await pedir(n.enlace)).text()) } } catch { return n }
+  }))
+}
+
+// Si todo falló no se guarda 1 h el vacío (ni se pisa la última lista buena): se reintenta pronto.
+const VIDA = { stale: 300, revalidate: 3600, expire: 86400 }
 const fijarVida = (hay: boolean) => (hay ? cacheLife(VIDA) : cacheLife('minutes'))
 
 export async function obtenerNoticias(): Promise<Noticia[]> {
   'use cache'
-  const r = juntarNoticias(await leerFuentes())
+  const r = await completarImagenes(juntarNoticias(await leerFuentes()))
   fijarVida(r.length > 0)
   return r
 }
@@ -52,6 +68,14 @@ export async function obtenerEventosDevpost(): Promise<Evento[]> {
   'use cache'
   const r = await Promise.allSettled(URLS_DEVPOST.map(async (u) => leerDevpost(await (await pedir(u)).json())))
   const eventos = juntarEventos(r.flatMap((x) => (x.status === 'fulfilled' ? [x.value] : [])))
+  fijarVida(eventos.length > 0)
+  return eventos
+}
+
+export async function obtenerEventosMexico(): Promise<Evento[]> {
+  'use cache'
+  const r = await Promise.allSettled(URLS_GDG.map(async (u) => leerGdg(await (await pedir(u)).json())))
+  const eventos = r.flatMap((x) => (x.status === 'fulfilled' ? x.value : [])).sort((a, b) => (a.inicio ?? '').localeCompare(b.inicio ?? ''))
   fijarVida(eventos.length > 0)
   return eventos
 }
