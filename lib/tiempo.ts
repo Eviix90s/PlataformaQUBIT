@@ -2,6 +2,8 @@
 import { useSyncExternalStore } from "react";
 
 const CLAVE = "cgia-tiempo";
+// Momento (ms) del último minuto contado, compartido entre ventanas.
+const CLAVE_ULTIMO = "cgia-tiempo-ultimo";
 const VACIO: Record<string, number> = {};
 
 /** Fecha local 'YYYY-MM-DD' (la misma forma que usa el progreso). */
@@ -34,8 +36,15 @@ export function leerTiempo(): Record<string, number> {
   return tiempo;
 }
 
-/** Suma un minuto al día de hoy. */
-export function sumarMinuto(hoy = fechaLocal()): void {
+/** Suma un minuto al día de hoy. Si otra ventana ya contó este minuto (hace menos de 55 s), no suma. */
+export function sumarMinuto(hoy = fechaLocal(), ahora = Date.now()): void {
+  try {
+    const ultimo = Number(localStorage.getItem(CLAVE_ULTIMO));
+    if (ultimo > 0 && ahora - ultimo >= 0 && ahora - ultimo < 55_000) return;
+    localStorage.setItem(CLAVE_ULTIMO, String(ahora));
+  } catch {
+    return; // almacenamiento bloqueado: no se cuenta
+  }
   const tiempo = { ...leerTiempo(), [hoy]: Math.min((leerTiempo()[hoy] ?? 0) + 1, 1440) };
   try {
     localStorage.setItem(CLAVE, JSON.stringify(tiempo));

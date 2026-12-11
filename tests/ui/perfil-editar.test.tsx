@@ -91,13 +91,13 @@ describe("Perfil — actividad e insignias", () => {
     const lista = screen.getByRole("list", { name: "Insignias" });
     expect(within(lista).getByRole("button", { name: /Hola, mundo\s*Ganada/ })).toBeInTheDocument();
     expect(within(lista).getByRole("button", { name: /Foto lista\s*Bloqueada, 0%/ })).toBeInTheDocument();
-    expect(screen.getByText(/de 10 ganadas/)).toHaveTextContent("1 de 10 ganadas");
+    expect(screen.getByText(/de 11 ganadas/)).toHaveTextContent("1 de 11 ganadas");
     await userEvent.click(within(lista).getByRole("button", { name: /Cinco lecciones/ }));
     expect(screen.getByText("Completa cinco lecciones.")).toBeInTheDocument();
     expect(screen.getByText("0 de 5 lecciones")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Avance de Cinco lecciones" })).toHaveAttribute("aria-valuenow", "0");
     await userEvent.click(within(lista).getByRole("button", { name: /Curso completo: IA Generativa/ }));
-    expect(screen.getByText("0 de 26 lecciones")).toBeInTheDocument();
+    expect(screen.getByText("0 de 23 lecciones")).toBeInTheDocument();
   });
 
   it("las pestañas de Publicaciones, Comentarios y Reacciones dicen Próximamente", async () => {

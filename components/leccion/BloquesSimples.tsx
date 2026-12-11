@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import Markdown from "react-markdown";
 import { ExternalLink, MessageCircleQuestion, School } from "lucide-react";
+import ImagenAmpliable from "./ImagenAmpliable";
 import { esActividad, type Bloque, type TipoSimple, type ValorDe } from "@/lib/contenido/tipos";
 
 // Componentes de servidor: llegan ya pintados a RenderBloques, así react-markdown no viaja al navegador.
@@ -74,7 +75,17 @@ export function Video({ valor }: PropsDe<"video">) {
   );
 }
 
-const SIMPLES: { [K in TipoSimple]: ComponentType<PropsDe<K>> } = { texto: Texto, gancho: Gancho, aula: Aula, video: Video };
+/** Captura de la plataforma con su explicación. Todas las capturas se guardan a 1568 × 720. */
+export function Imagen({ valor }: PropsDe<"imagen">) {
+  return (
+    <figure>
+      <ImagenAmpliable src={valor.src} alt={valor.alt} />
+      <figcaption className="mt-2 text-sm text-text-3">{valor.pie}</figcaption>
+    </figure>
+  );
+}
+
+const SIMPLES: { [K in TipoSimple]: ComponentType<PropsDe<K>> } = { texto: Texto, gancho: Gancho, aula: Aula, video: Video, imagen: Imagen };
 
 /** Bloques sin interacción de la lección, pintados en el servidor, por id de bloque (para RenderBloques). */
 export function pintarSimples(bloques: Bloque[]): Record<string, ReactNode> {

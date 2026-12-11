@@ -9,14 +9,6 @@ objetivos:
   - Escribir instrucciones claras para obtener resultados útiles.
   - Preparar clases, exámenes y material didáctico con ayuda de la IA.
 modulos:
-  - id: m0
-    num: M0
-    titulo: Introducción al curso
-    descripcion: Conoce la plataforma, la metodología y lo que lograrás al finalizar el programa.
-    lecciones:
-      - { id: m0l1, titulo: Bienvenida al curso, minutos: 3 }
-      - { id: m0l2, titulo: "¿Cómo funciona la plataforma? (1 de 2)", minutos: 6 }
-      - { id: m0l3, titulo: "¿Cómo funciona la plataforma? (2 de 2)", minutos: 6 }
   - id: m1
     num: M1
     titulo: "¿Qué es la IA Generativa?"

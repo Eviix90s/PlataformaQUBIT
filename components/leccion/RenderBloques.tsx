@@ -3,14 +3,16 @@
 import { Fragment, memo, useEffect, type ComponentType, type ReactNode } from "react";
 import { CheckCircle2, Check } from "lucide-react";
 import { REGISTRO, type PropsActividad } from "@/components/actividades/registro";
-import BarraProgreso from "@/components/ui/BarraProgreso";
 import Boton from "@/components/ui/Boton";
 import { esActividad, type Bloque, type TipoActividad } from "@/lib/contenido/tipos";
 import { useProgreso } from "@/lib/progreso/contexto";
+import BarraLeccion from "./BarraLeccion";
 
 type Props = {
   leccionKey: string;
   bloques: Bloque[];
+  /** false cuando la barra de avance ya va en el banner de la página. */
+  barra?: boolean;
   /** Bloques sin interacción ya pintados en el servidor (pintarSimples), por id de bloque. */
   simples: Record<string, ReactNode>;
 };
@@ -24,7 +26,7 @@ const Actividad = memo(function Actividad({ id, bloque, resuelta, registrar }: P
 });
 
 /** Barra de actividades, los bloques de la lección (actividades vía REGISTRO) y su cierre. */
-export default function RenderBloques({ leccionKey, bloques, simples }: Props) {
+export default function RenderBloques({ leccionKey, bloques, simples, barra = true }: Props) {
   const { estado, listo, registrarActividad, completarLeccion } = useProgreso();
   const idDe = (b: Bloque) => `${leccionKey}#${b.value.id}`;
   const resuelta = (b: Bloque) => estado.actividades[idDe(b)]?.correcto === true;
@@ -38,22 +40,11 @@ export default function RenderBloques({ leccionKey, bloques, simples }: Props) {
     if (listo && todas && !completa) completarLeccion(leccionKey);
   }, [listo, todas, completa, leccionKey, completarLeccion]);
 
-  const pct = actividades.length ? Math.round((hechas / actividades.length) * 100) : completa ? 100 : 0;
-  const detalle = actividades.length ? `Actividades resueltas: ${hechas} de ${actividades.length}` : "Avance de la lección";
+  const ids = actividades.map((b) => b.value.id);
 
   return (
     <>
-      <div className="mt-5 flex items-center gap-3">
-        <BarraProgreso value={pct} etiqueta={detalle} />
-        <span aria-hidden="true" className="w-10 shrink-0 text-right text-xs font-bold text-logro">
-          {pct}%
-        </span>
-      </div>
-      {actividades.length > 0 && (
-        <p aria-hidden="true" className="mt-1 text-xs text-text-3">
-          {detalle}
-        </p>
-      )}
+      {barra && <BarraLeccion leccionKey={leccionKey} ids={ids} className="mt-5" />}
 
       <div className="mt-8 flex flex-col gap-6">
         {bloques.map((b) => {

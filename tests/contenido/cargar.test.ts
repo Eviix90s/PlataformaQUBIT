@@ -46,22 +46,27 @@ describe("contenido real", () => {
   it("todo content/**/*.yaml pasa el esquema", () => {
     expect(() => validarContenido()).not.toThrow();
   });
-  it("obtenerCursos devuelve 4 cursos en orden del catálogo", () => {
-    expect(obtenerCursos().map((c) => c.id)).toEqual(["ia-generativa", "ciberseguridad", "linux", "automatizacion"]);
+  it("obtenerCursos devuelve 5 cursos en orden del catálogo, con Primeros pasos al frente", () => {
+    expect(obtenerCursos().map((c) => c.id)).toEqual(["primeros-pasos", "ia-generativa", "ciberseguridad", "linux", "automatizacion"]);
   });
-  it("IA Generativa tiene M0..M6 y la lección m0l1 existe", () => {
-    const ia = obtenerCursos()[0];
-    expect(ia.modulos.map((m) => m.num)).toEqual(["M0", "M1", "M2", "M3", "M4", "M5", "M6"]);
-    const l = obtenerLeccion("ia-generativa", "m0", "m0l1");
-    expect(l.titulo).toBe("Bienvenida al curso");
+  it("IA Generativa tiene M1..M6 (sin la introducción) y Primeros pasos abre con su bienvenida", () => {
+    const [pasos, ia] = obtenerCursos();
+    expect(ia.modulos.map((m) => m.num)).toEqual(["M1", "M2", "M3", "M4", "M5", "M6"]);
+    expect(pasos.modulos.flatMap((m) => m.lecciones.map((x) => x.id))).toEqual(["l1", "l2", "l3", "l4", "l5", "l6", "l7"]);
+    const l = obtenerLeccion("primeros-pasos", "m1", "l1");
+    expect(l.titulo).toBe("Bienvenida a QUBIT");
     expect(l.minutos).toBe(3);
-    expect(l.bloques.map((b) => b.discriminant)).toEqual(["gancho", "texto", "aula"]);
+    expect(l.bloques.map((b) => b.discriminant)).toEqual(["gancho", "texto", "texto", "aula"]);
   });
   it("rutasDeLecciones solo incluye lecciones con archivo", () => {
     expect(rutasDeLecciones()).toEqual([
-      { cursoId: "ia-generativa", moduloId: "m0", leccionId: "m0l1" },
-      { cursoId: "ia-generativa", moduloId: "m0", leccionId: "m0l2" },
-      { cursoId: "ia-generativa", moduloId: "m0", leccionId: "m0l3" },
+      { cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l1" },
+      { cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l2" },
+      { cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l3" },
+      { cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l4" },
+      { cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l5" },
+      { cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l6" },
+      { cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l7" },
       { cursoId: "ia-generativa", moduloId: "m1", leccionId: "m1l1" },
       { cursoId: "ia-generativa", moduloId: "m1", leccionId: "m1l2" },
       { cursoId: "ia-generativa", moduloId: "m1", leccionId: "m1l3" },
@@ -87,9 +92,9 @@ describe("contenido real", () => {
       { cursoId: "ia-generativa", moduloId: "m6", leccionId: "m6l3" },
     ]);
   });
-  it("el recorrido m0l2 + m0l3 usa cada tipo de actividad una vez, 5 y 5, con las pesadas separadas", () => {
-    const [l2, l3] = ["m0l2", "m0l3"].map((id) => obtenerLeccion("ia-generativa", "m0", id));
-    expect([l2.titulo, l3.titulo]).toEqual(["¿Cómo funciona la plataforma? (1 de 2)", "¿Cómo funciona la plataforma? (2 de 2)"]);
+  it("el recorrido de Primeros pasos (l4 + l5) usa cada tipo de actividad una vez, 5 y 5, con las pesadas separadas", () => {
+    const [l2, l3] = ["l4", "l5"].map((id) => obtenerLeccion("primeros-pasos", "m1", id));
+    expect([l2.titulo, l3.titulo]).toEqual(["Cómo es una lección (1 de 2)", "Cómo es una lección (2 de 2)"]);
     const [a2, a3] = [l2, l3].map((l) => l.bloques.map((b) => b.discriminant).filter(esActividad));
     expect([a2.length, a3.length]).toEqual([5, 5]);
     expect([...a2, ...a3].sort()).toEqual([...TIPOS_ACTIVIDAD].sort());
@@ -103,20 +108,23 @@ describe("contenido real", () => {
       expect(JSON.stringify(l.bloques)).not.toMatch(/constancia|certificad|diploma/i); // sin promesas de documentos oficiales
     }
   });
-  it("cada lección de IA Generativa sigue el formato", () => {
-    const rutas = rutasDeLecciones().filter((r) => r.cursoId === "ia-generativa");
+  it("cada lección sigue el formato", () => {
+    const rutas = rutasDeLecciones();
     expect(rutas.length).toBeGreaterThan(0);
     for (const { cursoId, moduloId, leccionId } of rutas) {
       const { bloques } = obtenerLeccion(cursoId, moduloId, leccionId);
       const tipos = bloques.map((b) => b.discriminant as string);
-      const actividades = tipos.filter((t) => !["texto", "gancho", "aula", "video"].includes(t));
+      const actividades = tipos.filter((t) => !["texto", "gancho", "aula", "video", "imagen"].includes(t));
       expect([leccionId, tipos[0]]).toEqual([leccionId, "gancho"]);
       expect([leccionId, tipos.at(-1)]).toEqual([leccionId, "aula"]);
-      // m0l1 es la bienvenida: no lleva actividades
-      if (leccionId !== "m0l1") expect(actividades.length, leccionId).toBeGreaterThanOrEqual(2);
-      // el recorrido de M0 usa phishing y terminal a propósito
-      if (moduloId !== "m0") expect(actividades, leccionId).not.toContain("phishing");
-      if (moduloId !== "m0") expect(actividades, leccionId).not.toContain("terminal");
+      const pasos = cursoId === "primeros-pasos";
+      // la bienvenida de Primeros pasos no lleva actividades
+      if (!(pasos && leccionId === "l1")) expect(actividades.length, `${cursoId}/${moduloId}/${leccionId}`).toBeGreaterThanOrEqual(2);
+      // el recorrido de Primeros pasos usa phishing y terminal a propósito
+      if (!pasos) expect(actividades, leccionId).not.toContain("phishing");
+      if (!pasos) expect(actividades, leccionId).not.toContain("terminal");
+      // las capturas son archivos de public/primeros-pasos/ y llevan descripción
+      for (const b of bloques) if (b.discriminant === "imagen") expect(b.value.src, leccionId).toMatch(/^\/primeros-pasos\/[\w-]+\.webp$/);
       expect(JSON.stringify(bloques), leccionId).not.toMatch(/constancia|certificad|diploma/i);
     }
   });

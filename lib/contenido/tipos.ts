@@ -1,4 +1,4 @@
-export type CursoId = 'ia-generativa' | 'ciberseguridad' | 'linux' | 'automatizacion'
+export type CursoId = 'primeros-pasos' | 'ia-generativa' | 'ciberseguridad' | 'linux' | 'automatizacion'
 export interface LeccionResumen { id: string; titulo: string; minutos: number }
 export interface Modulo { id: string; num: string; titulo: string; descripcion: string; lecciones: LeccionResumen[] }
 export interface Curso { id: CursoId; titulo: string; lema: string; descripcion: string; estado: 'activo' | 'pronto'; objetivos: string[]; modulos: Modulo[] }
@@ -7,6 +7,7 @@ export type Bloque =
   | { discriminant: 'gancho';         value: { id: string; pregunta: string } }
   | { discriminant: 'aula';           value: { id: string; idea: string } }
   | { discriminant: 'video';          value: { id: string; titulo: string; url: string } }
+  | { discriminant: 'imagen';         value: { id: string; src: string; alt: string; pie: string } } // captura de la plataforma, en public/
   | { discriminant: 'opcionMultiple'; value: { id: string; pregunta: string; opciones: { texto: string; correcta: boolean; retro: string }[] } }
   | { discriminant: 'verdaderoFalso'; value: { id: string; tarjetas: { afirmacion: string; verdadera: boolean; retro: string }[] } }
   | { discriminant: 'ordenar';        value: { id: string; instruccion: string; pasos: string[]; retro: string } } // pasos en orden correcto
@@ -18,7 +19,7 @@ export type Bloque =
   | { discriminant: 'comparador';     value: { id: string; pregunta: string; a: { prompt: string; respuesta: string }; b: { prompt: string; respuesta: string }; mejor: 'a' | 'b'; retro: string } }
   | { discriminant: 'reflexion';      value: { id: string; pregunta: string } }
 export type ValorDe<K extends Bloque['discriminant']> = Extract<Bloque, { discriminant: K }>['value']
-export type TipoSimple = 'texto' | 'gancho' | 'aula' | 'video' // sin interacción: se pintan en el servidor
+export type TipoSimple = 'texto' | 'gancho' | 'aula' | 'video' | 'imagen' // sin interacción: se pintan en el servidor
 export type TipoActividad = Exclude<Bloque['discriminant'], TipoSimple>
 export interface Leccion extends LeccionResumen { cursoId: CursoId; moduloId: string; bloques: Bloque[] }
 

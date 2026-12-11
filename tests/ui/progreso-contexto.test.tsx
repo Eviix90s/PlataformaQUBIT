@@ -203,7 +203,7 @@ describe("Encabezado", () => {
     expect(screen.getByText("TecNM · Plataforma Educativa")).toHaveClass("hidden", "sm:block", "uppercase");
     expect(screen.getByRole("button", { name: "Notificaciones" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /cambiar a tema/i })).toBeNull();
-    expect(screen.getByRole("link", { name: "Ajustes" })).toHaveAttribute("href", "/ajustes");
-    expect(screen.getByRole("link", { name: "Perfil" })).toHaveAttribute("href", "/perfil");
+    expect(screen.getByRole("button", { name: "Ajustes" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: "Perfil" })).toHaveAttribute("aria-expanded", "false");
   });
 });

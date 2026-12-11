@@ -1,0 +1,23 @@
+id: primeros-pasos
+titulo: Primeros pasos en QUBIT
+lema: Conoce la plataforma
+descripcion: "Un recorrido corto por QUBIT: la barra de arriba, tus cursos, Novedades y tu perfil. Recomendado si acabas de llegar."
+estado: activo
+objetivos:
+  - Encontrar cursos, noticias y eventos con la búsqueda.
+  - Seguir tu avance y continuar donde te quedaste.
+  - Resolver los diez tipos de actividad de las lecciones.
+  - Cuidar tu racha y ponerte tus propias metas.
+modulos:
+  - id: m1
+    num: M1
+    titulo: Conoce QUBIT
+    descripcion: Cada lección te muestra una parte de la plataforma y te pide probarla en el momento.
+    lecciones:
+      - { id: l1, titulo: Bienvenida a QUBIT, minutos: 3 }
+      - { id: l2, titulo: La barra de arriba, minutos: 5 }
+      - { id: l3, titulo: Mi aprendizaje, minutos: 4 }
+      - { id: l4, titulo: "Cómo es una lección (1 de 2)", minutos: 6 }
+      - { id: l5, titulo: "Cómo es una lección (2 de 2)", minutos: 6 }
+      - { id: l6, titulo: Novedades, minutos: 4 }
+      - { id: l7, titulo: "Tu perfil, tu racha y tus metas", minutos: 6 }

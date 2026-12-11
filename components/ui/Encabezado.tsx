@@ -3,14 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Newspaper, Settings, User } from "lucide-react";
+import { BookOpen, Newspaper } from "lucide-react";
 import icono from "@/app/icon.png";
-import Foto from "@/components/perfil/Foto";
-import { usePerfil } from "@/lib/perfil";
 import { useProgreso } from "@/lib/progreso/contexto";
 import Buscador from "./Buscador";
 import Pildora from "./Pildora";
 import Campana from "./Campana";
+import MenuAjustes from "./MenuAjustes";
+import MenuPerfil from "./MenuPerfil";
 
 const foco =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -23,7 +23,6 @@ const SECCIONES = [
 export default function Encabezado() {
   const { xp, nivel } = useProgreso();
   const ruta = usePathname();
-  const perfil = usePerfil();
   return (
     <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border bg-surface px-4 py-3">
       <Link
@@ -90,24 +89,8 @@ export default function Encabezado() {
           <span className="sr-only">, {nivel.pct}% hacia el siguiente nivel. Ver mi experiencia</span>
         </Link>
         <Campana className={BOTON} />
-        <Link
-          href="/ajustes"
-          aria-label="Ajustes"
-          title="Ajustes"
-          aria-current={ruta === "/ajustes" ? "page" : undefined}
-          className={BOTON}
-        >
-          <Settings aria-hidden="true" className="size-5" />
-        </Link>
-        <Link
-          href="/perfil"
-          aria-label="Perfil"
-          title="Perfil"
-          aria-current={ruta === "/perfil" ? "page" : undefined}
-          className={`${BOTON} overflow-hidden`}
-        >
-          {perfil.foto ? <Foto foto={perfil.foto} className="size-full rounded-[7px]" /> : <User aria-hidden="true" className="size-5" />}
-        </Link>
+        <MenuAjustes className={BOTON} actual={ruta === "/ajustes"} />
+        <MenuPerfil className={BOTON} actual={ruta === "/perfil"} />
       </div>
     </header>
   );

@@ -1,0 +1,83 @@
+# La barra de arriba: búsqueda, campana, engrane, nivel y perfil. Los textos describen la interfaz: si cambia, se actualizan aquí.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Si quisieras encontrar todo lo que hay sobre Linux en QUBIT, ¿por dónde empezarías?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        La barra de arriba te acompaña en todas las páginas. De izquierda a derecha tiene el logo, los accesos a **Mi aprendizaje** y **Novedades**, la **búsqueda**, tu **nivel**, la **campana**, el **engrane** y tu **perfil**.
+
+  - discriminant: imagen
+    value:
+      id: i1
+      src: /primeros-pasos/barra.webp
+      alt: "La barra de arriba de QUBIT con la búsqueda abierta y resultados repartidos en pestañas."
+      pie: "La búsqueda abre un panel debajo de la barra, con una pestaña por cada tipo de resultado."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        **Pruébalo ahora.** Escribe la palabra *linux* en la búsqueda. Desde la segunda letra se abre un panel con los resultados, y no importa si escribes con mayúsculas o sin acentos.
+
+        Las lecciones se abren aquí mismo. Las noticias, los eventos y los cursos gratis se abren en otra pestaña, porque viven en otros sitios.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Después de escribir en la búsqueda, ¿en qué pestañas se reparten los resultados?"
+      opciones:
+        - texto: "Cursos, Noticias, Eventos y Cursos gratis"
+          correcta: true
+          retro: "Así es. Cada pestaña dice cuántos resultados tiene, y se abre sola la primera que encontró algo."
+        - texto: "Fáciles, Intermedios y Avanzados"
+          correcta: false
+          retro: "La búsqueda no separa por dificultad, sino por tipo de contenido. Vuelve a escribir y mira los nombres de las pestañas."
+        - texto: "Hoy, Esta semana y Este mes"
+          correcta: false
+          retro: "No se ordenan por fecha. Vuelve a escribir y mira los nombres de las pestañas."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        La **campana** junta los avisos: novedades de la plataforma, eventos en México y tus logros. El número rojo dice cuántos no has leído. En cada aviso puedes marcarlo como leído, fijarlo arriba o borrarlo.
+
+        El **engrane** cambia entre tema claro y oscuro con un clic, y te lleva a **Ajustes**, donde también eliges el tamaño del texto y si quieres animaciones.
+
+        La pastilla que dice **Nivel · XP** te lleva a tu experiencia, y el ícono de persona abre tu perfil.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Une cada parte de la barra con lo que hace.
+      pares:
+        - izquierda: La búsqueda
+          derecha: "Encuentra cursos, noticias y eventos"
+        - izquierda: La campana
+          derecha: Reúne los avisos y tus logros
+        - izquierda: El engrane
+          derecha: Cambia entre tema claro y oscuro
+        - izquierda: La pastilla de nivel
+          derecha: Te lleva a tu experiencia
+      retro: "Con esas cuatro te mueves por toda la plataforma sin perderte."
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Un aviso de la campana se puede fijar para que quede arriba de los demás."
+          verdadera: true
+          retro: "Sí, con el botón de la tachuela. Sirve para no perder de vista un evento que te interesa."
+        - afirmacion: "Para cambiar al tema oscuro hay que entrar a la página de Ajustes."
+          verdadera: false
+          retro: "No hace falta: el engrane abre un menú con los botones Claro y Oscuro."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Abre la campana y fija el aviso que más te interese. Si es un evento, anótalo en tu agenda o compártelo con tu grupo."

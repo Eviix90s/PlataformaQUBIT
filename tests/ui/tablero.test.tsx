@@ -50,7 +50,28 @@ const misCursos = () => screen.getByRole("region", { name: "Mis cursos" });
 describe("Tablero", () => {
   it("'Continúa' usa el contenido real: primera lección con archivo", () => {
     render(<Tablero />, { wrapper: envoltorio });
-    expect(screen.getByRole("link", { name: /empezar/i })).toHaveAttribute("href", "/cursos/ia-generativa/m0/m0l1");
+    // Quien acaba de llegar: se le invita a Primeros pasos y puede saltárselo.
+    expect(screen.getByRole("link", { name: /empezar/i })).toHaveAttribute("href", "/cursos/primeros-pasos/m1/l1");
+    expect(screen.getByRole("link", { name: "Explorar por mi cuenta" })).toHaveAttribute("href", "#explorar");
+  });
+
+  it("'Continúa' sigue el curso empezado; al terminar Primeros pasos, invita al siguiente curso", () => {
+    progresoGuardado({ "ia-generativa/m1/m1l1": "2026-12-10" });
+    const { unmount } = render(<Tablero />, { wrapper: envoltorio });
+    expect(screen.getByRole("link", { name: /continuar/i })).toHaveAttribute("href", "/cursos/ia-generativa/m1/m1l2");
+    expect(screen.queryByRole("link", { name: "Explorar por mi cuenta" })).toBeNull();
+    unmount();
+    progresoGuardado(Object.fromEntries(["l1", "l2", "l3", "l4", "l5", "l6", "l7"].map((l) => [`primeros-pasos/m1/${l}`, "2026-12-10"])));
+    render(<Tablero />, { wrapper: envoltorio });
+    expect(screen.getByRole("link", { name: /empezar/i })).toHaveAttribute("href", "/cursos/ia-generativa/m1/m1l1");
+  });
+
+  it("Primeros pasos va primero en el catálogo, con la etiqueta Recomendado", () => {
+    render(<Tablero />, { wrapper: envoltorio });
+    const tarjetas = within(catalogo()).getAllByRole("article");
+    expect(tarjetas[0]).toHaveAccessibleName("Primeros pasos en QUBIT");
+    expect(tarjetas[0]).toHaveTextContent("Recomendado");
+    expect(tarjetas[1]).toHaveTextContent("Disponible");
   });
 
   it("un curso pronto no es enlace y dice Próximamente", () => {
@@ -67,17 +88,17 @@ describe("Tablero", () => {
     expect(within(ia).getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
   });
 
-  it("tras completar las 26 lecciones con archivo (M0 a M6) la tarjeta dice '26 de 26 lecciones disponibles' junto al 100%", () => {
+  it("tras completar las 23 lecciones con archivo (M1 a M6) la tarjeta dice '23 de 23 lecciones disponibles' junto al 100%", () => {
     progresoGuardado(Object.fromEntries(
-      ["m0/m0l1", "m0/m0l2", "m0/m0l3", "m1/m1l1", "m1/m1l2", "m1/m1l3", "m1/m1l4", "m2/m2l1", "m2/m2l2", "m2/m2l3", "m2/m2l4", "m3/m3l1", "m3/m3l2", "m3/m3l3", "m3/m3l4", "m4/m4l1", "m4/m4l2", "m4/m4l3", "m4/m4l4", "m5/m5l1", "m5/m5l2", "m5/m5l3", "m5/m5l4", "m6/m6l1", "m6/m6l2", "m6/m6l3"].map((l) => [`ia-generativa/${l}`, "2026-11-29"]),
+      ["m1/m1l1", "m1/m1l2", "m1/m1l3", "m1/m1l4", "m2/m2l1", "m2/m2l2", "m2/m2l3", "m2/m2l4", "m3/m3l1", "m3/m3l2", "m3/m3l3", "m3/m3l4", "m4/m4l1", "m4/m4l2", "m4/m4l3", "m4/m4l4", "m5/m5l1", "m5/m5l2", "m5/m5l3", "m5/m5l4", "m6/m6l1", "m6/m6l2", "m6/m6l3"].map((l) => [`ia-generativa/${l}`, "2026-11-29"]),
     ));
     render(<Tablero />, { wrapper: envoltorio });
     const ia = within(catalogo()).getByRole("article", { name: "IA Generativa" });
-    expect(within(ia).getByText("26 de 26 lecciones disponibles")).toBeInTheDocument();
+    expect(within(ia).getByText("23 de 23 lecciones disponibles")).toBeInTheDocument();
     expect(
-      within(ia).getByRole("progressbar", { name: "Avance en IA Generativa: 26 de 26 lecciones disponibles" }),
+      within(ia).getByRole("progressbar", { name: "Avance en IA Generativa: 23 de 23 lecciones disponibles" }),
     ).toHaveAttribute("aria-valuenow", "100");
-    expect(within(ia).getByText(/· 26 lecciones ·/)).toBeInTheDocument(); // total del curso, aparte del avance
+    expect(within(ia).getByText(/· 23 lecciones ·/)).toBeInTheDocument(); // total del curso, aparte del avance
   });
 
   it("muestra nivel, XP, racha e insignias (ganadas y bloqueadas)", () => {
@@ -93,11 +114,11 @@ describe("Tablero", () => {
 });
 
 describe("Mis cursos y Explorar cursos", () => {
-  it("sin progreso: Mis cursos invita a explorar y el catálogo muestra los 4 cursos", async () => {
+  it("sin progreso: Mis cursos invita a explorar y el catálogo muestra los 5 cursos", async () => {
     render(<Tablero />, { wrapper: envoltorio });
     expect(await within(misCursos()).findByText(/Aún no empiezas un curso/)).toBeInTheDocument();
     expect(within(misCursos()).getByRole("link", { name: "Explorar cursos" })).toHaveAttribute("href", "#explorar");
-    expect(within(catalogo()).getAllByRole("article")).toHaveLength(4);
+    expect(within(catalogo()).getAllByRole("article")).toHaveLength(5);
   });
 
   it("con una lección hecha, Mis cursos tiene solo ese curso con su avance", () => {
@@ -107,7 +128,7 @@ describe("Mis cursos y Explorar cursos", () => {
     expect(mis).toHaveLength(1);
     expect(mis[0]).toHaveAccessibleName("IA Generativa");
     expect(within(mis[0]).getByRole("progressbar")).toBeInTheDocument();
-    expect(within(catalogo()).getAllByRole("article")).toHaveLength(4); // sigue en el catálogo
+    expect(within(catalogo()).getAllByRole("article")).toHaveLength(5); // sigue en el catálogo
   });
 
   it("empezado: una actividad basta; otro curso no", () => {
@@ -120,13 +141,13 @@ describe("Mis cursos y Explorar cursos", () => {
     render(<Tablero />, { wrapper: envoltorio });
     const filtro = screen.getByRole("group", { name: "Filtrar por categoría" });
     expect(within(filtro).getByRole("button", { name: "Todas" })).toHaveAttribute("aria-pressed", "true");
-    expect(within(catalogo()).getByText("4 cursos")).toBeInTheDocument();
+    expect(within(catalogo()).getByText("5 cursos")).toBeInTheDocument();
     fireEvent.click(within(filtro).getByRole("button", { name: "Ciberseguridad" }));
     expect(within(catalogo()).getAllByRole("article")).toHaveLength(1);
     expect(within(filtro).getByRole("button", { name: "Ciberseguridad" })).toHaveAttribute("aria-pressed", "true");
     expect(within(catalogo()).getByText(/^1 curso/)).toHaveTextContent("1 curso en Ciberseguridad"); // cambia al pasar a otra categoría de 1 curso
     fireEvent.click(within(filtro).getByRole("button", { name: "Todas" }));
-    expect(within(catalogo()).getAllByRole("article")).toHaveLength(4);
+    expect(within(catalogo()).getAllByRole("article")).toHaveLength(5);
     expect(within(filtro).getByRole("button", { name: "Todas" })).toHaveAttribute("aria-pressed", "true");
   });
 

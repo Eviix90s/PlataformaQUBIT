@@ -76,7 +76,8 @@ export function estadoRacha(diasActivos: string[], hoy: string): { racha: number
 export const racha = (diasActivos: string[], hoy: string) => estadoRacha(diasActivos, hoy).racha;
 
 export function insigniasGanadas(e: EstadoProgreso, indice: IndiceModulos, hoy: string): string[] {
-  const ids = new Set<string>();
+  // Una insignia de racha ya ganada se conserva aunque la racha se pierda después: un logro no se quita.
+  const ids = new Set<string>(e.insignias.filter((i) => i.startsWith("racha-")));
   if (Object.keys(e.lecciones).length > 0) ids.add("primera-leccion");
   if (Object.keys(e.lecciones).length >= 5) ids.add("cinco-lecciones");
   if (Object.values(e.actividades).filter((a) => a.correcto).length >= 10) ids.add("diez-aciertos");

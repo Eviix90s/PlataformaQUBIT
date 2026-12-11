@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ETIQUETA_NEUTRA, ICONO_CURSO, duracion, minutosDe, totalLecciones } from "@/components/curso/datos";
+import { ETIQUETA_NEUTRA, ICONO_CURSO, duracion, estiloPortada, minutosDe, portadaDeCurso, totalLecciones } from "@/components/curso/datos";
 import AvanceLecciones from "@/components/progreso/AvanceLecciones";
 import type { Curso } from "@/lib/contenido/tipos";
 
@@ -11,11 +11,12 @@ export default function TarjetaCurso({ curso, claves, vista, idTitulo }: Props) 
   const activo = curso.estado === "activo";
   const lecciones = totalLecciones(curso);
   const meta = [
-    `${curso.modulos.length} módulos`,
+    `${curso.modulos.length} ${curso.modulos.length === 1 ? "módulo" : "módulos"}`,
     lecciones > 0 && `${lecciones} lecciones`,
     lecciones > 0 && duracion(minutosDe(curso.modulos.flatMap((m) => m.lecciones))),
   ].filter(Boolean);
   const lista = vista === "lista";
+  const foto = portadaDeCurso(curso.id);
   const marco = `relative overflow-hidden rounded-lg border border-border bg-surface ${
     activo
       ? "transition-colors hover:border-accent-brd has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent"
@@ -25,7 +26,7 @@ export default function TarjetaCurso({ curso, claves, vista, idTitulo }: Props) 
     <span
       aria-hidden="true"
       className={`flex size-11 shrink-0 items-center justify-center rounded-md border ${
-        activo ? "border-accent-brd bg-accent-dim text-accent" : "border-border bg-surface text-text-3"
+        activo ? `border-accent-brd text-accent ${foto && !lista ? "bg-surface" : "bg-accent-dim"}` : "border-border bg-surface text-text-3"
       }`}
     >
       <Icono className="size-5" />
@@ -74,15 +75,24 @@ export default function TarjetaCurso({ curso, claves, vista, idTitulo }: Props) 
 
   return (
     <article aria-labelledby={idTitulo} className={`${marco} flex h-full flex-col`}>
-      <div className="flex items-start justify-between gap-3 border-b border-border-soft bg-surface-2 px-5 py-4">
-        {icono}
+      <div className={`relative flex items-start justify-between gap-3 border-b border-border-soft bg-surface-2 px-5 py-4 ${foto ? "h-36" : ""}`}>
+        {foto && (
+          // Vista previa de la portada del curso (decorativa). El ícono y la etiqueta van encima, con fondo sólido.
+          <div
+            aria-hidden="true"
+            data-foto-curso
+            className={`absolute inset-0 bg-cover ${activo ? "" : "opacity-50 grayscale"}`}
+            style={estiloPortada(foto)}
+          />
+        )}
+        <span className="relative">{icono}</span>
         {activo ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-text-2">
+          <span className="relative inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-text-2">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-logro" />
-            Disponible
+            {curso.id === "primeros-pasos" ? "Recomendado" : "Disponible"}
           </span>
         ) : (
-          <span className={ETIQUETA_NEUTRA}>Próximamente</span>
+          <span className={`${ETIQUETA_NEUTRA} relative`}>Próximamente</span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">

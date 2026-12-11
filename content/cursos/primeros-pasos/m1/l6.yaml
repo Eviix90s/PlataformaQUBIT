@@ -1,0 +1,66 @@
+# Novedades: destacados, noticias con filtros, eventos y cursos gratis.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Dónde te enteras hoy de lo nuevo en tecnología: en redes, en un grupo, o cuando alguien te lo cuenta?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        **Novedades** reúne en un solo lugar lo que está pasando. Arriba van los **Destacados**: avisos de QUBIT, como un curso nuevo. Debajo, en **Explorar**, están las noticias de medios y de los blogs oficiales de las empresas.
+
+        Las noticias se renuevan solas cada hora. Puedes filtrarlas por tema y verlas en cuadrícula o en lista, igual que los cursos.
+
+  - discriminant: imagen
+    value:
+      id: i1
+      src: /primeros-pasos/novedades.webp
+      alt: "La página Novedades con los destacados, las noticias con imagen y la columna de próximos eventos."
+      pie: "Cada noticia dice de qué medio viene y a qué hora salió. Al abrirla, vas al sitio original."
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Las noticias que llevan la etiqueta EN están en inglés."
+          verdadera: true
+          retro: "Sí. La mayoría de los blogs oficiales publican en inglés; leerlos también es buena práctica."
+        - afirmacion: "Al abrir una noticia, QUBIT te muestra el artículo completo sin salir de la plataforma."
+          verdadera: false
+          retro: "QUBIT solo muestra el titular. El artículo se abre en otra pestaña, en el sitio del medio que lo escribió."
+        - afirmacion: "La etiqueta Oficial marca las notas que vienen del blog de la propia empresa."
+          verdadera: true
+          retro: "Así es: por ejemplo, un anuncio de OpenAI en su propio blog. Junto a esas notas hay íconos que llevan a sus redes."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        A la derecha hay dos listas más:
+
+        - **Próximos eventos.** Primero aparecen los que son en México y después los concursos en línea.
+        - **Cursos gratis.** Academias de empresas y universidades, cada una con su logo. Varias están en español.
+
+        Todo lo que ves en Novedades también se encuentra con la búsqueda de la barra.
+
+  - discriminant: relacionar
+    value:
+      id: re1
+      instruccion: Une cada parte de Novedades con lo que encuentras ahí.
+      pares:
+        - izquierda: Destacados
+          derecha: Avisos de la plataforma
+        - izquierda: Explorar
+          derecha: Noticias de medios y blogs oficiales
+        - izquierda: Próximos eventos
+          derecha: "Primero los de México, luego los que son en línea"
+        - izquierda: Cursos gratis
+          derecha: Academias de empresas y universidades
+      retro: "Con eso ya sabes dónde mirar según lo que busques."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Elige una noticia de esta semana y úsala para abrir tu clase con una pregunta: ¿qué cambia esto para nuestra materia?"

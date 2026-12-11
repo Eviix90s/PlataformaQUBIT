@@ -1,0 +1,79 @@
+# Perfil: portada y foto, racha con protectores, metas e insignias. Los números deben coincidir con lib/progreso/acciones.ts.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Qué te ayuda más a ser constante: una meta clara o ver cuánto llevas?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        Tu **perfil** es tu espacio. Puedes elegir una portada, subir tu foto, escribir quién eres y agregar enlaces a tus redes. Los lápices cambian cada cosa sin salir de la página: al subir una imagen, la arrastras para acomodarla y la agrandas antes de guardar.
+
+        Por ahora tu perfil se guarda solo en este navegador y nadie más lo ve.
+
+  - discriminant: imagen
+    value:
+      id: i1
+      src: /primeros-pasos/perfil.webp
+      alt: "La sección Experiencia del perfil con la tarjeta de racha, la meta semanal y el campo del último año."
+      pie: "La tarjeta verde es tu racha; la oscura, tu meta. Abajo, un cuadro por cada día del último año."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        La **racha** cuenta los días seguidos que estudias. Tiene reglas pensadas para que no se vuelva una presión:
+
+        - Cuentan los días **de lunes a viernes**. Sábado y domingo son opcionales: si estudias, suma; si descansas, no pierdes nada.
+        - Tienes **3 protectores cada mes**. Si faltas un día entre semana, se usa uno solo y tu racha sigue.
+        - Sin protectores, la racha vuelve a cero.
+
+        Desde los **3 días de racha**, la barra de tu nivel se enciende en llamas.
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "Llevas 5 días de racha y te quedan 2 protectores. El miércoles no estudias. ¿Qué pasa?"
+      opciones:
+        - texto: Se usa un protector solo y tu racha sigue
+          correcta: true
+          retro: "Exacto. No tienes que hacer nada: el protector se gasta solo y te queda uno para el resto del mes."
+        - texto: Tu racha vuelve a cero
+          correcta: false
+          retro: "Eso pasaría si ya no tuvieras protectores. Aquí todavía te quedan dos."
+        - texto: Tienes que entrar a activar el protector antes de la medianoche
+          correcta: false
+          retro: "No hace falta activar nada. El protector se usa solo cuando faltas."
+
+  - discriminant: verdaderoFalso
+    value:
+      id: vf1
+      tarjetas:
+        - afirmacion: "Si no estudias el sábado, pierdes un protector."
+          verdadera: false
+          retro: "El fin de semana es opcional: no estudiar no gasta protectores ni rompe la racha."
+        - afirmacion: "Los protectores se renuevan al empezar cada mes."
+          verdadera: true
+          retro: "Sí. Cada mes vuelves a tener los tres."
+
+  - discriminant: texto
+    value:
+      id: t3
+      markdown: |
+        También puedes ponerte **metas**. La meta semanal se mide en días de estudio, y la meta diaria, en tiempo dentro de la plataforma. Las dos se cambian con el lápiz de la tarjeta de meta.
+
+        Las **insignias** son logros: tu primera lección, un módulo completo, una racha larga o terminar un curso. Toca cualquiera para ver cómo se gana y cuánto te falta.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "La meta semanal se mide en [[días]] de estudio y la meta diaria en [[tiempo]] en la plataforma. Las dos se cambian con el [[lápiz]]."
+      opciones: ["días", "tiempo", "lápiz", "puntos", "engrane"]
+      retro: "Empieza con metas pequeñas que sí vayas a cumplir. Siempre puedes subirlas después."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Entra a tu perfil, pon una meta de días por semana que sí puedas cumplir y sube tu foto. Con eso ganas la insignia Foto lista y ya terminaste este recorrido."

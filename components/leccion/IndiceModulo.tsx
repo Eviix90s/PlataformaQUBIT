@@ -21,7 +21,7 @@ export default function IndiceModulo({ modulo, actual, lecciones }: Props) {
   const n = lecciones.findIndex((l) => l.key === actual) + 1;
 
   return (
-    <nav aria-label="Índice del módulo" className="lg:sticky lg:top-20 lg:self-start">
+    <nav aria-label="Índice del módulo" className="lg:sticky lg:top-[10.75rem] lg:self-start">
       <button
         type="button"
         aria-expanded={abierto}

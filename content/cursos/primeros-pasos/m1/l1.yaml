@@ -1,0 +1,31 @@
+# Bienvenida: sin actividades. Se termina con el botón "Terminé esta lección".
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "¿Qué es lo primero que buscas cuando entras a una plataforma que no conoces?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        QUBIT es una plataforma del TecNM Tlalnepantla para aprender sobre inteligencia artificial generativa, ciberseguridad, Linux y automatización. Está pensada para profesores y estudiantes que quieren avanzar poco a poco, sin instalar nada.
+
+        Este recorrido te muestra cada parte de la plataforma: la barra de arriba, tus cursos, las lecciones, Novedades y tu perfil. En casi todas las lecciones vas a **probar algo en el momento** y a contestar una actividad corta para comprobar que lo encontraste.
+
+        Es opcional. Si prefieres entrar directo a un curso, puedes hacerlo y volver aquí cuando quieras.
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        Tres cosas que conviene saber desde ahora:
+
+        - **Las lecciones son cortas.** Casi todas duran de 3 a 10 minutos.
+        - **Tu avance se guarda en este navegador.** Si cambias de computadora o de navegador, empiezas de cero ahí. Cuando la plataforma tenga cuentas, podrás llevarlo contigo.
+        - **Ganas experiencia.** Cada actividad, lección y módulo que terminas suma puntos, y con ellos subes de nivel.
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Antes de seguir, piensa qué te gustaría resolver con QUBIT este mes: aprender a usar la IA en tu clase, cuidar mejor tus cuentas o perderle el miedo a la terminal. Tenerlo claro te ayudará a elegir por dónde empezar."

@@ -1,0 +1,58 @@
+# Mi aprendizaje: continuar, Mis cursos, catálogo con filtros y vistas.
+bloques:
+  - discriminant: gancho
+    value:
+      id: g1
+      pregunta: "Cuando retomas un curso después de varios días, ¿cuánto tardas en encontrar dónde te quedaste?"
+
+  - discriminant: texto
+    value:
+      id: t1
+      markdown: |
+        **Mi aprendizaje** es tu punto de partida. Arriba hay un bloque que siempre te dice qué sigue: **Empieza aquí** si no has hecho nada, o **Continúa donde te quedaste** con la siguiente lección pendiente y un botón para abrirla.
+
+        Debajo está **Mis cursos**, con los cursos que ya empezaste y su avance. Un curso cuenta como empezado desde tu primera lección o actividad.
+
+  - discriminant: imagen
+    value:
+      id: i1
+      src: /primeros-pasos/mi-aprendizaje.webp
+      alt: "La página Mi aprendizaje con el bloque para continuar, Mis cursos, el catálogo y el panel de nivel e insignias."
+      pie: "A la izquierda, lo que sigue y tus cursos. A la derecha, tu nivel, tu racha y tus insignias."
+
+  - discriminant: opcionMultiple
+    value:
+      id: om1
+      pregunta: "¿Qué cursos aparecen en \"Mis cursos\"?"
+      opciones:
+        - texto: Todos los cursos de la plataforma
+          correcta: false
+          retro: "Esos están más abajo, en Explorar cursos. Mis cursos es más corto a propósito."
+        - texto: Solo los que ya empezaste
+          correcta: true
+          retro: "Exacto. Así ves de un vistazo lo que tienes en marcha y cuánto llevas."
+        - texto: Solo los que ya terminaste
+          correcta: false
+          retro: "Los terminados siguen ahí, pero también aparecen los que apenas empezaste."
+
+  - discriminant: texto
+    value:
+      id: t2
+      markdown: |
+        **Explorar cursos** es el catálogo completo. Los botones de arriba filtran por tema, y a la derecha eliges cómo verlo: en **Cuadrícula**, con tarjetas, o en **Lista**, con renglones. QUBIT recuerda la vista que elegiste.
+
+        Los cursos que dicen **Próximamente** todavía no tienen lecciones, pero puedes abrirlos para ver su temario.
+
+        A la derecha de la página están tu nivel, tu racha y tus insignias. Las verás con detalle en la última lección.
+
+  - discriminant: completar
+    value:
+      id: co1
+      texto: "En Explorar cursos puedes filtrar por [[tema]] y verlo en [[Cuadrícula]] o en [[Lista]]. Los cursos que aún no abren dicen [[Próximamente]]."
+      opciones: ["tema", "Cuadrícula", "Lista", "Próximamente", "precio", "Calendario"]
+      retro: "Eso es todo lo que necesitas para moverte por el catálogo."
+
+  - discriminant: aula
+    value:
+      id: a1
+      idea: "Mira el catálogo y elige el curso que más le sirva a tu materia. Si varios colegas toman el mismo, pueden comentar una lección por semana."

@@ -15,6 +15,8 @@ const bloque = z.discriminatedUnion('discriminant', [
   z.object({ discriminant: z.literal('aula'), value: z.object({ id, idea: s }) }),
   // Solo https: la URL va al src de un iframe (javascript: o data: ejecutarían código en la página).
   z.object({ discriminant: z.literal('video'), value: z.object({ id, titulo: s, url: z.url({ protocol: /^https$/ }) }) }),
+  // Solo archivos propios de public/: la ruta va a un src; alt describe la captura y pie la explica.
+  z.object({ discriminant: z.literal('imagen'), value: z.object({ id, src: z.string().regex(/^\/[\w/-]+\.(webp|png|jpe?g)$/, 'debe ser una ruta de public/, como /primeros-pasos/barra.webp'), alt: s, pie: s }) }),
   z.object({ discriminant: z.literal('opcionMultiple'), value: z.object({
     id, pregunta: s,
     opciones: z.array(z.object({ texto: s, correcta: z.boolean(), retro: s })).min(2)
@@ -88,7 +90,7 @@ export const esquemaLeccion = z.object({
 }) satisfies z.ZodType<{ bloques: Bloque[] }, unknown>
 
 export const esquemaCurso = z.object({
-  id: z.enum(['ia-generativa', 'ciberseguridad', 'linux', 'automatizacion']),
+  id: z.enum(['primeros-pasos', 'ia-generativa', 'ciberseguridad', 'linux', 'automatizacion']),
   titulo: s, lema: s, descripcion: s,
   estado: z.enum(['activo', 'pronto']),
   objetivos: z.array(s).min(1),

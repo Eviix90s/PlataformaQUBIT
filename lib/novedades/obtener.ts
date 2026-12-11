@@ -17,6 +17,28 @@ async function pedir(url: string): Promise<Response> {
   return r
 }
 
+// La og:image va en el <head>: basta el principio de la página.
+const MAX_PAGINA = 200_000
+
+/** Principio del HTML de una página. Lo que no es HTML (un PDF, un video) no se descarga: devuelve ''. */
+async function inicioDePagina(url: string): Promise<string> {
+  const r = await pedir(url)
+  if (!r.body || !/text\/html/i.test(r.headers.get('content-type') ?? '')) {
+    await r.body?.cancel()
+    return ''
+  }
+  const lector = r.body.getReader()
+  const texto = new TextDecoder()
+  let html = ''
+  while (html.length < MAX_PAGINA) {
+    const { done, value } = await lector.read()
+    if (done) break
+    html += texto.decode(value, { stream: true })
+  }
+  await lector.cancel()
+  return html.slice(0, MAX_PAGINA)
+}
+
 /** Una fuente que falla se omite; las demás llegan. */
 export async function leerFuentes(): Promise<Noticia[][]> {
   const r = await Promise.allSettled(FUENTES.map(async (f) => leerFeed(await (await pedir(f.url)).text(), f)))
@@ -49,7 +71,7 @@ export function juntarEventos(resultados: Evento[][]): Evento[] {
 export async function completarImagenes(noticias: Noticia[]): Promise<Noticia[]> {
   return Promise.all(noticias.map(async (n) => {
     if (n.imagen || !n.enlace.startsWith('https://')) return n
-    try { return { ...n, imagen: imagenDePagina(await (await pedir(n.enlace)).text()) } } catch { return n }
+    try { return { ...n, imagen: imagenDePagina(await inicioDePagina(n.enlace)) } } catch { return n }
   }))
 }
 

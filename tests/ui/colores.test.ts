@@ -7,7 +7,7 @@ const bloque = (inicio: RegExp) => css.match(new RegExp(inicio.source + String.r
 describe("tokens de color", () => {
   it("tema oscuro: interacción monocroma y logro verde", () => {
     const b = bloque(/:root,\s*\.tema-oscuro/);
-    for (const d of ["--accent: #f2f4f8;", "--accent-dim: rgba(242, 244, 248, 0.06);", "--accent-brd: rgba(242, 244, 248, 0.3);", "--on-accent: #0b0c0e;", "--logro: #10b981;", "--on-logro: #0b0c0e;"]) {
+    for (const d of ["--accent: #f2f4f8;", "--accent-dim: rgba(242, 244, 248, 0.06);", "--accent-brd: rgba(242, 244, 248, 0.3);", "--on-accent: #0b0c0e;", "--logro: #3ba882;", "--on-logro: #0b0c0e;"]) {
       expect(b).toContain(d);
     }
   });

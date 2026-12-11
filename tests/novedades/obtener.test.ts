@@ -51,9 +51,20 @@ describe('juntarNoticias: tope por fuente', () => {
 
 describe('completarImagenes', () => {
   const n = (enlace: string, imagen: string | null) => ({ titulo: 't', enlace, fuente: 'f', fecha: null, categoria: 'ia' as const, idioma: 'es' as const, imagen })
+  const HTML = { 'content-type': 'text/html; charset=utf-8' }
+  const META = '<meta content="https://img.com/a.jpg" property="og:image">'
+  it('no lee lo que no es HTML, y de una página enorme solo lee el principio', async () => {
+    const relleno = 'x'.repeat(300_000)
+    vi.stubGlobal('fetch', vi.fn(async (...[url]: [string, RequestInit?]) =>
+      url === 'https://x.com/pdf' ? new Response(META, { headers: { 'content-type': 'application/pdf' } })
+        : url === 'https://x.com/tarde' ? new Response(relleno + META, { headers: HTML })
+          : new Response(META + relleno, { headers: HTML })))
+    const r = await completarImagenes([n('https://x.com/pdf', null), n('https://x.com/tarde', null), n('https://x.com/pronto', null)])
+    expect(r.map((x) => x.imagen)).toEqual([null, null, 'https://img.com/a.jpg'])
+  })
   it('busca og:image solo a las que no traen imagen; si la página falla se queda sin imagen', async () => {
     const fetchMock = vi.fn(async (...[url]: [string, RequestInit?]) =>
-      url === 'https://x.com/ok' ? new Response('<head><meta content="https://img.com/a.jpg" property="og:image"></head>') : new Response('x', { status: 500 }))
+      url === 'https://x.com/ok' ? new Response('<head><meta content="https://img.com/a.jpg" property="og:image"></head>', { headers: HTML }) : new Response('x', { status: 500 }))
     vi.stubGlobal('fetch', fetchMock)
     const r = await completarImagenes([n('https://x.com/ya', 'https://img.com/ya.jpg'), n('https://x.com/ok', null), n('https://x.com/mal', null), n('http://x.com/inseguro', null)])
     expect(r.map((x) => x.imagen)).toEqual(['https://img.com/ya.jpg', 'https://img.com/a.jpg', null, null])

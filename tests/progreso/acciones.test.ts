@@ -134,6 +134,10 @@ describe("insigniasGanadas", () => {
     for (const d of ["2026-12-01", "2026-12-02", "2026-12-03"]) e = registrarActividad(e, { ...ok("x#" + d), hoy: d });
     expect(insigniasGanadas(e, indice, hoy)).toEqual(["racha-3"]);
   });
+  it("una insignia de racha ya ganada se conserva al perder la racha; las demás se recalculan", () => {
+    const e = { ...ESTADO_VACIO, insignias: ["curso-linux", "racha-3"] };
+    expect(insigniasGanadas(e, indice, hoy)).toEqual(["racha-3"]);
+  });
 });
 
 describe("insigniasGanadas: insignias nuevas", () => {

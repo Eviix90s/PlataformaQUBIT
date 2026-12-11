@@ -3,7 +3,7 @@ import { BookOpen } from "lucide-react";
 import { candidatosDe } from "@/components/curso/datos";
 import Insignias from "@/components/progreso/Insignias";
 import ResumenNivel from "@/components/progreso/ResumenNivel";
-import Continua from "@/components/tablero/Continua";
+import { ContinuaCursos } from "@/components/tablero/Continua";
 import Cursos from "@/components/tablero/Cursos";
 import Tarjeta from "@/components/ui/Tarjeta";
 import { clavesConArchivo, obtenerCursos } from "@/lib/contenido/cargar";
@@ -13,11 +13,11 @@ export const metadata: Metadata = { title: "Mi aprendizaje — QUBIT" };
 export default function Tablero() {
   const cursos = obtenerCursos();
   const conArchivo = clavesConArchivo();
-  const activo = cursos.find((c) => c.estado === "activo");
+  const activos = cursos.filter((c) => c.estado === "activo").map((c) => ({ id: c.id, titulo: c.titulo, candidatos: candidatosDe(c, conArchivo) }));
   const claves = Object.fromEntries(cursos.map((c) => [c.id, candidatosDe(c, conArchivo).map((l) => l.key)]));
 
   return (
-    <main className="mx-auto grid w-full max-w-[1760px] gap-7 px-4 pt-8 pb-16 md:px-8 xl:px-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+    <main className="grid w-full gap-7 px-4 pt-8 pb-16 md:px-8 xl:px-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
       <div className="flex items-center gap-3 lg:col-span-2">
         <span
           aria-hidden="true"
@@ -32,9 +32,7 @@ export default function Tablero() {
       </div>
 
       <div className="flex min-w-0 flex-col gap-8">
-        {activo && (
-          <Continua cursoId={activo.id} curso={activo.titulo} candidatos={candidatosDe(activo, conArchivo)} />
-        )}
+        <ContinuaCursos cursos={activos} />
         <Cursos cursos={cursos} claves={claves} />
       </div>
 

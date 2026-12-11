@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Layers, PlayCircle, Target } from "lucide-react";
+import { Clock, Layers, PlayCircle, Target } from "lucide-react";
 import Tarjeta from "@/components/ui/Tarjeta";
 import { clavesConArchivo, obtenerCursos } from "@/lib/contenido/cargar";
-import { ETIQUETA_NEUTRA, ICONO_CURSO, candidatosDe, duracion, minutosDe, totalLecciones } from "./datos";
+import { ETIQUETA_NEUTRA, FONDO_CURSO, ICONO_CURSO, candidatosDe, duracion, estiloPortada, minutosDe, totalLecciones } from "./datos";
 import HeroAvance from "./HeroAvance";
 import Modulos from "./Modulos";
 
@@ -26,16 +25,17 @@ export default function VistaCurso({ cursoId }: { cursoId: string }) {
   const titulo = curso.lema === curso.titulo ? curso.titulo : `${curso.titulo}: ${curso.lema}`;
 
   return (
-    <main className="mx-auto w-full max-w-[1760px] px-4 pt-6 pb-16 md:px-8 xl:px-12">
-      <Link
-        href="/tablero"
-        className="mb-5 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-text-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <ArrowLeft aria-hidden="true" className="size-4" />
-        Mi aprendizaje
-      </Link>
-
-      <section aria-labelledby="curso-titulo" className="rounded-lg border border-border bg-surface p-5 md:p-8">
+    <main className="w-full pb-16">
+      {/* Cabecera de lado a lado de la pantalla, pegada al encabezado. */}
+      <section aria-labelledby="curso-titulo" className="relative overflow-hidden border-b border-border bg-surface">
+        {FONDO_CURSO[curso.id] && (
+          <>
+            {/* La imagen ocupa la derecha y se funde con la tarjeta hacia el texto; en celular queda tenue detrás de todo. */}
+            <div aria-hidden="true" data-fondo-curso className="absolute inset-y-0 right-0 w-full bg-cover md:w-[78%]" style={estiloPortada(FONDO_CURSO[curso.id]!)} />
+            <div aria-hidden="true" className="absolute inset-0 bg-surface/85 md:bg-transparent md:bg-linear-to-r md:from-surface md:from-26% md:via-surface/45 md:via-38% md:to-transparent md:to-52%" />
+          </>
+        )}
+        <div className={`relative w-full px-4 py-8 md:px-8 md:py-12 xl:px-12 ${FONDO_CURSO[curso.id] ? "lg:py-16" : ""}`}>
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold text-text-2">
             <Icono aria-hidden="true" className="size-3.5" />
@@ -50,7 +50,7 @@ export default function VistaCurso({ cursoId }: { cursoId: string }) {
         <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-2">
           <li className="flex items-center gap-2">
             <Layers aria-hidden="true" className="size-4 text-accent" />
-            {curso.modulos.length} módulos
+            {curso.modulos.length} {curso.modulos.length === 1 ? "módulo" : "módulos"}
           </li>
           {lecciones > 0 && (
             <>
@@ -72,9 +72,11 @@ export default function VistaCurso({ cursoId }: { cursoId: string }) {
         ) : (
           <HeroAvance curso={curso.titulo} candidatos={candidatosDe(curso, conArchivo)} />
         )}
+        </div>
       </section>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start">
+      {/* Sin ancho máximo: el temario aprovecha toda la pantalla. */}
+      <div className="mt-8 grid w-full gap-8 px-4 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start xl:px-12">
         <section aria-labelledby="objetivos">
           <h2 id="objetivos" className="mb-4 text-lg font-bold">
             ¿Qué lograrás?

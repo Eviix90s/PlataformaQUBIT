@@ -8,7 +8,8 @@ import { esquemaCurso, esquemaLeccion } from './esquema'
 import type { Curso, CursoId, Leccion } from './tipos'
 
 const RAIZ = join(process.cwd(), 'content', 'cursos')
-const ORDEN: CursoId[] = ['ia-generativa', 'ciberseguridad', 'linux', 'automatizacion']
+// Primeros pasos va primero: es la puerta de entrada (recomendado, no obligatorio).
+const ORDEN: CursoId[] = ['primeros-pasos', 'ia-generativa', 'ciberseguridad', 'linux', 'automatizacion']
 
 export function leer<T extends z.ZodType>(archivo: string, esquema: T): z.infer<T> {
   let datos: unknown
@@ -34,7 +35,7 @@ export function obtenerCurso(id: CursoId, raiz = RAIZ): Curso {
   return curso
 }
 
-// Los cursos ausentes se omiten aquí; validarContenido() exige que existan los 4.
+// Los cursos ausentes se omiten aquí; validarContenido() exige que existan todos.
 export function obtenerCursos(raiz = RAIZ): Curso[] {
   return ORDEN.filter((id) => existsSync(join(raiz, id, 'curso.yaml'))).map((id) => obtenerCurso(id, raiz))
 }

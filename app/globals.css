@@ -16,13 +16,13 @@
   --accent-dim: rgba(242, 244, 248, 0.06);
   --accent-brd: rgba(242, 244, 248, 0.3);
   --on-accent: #0b0c0e;
-  --logro: #10b981;
+  --logro: #3ba882; /* verde apagado: en fondo oscuro el esmeralda vivo se veía fosforescente */
   --on-logro: #0b0c0e;
   --primario: #f2f4f8;
   --on-primario: #0b0c0e;
   --violet: #a78bfa;
   --warn: #fbbf24;
-  --red: #f87171;
+  --red: #e07a7a;
 }
 
 :root.light,
@@ -253,6 +253,40 @@ body {
     50% { transform: scale(1.08, 1.16) rotate(2deg); }
     to { transform: scale(1.16, 1.24) rotate(4deg); filter: brightness(1.18); }
   }
+  /* Banner de la lección: al bajar, la portada se desliza para que en la franja que queda pegada se vea su foco
+     (lo importante de la foto). Va ligada al desplazamiento; --alto y --franja vienen del banner, y --foco, --encuadre
+     y --ancho-fondo, de la capa de la imagen. Sin soporte del navegador o con movimiento reducido,
+     se queda quieta y la franja muestra su orilla. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .fondo-paralaje {
+        animation-name: fondo-paralaje;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: scroll(root block);
+        animation-range: 0px calc(var(--alto) - var(--franja));
+      }
+    }
+  }
+  @keyframes fondo-paralaje {
+    /* La imagen se pinta (cover) con un alto h = el mayor entre ancho × 2/3 (todas las portadas son 3:2) y el alto del banner, encuadrada
+       en --encuadre. Su foco queda a: encuadre × alto + (foco − encuadre) × h. Se lleva al centro de la franja,
+       sin pasar del recorrido (si no, se vería un hueco arriba). */
+    to {
+      transform: translateY(
+        clamp(
+          0px,
+          calc(
+            var(--alto) - var(--franja) / 2 - var(--encuadre, 0.5) * var(--alto) -
+              (var(--foco, 0.5) - var(--encuadre, 0.5)) * max(var(--ancho-fondo, 100vw) * 0.6667, var(--alto))
+          ),
+          calc(var(--alto) - var(--franja))
+        )
+      );
+    }
+  }
+
   /* Barras de la semana (Experiencia): suben una vez al aparecer, cada una un poco después que la anterior. */
   .barra-sube { animation: barra-sube 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
   @keyframes barra-sube {

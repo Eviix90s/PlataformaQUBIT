@@ -296,42 +296,69 @@ describe("NavegacionLeccion", () => {
 });
 
 describe("Página de lección", () => {
-  const params = (leccionId: string, cursoId = "ia-generativa", moduloId = "m0") =>
+  const params = (leccionId: string, cursoId = "primeros-pasos", moduloId = "m1") =>
     Promise.resolve({ cursoId, moduloId, leccionId });
 
   it("generateStaticParams lista las lecciones con archivo", () => {
     expect(generateStaticParams()).toEqual(rutasDeLecciones());
-    expect(generateStaticParams()).toContainEqual({ cursoId: "ia-generativa", moduloId: "m0", leccionId: "m0l1" });
+    expect(generateStaticParams()).toContainEqual({ cursoId: "primeros-pasos", moduloId: "m1", leccionId: "l1" });
   });
 
   it("muestra ruta, título, minutos e índice plegable del módulo", async () => {
     progreso();
-    render(await PaginaLeccion({ params: params("m0l1") }));
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Bienvenida al curso");
-    expect(screen.getByRole("link", { name: "IA Generativa" })).toHaveAttribute("href", "/cursos/ia-generativa");
-    expect(within(screen.getByRole("article")).getByText("3 min")).toBeInTheDocument();
+    render(await PaginaLeccion({ params: params("l1") }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Bienvenida a QUBIT");
+    expect(screen.getByRole("link", { name: "Primeros pasos en QUBIT" })).toHaveAttribute("href", "/cursos/primeros-pasos");
+    expect(within(document.querySelector<HTMLElement>("[data-cabecera-leccion]")!).getByText("3 min")).toBeInTheDocument();
     const boton = screen.getByRole("button", { name: /Lecciones del módulo/ });
     expect(boton).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(boton);
     expect(boton).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: /Bienvenida al curso/ })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: /\(1 de 2\)/ })).toHaveAttribute("href", "/cursos/ia-generativa/m0/m0l2");
+    expect(screen.getByRole("link", { name: /Bienvenida a QUBIT/ })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: /\(1 de 2\)/ })).toHaveAttribute("href", "/cursos/primeros-pasos/m1/l4");
   });
 
-  it("el recorrido de muestra pinta 5 actividades en m0l2 y 5 en m0l3, y m0l2 lleva a m0l3", async () => {
-    for (const [id, parte] of [["m0l2", "1 de 2"], ["m0l3", "2 de 2"]]) {
+  it("el recorrido de muestra pinta 5 actividades en l4 y 5 en l5, y l4 lleva a l5", async () => {
+    for (const [id, parte] of [["l4", "1 de 2"], ["l5", "2 de 2"]]) {
       progreso();
       const { unmount } = render(await PaginaLeccion({ params: params(id) }));
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(`¿Cómo funciona la plataforma? (${parte})`);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(`Cómo es una lección (${parte})`);
       await waitFor(() => expect(screen.getAllByText(/^Actividad · /)).toHaveLength(5));
       expect(screen.getByRole("progressbar", { name: "Actividades resueltas: 0 de 5" })).toBeInTheDocument();
-      if (id === "m0l2") expect(screen.getByRole("link", { name: /Siguiente/ })).toHaveAttribute("href", "/cursos/ia-generativa/m0/m0l3");
+      if (id === "l4") expect(screen.getByRole("link", { name: /Siguiente/ })).toHaveAttribute("href", "/cursos/primeros-pasos/m1/l5");
       unmount();
     }
   });
 
   it("un id de lección o de curso desconocido da 404", async () => {
     await expect(PaginaLeccion({ params: params("m1l9", "ia-generativa", "m1") })).rejects.toThrow(/404/);
-    await expect(PaginaLeccion({ params: params("m0l1", "no-existe") })).rejects.toThrow(/404/);
+    await expect(PaginaLeccion({ params: params("l1", "no-existe") })).rejects.toThrow(/404/);
+  });
+});
+
+describe("Banner fijo de la lección", () => {
+  it("el banner grande lleva la imagen del curso y el avance adentro, y se queda pegado al bajar dejando ver su franja", async () => {
+    const pagina = (leccionId: string, cursoId: string, moduloId: string) => PaginaLeccion({ params: Promise.resolve({ cursoId, moduloId, leccionId }) });
+    const { unmount } = render(await pagina("m1l1", "ia-generativa", "m1"));
+    const barra = screen.getByRole("progressbar", { name: /Actividades resueltas/ });
+    const cabecera = document.querySelector<HTMLElement>("[data-cabecera-leccion]")!;
+    expect(cabecera).toContainElement(barra); // el avance va dentro del banner
+    expect(screen.getAllByRole("progressbar", { name: /Actividades resueltas/ })).toHaveLength(1); // y no se repite abajo
+    expect(cabecera).toHaveClass("sticky", "lg:top-[calc(4.0625rem+var(--franja)-var(--alto))]", "lg:[--alto:27rem]");
+    expect(within(cabecera).getByRole("heading", { level: 1 })).toHaveTextContent("¿Qué es la IA Generativa?");
+    // El módulo 1 tiene su propia portada, encuadrada con su foco.
+    expect(cabecera.querySelector("[data-fondo-leccion]")).toHaveStyle({ backgroundImage: 'url("/cursos/ia-generativa-m1.webp")', backgroundPosition: "center 9%" });
+    expect(cabecera.querySelector("[data-fondo-leccion]")).toHaveClass("fondo-paralaje"); // se acomoda al centro al bajar
+    unmount();
+    entorno({ reducido: true });
+    const quieta = render(await pagina("m1l1", "ia-generativa", "m1"));
+    expect(document.querySelector("[data-fondo-leccion]")).not.toHaveClass("fondo-paralaje"); // con movimiento reducido no se mueve
+    quieta.unmount();
+    // Cada módulo lleva su propia portada.
+    const otro = render(await pagina("m2l1", "ia-generativa", "m2"));
+    expect(document.querySelector("[data-fondo-leccion]")).toHaveStyle({ backgroundImage: 'url("/cursos/ia-generativa-m2.webp")', backgroundPosition: "center 50%" });
+    otro.unmount();
+    render(await pagina("l1", "primeros-pasos", "m1"));
+    expect(document.querySelector("[data-fondo-leccion]")).toHaveStyle({ backgroundImage: 'url("/cursos/primeros-pasos-m1.webp")' });
   });
 });

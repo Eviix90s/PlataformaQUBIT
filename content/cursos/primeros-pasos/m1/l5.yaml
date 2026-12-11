@@ -1,4 +1,4 @@
-# Recorrido por QUBIT, parte 2 de 2 (la parte 1 es m0l2): entre las dos usan cada tipo de actividad una vez.
+# Recorrido por QUBIT, parte 2 de 2 (la parte 1 es l4): entre las dos usan cada tipo de actividad una vez.
 # Los datos de XP deben coincidir con lib/xp.ts.
 bloques:
   - discriminant: gancho
