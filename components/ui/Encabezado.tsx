@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Newspaper, Settings, User } from "lucide-react";
 import icono from "@/app/icon.png";
+import Foto from "@/components/perfil/Foto";
+import { usePerfil } from "@/lib/perfil";
 import { useProgreso } from "@/lib/progreso/contexto";
 import Buscador from "./Buscador";
 import Pildora from "./Pildora";
@@ -21,6 +23,7 @@ const SECCIONES = [
 export default function Encabezado() {
   const { xp, nivel } = useProgreso();
   const ruta = usePathname();
+  const perfil = usePerfil();
   return (
     <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border bg-surface px-4 py-3">
       <Link
@@ -76,10 +79,16 @@ export default function Encabezado() {
         <Buscador className="min-w-0 flex-1 lg:mx-auto lg:max-w-sm" />
       </div>
       <div className="flex items-center gap-2">
-        <Pildora>
-          Nivel <span className="font-display">{nivel.nivel}</span> ·{" "}
-          <span className="font-display">{xp}</span> XP
-        </Pildora>
+        {/* La píldora lleva a la experiencia del perfil; la línea verde es el avance hacia el siguiente nivel. */}
+        <Link href="/perfil#experiencia" title="Ver mi experiencia" className={`relative rounded-full ${foco}`}>
+          <Pildora className="pb-1.5 hover:text-text">
+            Nivel <span className="font-display">{nivel.nivel}</span> · <span className="font-display">{xp}</span> XP
+          </Pildora>
+          <span aria-hidden="true" className="absolute inset-x-3 bottom-1 h-0.5 overflow-hidden rounded-full bg-border">
+            <span className="block h-full rounded-full bg-logro" style={{ width: `${nivel.pct}%` }} />
+          </span>
+          <span className="sr-only">, {nivel.pct}% hacia el siguiente nivel. Ver mi experiencia</span>
+        </Link>
         <Campana className={BOTON} />
         <Link
           href="/ajustes"
@@ -94,9 +103,10 @@ export default function Encabezado() {
           href="/perfil"
           aria-label="Perfil"
           title="Perfil"
-          className={BOTON}
+          aria-current={ruta === "/perfil" ? "page" : undefined}
+          className={`${BOTON} overflow-hidden`}
         >
-          <User aria-hidden="true" className="size-5" />
+          {perfil.foto ? <Foto foto={perfil.foto} className="size-full rounded-[7px]" /> : <User aria-hidden="true" className="size-5" />}
         </Link>
       </div>
     </header>

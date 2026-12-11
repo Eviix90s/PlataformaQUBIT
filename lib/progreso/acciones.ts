@@ -38,22 +38,51 @@ export function xpTotal(e: EstadoProgreso, indice: IndiceModulos): number {
 const dia = (s: string) => Date.parse(`${s}T00:00:00Z`);
 const DIA_MS = 86_400_000;
 
-export function racha(diasActivos: string[], hoy: string): number {
+export const PROTECTORES_MES = 3;
+const esFinDeSemana = (t: number) => [0, 6].includes(new Date(t).getUTCDay());
+
+/**
+ * Racha con protectores: si un día no hubo estudio y hay racha que cuidar, se gasta solo un protector (3 por mes
+ * calendario) y la racha sigue; el día protegido no suma. Sin protectores, la racha vuelve a cero.
+ * Hoy sin actividad todavía no cuenta como falta: el día no ha terminado.
+ * Sábado y domingo son opcionales: estudiar suma, pero no hacerlo ni rompe la racha ni gasta protector.
+ */
+export function estadoRacha(diasActivos: string[], hoy: string): { racha: number; mejor: number; usados: number; protegidos: string[] } {
   const dias = new Set(diasActivos.map(dia));
-  let t = dia(hoy);
-  if (!dias.has(t)) t -= DIA_MS; // sin actividad hoy: la racha aún vale si ayer hubo
+  const fin = dia(hoy);
+  const porMes = new Map<string, number>();
+  const protegidos: string[] = [];
   let n = 0;
-  while (dias.has(t)) {
-    n++;
-    t -= DIA_MS;
+  let mejor = 0;
+  // Hacia adelante desde el primer día: así los protectores se gastan en el orden en que pasaron las faltas.
+  for (let t = Math.min(...dias); t <= fin; t += DIA_MS) {
+    if (dias.has(t)) {
+      mejor = Math.max(mejor, ++n);
+      continue;
+    }
+    if (t === fin) break;
+    if (esFinDeSemana(t)) continue;
+    const fecha = new Date(t).toISOString().slice(0, 10);
+    const mes = fecha.slice(0, 7);
+    const usados = porMes.get(mes) ?? 0;
+    if (n > 0 && usados < PROTECTORES_MES) {
+      porMes.set(mes, usados + 1);
+      protegidos.push(fecha);
+    } else n = 0;
   }
-  return n;
+  return { racha: n, mejor, usados: porMes.get(hoy.slice(0, 7)) ?? 0, protegidos };
 }
+
+export const racha = (diasActivos: string[], hoy: string) => estadoRacha(diasActivos, hoy).racha;
 
 export function insigniasGanadas(e: EstadoProgreso, indice: IndiceModulos, hoy: string): string[] {
   const ids = new Set<string>();
   if (Object.keys(e.lecciones).length > 0) ids.add("primera-leccion");
+  if (Object.keys(e.lecciones).length >= 5) ids.add("cinco-lecciones");
+  if (Object.values(e.actividades).filter((a) => a.correcto).length >= 10) ids.add("diez-aciertos");
   if (racha(e.diasActivos, hoy) >= 3) ids.add("racha-3");
+  if (racha(e.diasActivos, hoy) >= 7) ids.add("racha-7");
+  if (racha(e.diasActivos, hoy) >= 30) ids.add("racha-30");
   const porCurso: Record<string, boolean> = {};
   for (const [modulo, lecciones] of Object.entries(indice)) {
     const curso = modulo.split("/")[0];

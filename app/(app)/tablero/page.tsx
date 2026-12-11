@@ -42,7 +42,7 @@ export default function Tablero() {
         <ResumenNivel />
         <Tarjeta>
           <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-text-3">Insignias</h2>
-          <Insignias cursos={cursos.map(({ id, titulo }) => ({ id, titulo }))} />
+          <Insignias cursos={cursos.map(({ id, titulo }) => ({ id, titulo }))} max={4} />
         </Tarjeta>
       </aside>
     </main>

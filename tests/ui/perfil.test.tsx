@@ -1,19 +1,22 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import PaginaAjustes from "@/app/(app)/ajustes/page";
 import Perfil from "@/app/(app)/perfil/page";
 import { indiceModulos } from "@/lib/contenido/cargar";
 import { ProveedorProgreso } from "@/lib/progreso/contexto";
 import { ESTADO_VACIO } from "@/lib/progreso/tipos";
-import { progresoGuardado } from "./entorno";
+import { entorno, progresoGuardado } from "./entorno";
 
 const envoltorio = ({ children }: { children: ReactNode }) => (
   <ProveedorProgreso indice={indiceModulos()}>{children}</ProveedorProgreso>
 );
 const guardado = () => JSON.parse(localStorage["cgia-progreso"]);
 const config = () => JSON.parse(localStorage["cgia-config"]);
+
+// La flama de la racha consulta el movimiento reducido del sistema (matchMedia).
+beforeEach(() => entorno());
 
 describe("Ajustes — reiniciar progreso", () => {
   it("pide confirmación y deja ESTADO_VACIO", async () => {
@@ -96,6 +99,6 @@ describe("Ajustes — pestañas", () => {
     unmount();
     render(<Perfil />, { wrapper: envoltorio });
     expect(screen.queryByRole("radio", { name: "Claro" })).toBeNull();
-    expect(screen.getByRole("heading", { level: 1, name: "Perfil" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Invitado" })).toBeInTheDocument();
   });
 });

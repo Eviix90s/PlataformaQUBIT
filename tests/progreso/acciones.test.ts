@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  completarLeccion, guardarReflexion, insigniasGanadas, racha, registrarActividad, xpTotal,
+  completarLeccion, estadoRacha, guardarReflexion, insigniasGanadas, racha, registrarActividad, xpTotal,
 } from "@/lib/progreso/acciones";
 import { ESTADO_VACIO, type IndiceModulos } from "@/lib/progreso/tipos";
 
@@ -73,15 +73,39 @@ describe("racha", () => {
   it("3 dias seguidos", () => {
     expect(racha(["2026-12-01", "2026-12-02", "2026-12-03"], hoy)).toBe(3);
   });
-  it("hueco", () => {
-    expect(racha(["2026-12-01", "2026-12-03"], hoy)).toBe(1);
+  it("un día sin estudiar gasta un protector y la racha sigue (el día protegido no suma)", () => {
+    expect(racha(["2026-12-01", "2026-12-03"], hoy)).toBe(2);
+    expect(estadoRacha(["2026-12-01", "2026-12-03"], hoy)).toMatchObject({ racha: 2, usados: 1, protegidos: ["2026-12-02"] });
+  });
+  it("3 protectores por mes: la cuarta falta del mes rompe la racha", () => {
+    // Estudia el 1; falta 2, 3 y 4 (3 protectores); estudia el 5: la racha vive.
+    expect(estadoRacha(["2026-12-01", "2026-12-05"], "2026-12-05")).toMatchObject({ racha: 2, usados: 3, protegidos: ["2026-12-02", "2026-12-03", "2026-12-04"] });
+    // Falta también el martes 8 (ya sin protectores): al estudiar el 9 la racha empieza de nuevo.
+    expect(estadoRacha(["2026-12-01", "2026-12-05", "2026-12-09"], "2026-12-09")).toMatchObject({ racha: 1, usados: 3 });
+  });
+  it("sábado y domingo son opcionales: no estudiar no rompe la racha ni gasta protector; estudiar sí suma", () => {
+    // Viernes 4 y lunes 7 (sin sábado 5 ni domingo 6): racha de 2, sin protectores gastados.
+    expect(estadoRacha(["2026-12-04", "2026-12-07"], "2026-12-07")).toMatchObject({ racha: 2, usados: 0, protegidos: [] });
+    // Estudiar el sábado suma.
+    expect(racha(["2026-12-04", "2026-12-05", "2026-12-07"], "2026-12-07")).toBe(3);
+    // Hoy domingo sin estudiar, con el viernes hecho: la racha sigue.
+    expect(racha(["2026-12-04"], "2026-12-06")).toBe(1);
+  });
+  it("cada mes trae sus 3 protectores y no se gastan cuando no hay racha que cuidar", () => {
+    const r = estadoRacha(["2026-11-26", "2026-12-03"], "2026-12-03"); // faltas entre semana: 27 y 30 de nov, 1 y 2 de dic
+    expect(r).toMatchObject({ racha: 2, usados: 2, protegidos: ["2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02"] });
+    // Tras romperse (4 faltas en diciembre), los días siguientes sin racha no gastan nada más.
+    expect(estadoRacha(["2026-12-01"], "2026-12-20")).toMatchObject({ racha: 0, usados: 3, protegidos: ["2026-12-02", "2026-12-03", "2026-12-04"] });
   });
   it("sin hoy pero con ayer sigue contando", () => {
     expect(racha(["2026-12-01", "2026-12-02"], hoy)).toBe(2);
   });
   it("vacia o vieja = 0", () => {
     expect(racha([], hoy)).toBe(0);
-    expect(racha(["2026-12-01"], hoy)).toBe(0);
+    expect(racha(["2026-12-01"], "2026-12-09")).toBe(0); // 7 faltas: más que los 3 protectores
+    expect(racha(["fecha-rota"], hoy)).toBe(0);
+    // La mejor racha se conserva aunque la actual se haya perdido.
+    expect(estadoRacha(["2026-11-02", "2026-11-03", "2026-11-04", "2026-12-03"], hoy)).toMatchObject({ racha: 1, mejor: 3 });
   });
   it("cruza fin de mes", () => {
     expect(racha(["2026-11-30", "2026-12-01"], "2026-12-01")).toBe(2);
@@ -109,5 +133,24 @@ describe("insigniasGanadas", () => {
     let e = ESTADO_VACIO;
     for (const d of ["2026-12-01", "2026-12-02", "2026-12-03"]) e = registrarActividad(e, { ...ok("x#" + d), hoy: d });
     expect(insigniasGanadas(e, indice, hoy)).toEqual(["racha-3"]);
+  });
+});
+
+describe("insigniasGanadas: insignias nuevas", () => {
+  const dias = (n: number) => Array.from({ length: n }, (_, i) => `2026-12-${String(3 - i + 20).padStart(2, "0")}`).map((_, i) => new Date(Date.parse(`${hoy}T00:00:00Z`) - i * 86_400_000).toISOString().slice(0, 10)).sort();
+  it("cinco-lecciones a la quinta lección, no a la cuarta", () => {
+    const lecciones = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`x/m/${i}`, hoy]));
+    expect(insigniasGanadas({ ...ESTADO_VACIO, lecciones: lecciones(4) }, indice, hoy)).not.toContain("cinco-lecciones");
+    expect(insigniasGanadas({ ...ESTADO_VACIO, lecciones: lecciones(5) }, indice, hoy)).toContain("cinco-lecciones");
+  });
+  it("diez-aciertos cuenta solo las actividades correctas", () => {
+    const actividades = (bien: number, mal: number) =>
+      Object.fromEntries(Array.from({ length: bien + mal }, (_, i) => [`a${i}`, { correcto: i < bien, xp: 10, fecha: hoy }]));
+    expect(insigniasGanadas({ ...ESTADO_VACIO, actividades: actividades(9, 5) }, indice, hoy)).not.toContain("diez-aciertos");
+    expect(insigniasGanadas({ ...ESTADO_VACIO, actividades: actividades(10, 0) }, indice, hoy)).toContain("diez-aciertos");
+  });
+  it("racha-7 con siete días seguidos; con seis solo racha-3", () => {
+    expect(insigniasGanadas({ ...ESTADO_VACIO, diasActivos: dias(6) }, indice, hoy)).toEqual(["racha-3"]);
+    expect(insigniasGanadas({ ...ESTADO_VACIO, diasActivos: dias(7) }, indice, hoy)).toEqual(["racha-3", "racha-7"]);
   });
 });

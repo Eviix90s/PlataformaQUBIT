@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
 import { nivelDe } from "@/lib/xp";
-import { completarLeccion, guardarReflexion, insigniasGanadas, racha, registrarActividad, xpTotal } from "./acciones";
+import { completarLeccion, estadoRacha, guardarReflexion, insigniasGanadas, registrarActividad, xpTotal } from "./acciones";
 import { CLAVE, crearAlmacenLocal } from "./local";
 import { ESTADO_VACIO, type AlmacenProgreso, type EstadoProgreso, type IndiceModulos } from "./tipos";
 
@@ -11,6 +11,13 @@ interface ValorProgreso {
   xp: number;
   nivel: ReturnType<typeof nivelDe>;
   racha: number;
+  /** Protectores de racha gastados este mes y los días que cubrieron. */
+  protectoresUsados: number;
+  /** La racha más larga que ha tenido. */
+  mejorRacha: number;
+  diasProtegidos: string[];
+  /** Fecha local de hoy, 'YYYY-MM-DD'; vacía hasta leer lo guardado. */
+  hoy: string;
   /** false hasta leer lo guardado (servidor e hidratación): mostrar un estado de carga, no "sin avance". */
   listo: boolean;
   registrarActividad(actividadId: string, correcto: boolean, pistasUsadas?: number): void;
@@ -40,7 +47,8 @@ function crearProgreso(indice: IndiceModulos) {
 
   const valor = (estado: EstadoProgreso, fecha: string, subidaNivel: number | null): ValorProgreso => {
     const xp = xpTotal(estado, indice);
-    return { estado, xp, nivel: nivelDe(xp), racha: fecha ? racha(estado.diasActivos, fecha) : 0, listo: fecha !== "", subidaNivel, ...acciones };
+    const r = fecha ? estadoRacha(estado.diasActivos, fecha) : { racha: 0, mejor: 0, usados: 0, protegidos: [] };
+    return { estado, xp, nivel: nivelDe(xp), racha: r.racha, mejorRacha: r.mejor, protectoresUsados: r.usados, diasProtegidos: r.protegidos, hoy: fecha, listo: fecha !== "", subidaNivel, ...acciones };
   };
   const leer = () => (actual ??= valor((local = crearAlmacenLocal()).leer(), hoy(), null));
   const publicar = (v: ValorProgreso) => {

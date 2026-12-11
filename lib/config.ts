@@ -3,9 +3,13 @@ export type Config = {
   texto: "normal" | "grande" | "muy-grande";
   animaciones: boolean;
   vista: "cuadricula" | "lista";
+  /** Meta semanal del perfil: días de estudio por semana, de 1 a 7. */
+  metaSemanal: number;
+  /** Meta diaria del perfil: minutos en la plataforma por día, de 15 a 240 en pasos de 15. */
+  metaMinutos: number;
 };
 
-export const CONFIG_DEFECTO: Config = { tema: "claro", texto: "normal", animaciones: true, vista: "cuadricula" };
+export const CONFIG_DEFECTO: Config = { tema: "claro", texto: "normal", animaciones: true, vista: "cuadricula", metaSemanal: 3, metaMinutos: 30 };
 
 const CLAVE = "cgia-config";
 
@@ -27,6 +31,8 @@ export function leerConfig(): Config {
     texto: elegir(TEXTOS, g.texto, CONFIG_DEFECTO.texto),
     animaciones: typeof g.animaciones === "boolean" ? g.animaciones : CONFIG_DEFECTO.animaciones,
     vista: elegir(VISTAS, g.vista, CONFIG_DEFECTO.vista),
+    metaSemanal: Number.isInteger(g.metaSemanal) && (g.metaSemanal as number) >= 1 && (g.metaSemanal as number) <= 7 ? (g.metaSemanal as number) : CONFIG_DEFECTO.metaSemanal,
+    metaMinutos: Number.isInteger(g.metaMinutos) && (g.metaMinutos as number) >= 15 && (g.metaMinutos as number) <= 240 && (g.metaMinutos as number) % 15 === 0 ? (g.metaMinutos as number) : CONFIG_DEFECTO.metaMinutos,
   };
 }
 

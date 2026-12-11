@@ -1,25 +1,27 @@
 "use client";
 
-import { Flame, User } from "lucide-react";
+import Link from "next/link";
+import { Flame } from "lucide-react";
+import Foto from "@/components/perfil/Foto";
 import BarraProgreso from "@/components/ui/BarraProgreso";
 import Tarjeta from "@/components/ui/Tarjeta";
+import { nombreCompleto, usePerfil } from "@/lib/perfil";
 import { useProgreso } from "@/lib/progreso/contexto";
 
-/** Perfil de invitado con nivel, XP y racha (Tablero y Perfil). */
+/** Resumen del Tablero: foto y nombre del perfil (o "Modo invitado"), nivel, XP y racha. */
 export default function ResumenNivel() {
   const { xp, nivel, racha } = useProgreso();
+  const perfil = usePerfil();
   return (
     <Tarjeta>
       <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="flex size-12 shrink-0 items-center justify-center rounded-full bg-linear-135 from-logro to-violet text-on-logro"
-        >
-          <User className="size-6" />
-        </span>
-        <div>
-          <p className="font-bold leading-tight">Modo invitado</p>
-          <p className="text-xs text-text-3">Tu avance se guarda en este navegador.</p>
+        <Foto foto={perfil.foto} className="size-12 rounded-full" />
+        <div className="min-w-0">
+          <p className="break-words font-bold leading-tight">{nombreCompleto(perfil) || "Modo invitado"}</p>
+          <p className="text-xs text-text-3">{perfil.alias ? `@${perfil.alias}` : "Tu avance se guarda en este navegador."}</p>
+          <Link href="/perfil" className="rounded-sm text-xs font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            Ver mi perfil
+          </Link>
         </div>
       </div>
 

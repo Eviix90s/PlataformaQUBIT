@@ -245,6 +245,66 @@ body {
     from { opacity: 0; transform: translateY(var(--aparecer-y, 0)) scale(var(--aparecer-escala, 0.98)); }
   }
 
+  /* Flamas de la racha (components/perfil/Experiencia.tsx): se mueven sin parar; se detienen desde
+     Ajustes → Animaciones (WCAG 2.2.2). Con movimiento reducido o animaciones apagadas el componente no pone estas clases. */
+  .flama { animation: flama 0.55s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+  @keyframes flama {
+    from { transform: scale(1) rotate(-4deg); }
+    50% { transform: scale(1.08, 1.16) rotate(2deg); }
+    to { transform: scale(1.16, 1.24) rotate(4deg); filter: brightness(1.18); }
+  }
+  /* Barras de la semana (Experiencia): suben una vez al aparecer, cada una un poco después que la anterior. */
+  .barra-sube { animation: barra-sube 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes barra-sube {
+    from { transform: scaleY(0); }
+  }
+  /* Barra en llamas (BarraProgreso con fuego 1 a 3): el relleno corre de verde a ámbar y rojo y la barra resplandece; --fuego da la fuerza. */
+  .barra-fuego { animation: fuego-brillo 0.9s ease-in-out infinite alternate; }
+  .barra-fuego > div {
+    background-image: linear-gradient(90deg, var(--logro), var(--warn) 55%, var(--red), var(--warn), var(--logro));
+    background-size: 200% 100%;
+    animation: fuego-corre calc(2.4s - var(--fuego) * 0.45s) linear infinite;
+  }
+  @keyframes fuego-corre {
+    to { background-position: -200% 0; }
+  }
+  /* Campo del año (components/perfil/CampoRacha.tsx): un cuadro por día, más verde cuanto más se estudió.
+     Al pasar el cursor sale una onda: cada cuadro se levanta según su distancia al origen (--oc, --or). */
+  .campo-racha { --celda: 12px; --hueco: 3px; }
+  .campo-racha__celda {
+    display: block;
+    width: var(--celda);
+    height: var(--celda);
+    border-radius: 3px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-soft);
+  }
+  .campo-racha__celda[data-l="1"] { background: color-mix(in srgb, var(--logro) 28%, var(--surface-2)); }
+  .campo-racha__celda[data-l="2"] { background: color-mix(in srgb, var(--logro) 52%, var(--surface-2)); }
+  .campo-racha__celda[data-l="3"] { background: color-mix(in srgb, var(--logro) 78%, var(--surface-2)); }
+  .campo-racha__celda[data-l="4"] { background: var(--logro); }
+  .campo-racha__celda:not([data-l="0"]) { box-shadow: none; }
+  .campo-racha__celda[data-protegido] { box-shadow: inset 0 0 0 1.5px var(--violet); }
+  .campo-racha__celda[data-hoy] { outline: 1.5px solid var(--text); outline-offset: 1px; }
+  .campo-racha__campo[data-onda] .campo-racha__celda {
+    --d: hypot(calc(var(--c) - var(--oc)), calc(var(--r) - var(--or)));
+    --f: clamp(0, calc(1 - var(--d) / 9), 1);
+    animation: 0.55s ease-out calc(var(--d) * 26ms) both;
+  }
+  /* Dos nombres iguales: al alternarlos, cada onda nueva vuelve a arrancar la animación. */
+  .campo-racha__campo[data-onda="a"] .campo-racha__celda { animation-name: campo-onda-a; }
+  .campo-racha__campo[data-onda="b"] .campo-racha__celda { animation-name: campo-onda-b; }
+  @keyframes campo-onda-a {
+    35% { transform: translateY(calc(var(--f) * -3px)) scale(calc(1 + var(--f) * 0.45)); filter: brightness(calc(1 + var(--f) * 0.3)); }
+  }
+  @keyframes campo-onda-b {
+    35% { transform: translateY(calc(var(--f) * -3px)) scale(calc(1 + var(--f) * 0.45)); filter: brightness(calc(1 + var(--f) * 0.3)); }
+  }
+  @keyframes fuego-brillo {
+    from { box-shadow: 0 0 0 0 transparent; }
+    to { box-shadow: 0 0 calc(var(--fuego) * 5px) calc(var(--fuego) * 1px) color-mix(in srgb, var(--warn) 65%, transparent); }
+  }
+
   /* Subida de nivel (components/celebracion/ModalNivel.tsx): cada animación corre una vez y dura < 5 s (WCAG 2.2.2).
      Con movimiento reducido o animaciones apagadas el componente no pone estas clases. */
   .nivel-tarjeta { animation: nivel-entra 0.45s cubic-bezier(0.34, 1.4, 0.64, 1); }
