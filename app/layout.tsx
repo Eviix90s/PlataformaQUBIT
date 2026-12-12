@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
 import { SCRIPT_CONFIG } from "@/lib/config";
 import { indiceModulos } from "@/lib/contenido/cargar";
+import { ProveedorCuenta } from "@/lib/cuenta/contexto";
 import { ProveedorProgreso } from "@/lib/progreso/contexto";
 import "./globals.css";
 
@@ -21,9 +22,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_CONFIG }} />
       </head>
       <body className="flex min-h-dvh flex-col bg-bg text-text antialiased">
-        <ProveedorProgreso indice={indiceModulos()}>
-          {children}
-        </ProveedorProgreso>
+        <ProveedorCuenta>
+          <ProveedorProgreso indice={indiceModulos()}>
+            {children}
+          </ProveedorProgreso>
+        </ProveedorCuenta>
       </body>
     </html>
   );

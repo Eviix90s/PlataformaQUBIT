@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import icono from "@/app/icon.png";
+import PanelEntrar from "@/components/cuenta/PanelEntrar";
 import Escena3D from "@/components/escena-3d";
 import HerramientasFlotantes from "@/components/herramientas-flotantes";
 import { Letras, Presentacion, Rotador, Splash } from "@/components/presentacion";
 import Robot2D from "@/components/robot-2d";
-import Boton from "@/components/ui/Boton";
 import PausaAnimaciones from "@/components/ui/PausaAnimaciones";
 
 export const metadata: Metadata = { title: "Entrar — QUBIT" };
@@ -95,19 +95,7 @@ export default function Entrar() {
           <h1 className="mb-1.5 font-display text-[26px] font-semibold tracking-[-0.02em]">¡Te damos la bienvenida!</h1>
           <p className="mb-[30px] text-sm text-text-2">Elige cómo quieres entrar a QUBIT.</p>
 
-          <Boton href="/tablero" className="h-12 w-full rounded-full! font-bold!">
-            Continuar como invitado
-          </Boton>
-          <p className="mt-2 px-3 text-xs text-text-3">Tu avance se guarda en este navegador.</p>
-
-          <div className="my-[26px] flex items-center gap-3.5 whitespace-nowrap text-xs text-text-3 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
-            O continúa con
-          </div>
-
-          <Boton variante="secundario" disabled className="h-12 w-full cursor-not-allowed rounded-full!">
-            Continuar con Google
-            <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-text-2">Próximamente</span>
-          </Boton>
+          <PanelEntrar />
         </div>
       </main>
     </Presentacion>

@@ -2,19 +2,46 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { LogOut, Pencil, User } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { LogIn, LogOut, Pencil, User } from "lucide-react";
 import Foto from "@/components/perfil/Foto";
+import { useCuenta, useNombre } from "@/lib/cuenta/contexto";
 import { nombreCompleto, usePerfil } from "@/lib/perfil";
 
 const ENLACE =
   "flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-text-2 hover:bg-surface-2 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** Ícono de perfil del encabezado: menú rápido para ver o editar el perfil y para salir a la página de entrada. */
+const ULTIMO = `${ENLACE} mt-1 border-t border-border-soft pt-1`;
+
+/** Aparte para que useRouter solo se use con sesión iniciada. */
+function CerrarSesion({ salir, cerrar }: { salir: () => Promise<void>; cerrar: () => void }) {
+  const router = useRouter();
+  const alPulsar = async () => {
+    cerrar();
+    // Si falla (sin red), igual se vuelve a Entrar: la sesión local ya no sirve de nada ahí.
+    await salir().catch(() => {});
+    router.push("/");
+  };
+  return (
+    <button type="button" onClick={alPulsar} className={`${ULTIMO} w-full text-left`}>
+      <LogOut aria-hidden="true" className="size-4" />
+      Cerrar sesión
+    </button>
+  );
+}
+
+/**
+ * Ícono de perfil del encabezado: menú rápido para ver o editar el perfil. El último renglón depende de la sesión:
+ * "Cerrar sesión" con cuenta, "Crear cuenta o entrar" como invitado y "Salir" (a la página de entrada) sin cuentas disponibles.
+ */
 export default function MenuPerfil({ className = "", actual = false }: { className?: string; actual?: boolean }) {
   const [abierto, setAbierto] = useState(false);
   const panel = useId();
   const perfil = usePerfil();
+  const cuenta = useCuenta();
+  const nombre = useNombre(nombreCompleto(perfil), "Modo invitado");
   const cerrar = () => setAbierto(false);
+  const Icono = cuenta.disponible ? LogIn : LogOut;
 
   return (
     <div
@@ -31,8 +58,8 @@ export default function MenuPerfil({ className = "", actual = false }: { classNa
           <div className="mb-2 flex items-center gap-3 border-b border-border-soft px-1 pb-3">
             <Foto foto={perfil.foto} className="size-10 rounded-lg" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold">{nombreCompleto(perfil) || "Modo invitado"}</p>
-              <p className="truncate text-xs text-text-3">{perfil.alias ? `@${perfil.alias}` : "Tu avance se guarda en este navegador"}</p>
+              <p className="truncate text-sm font-bold">{nombre}</p>
+              <p className="truncate text-xs text-text-3">{cuenta.correo ?? (perfil.alias ? `@${perfil.alias}` : "Tu avance se guarda en este navegador")}</p>
             </div>
           </div>
           <Link href="/perfil" onClick={cerrar} className={ENLACE}>
@@ -43,11 +70,16 @@ export default function MenuPerfil({ className = "", actual = false }: { classNa
             <Pencil aria-hidden="true" className="size-4" />
             Editar perfil
           </Link>
-          {/* Sin cuentas todavía, "Salir" solo lleva a la página de entrada; el avance se queda guardado en el navegador. */}
-          <Link href="/" onClick={cerrar} className={`${ENLACE} mt-1 border-t border-border-soft pt-1`}>
-            <LogOut aria-hidden="true" className="size-4" />
-            Salir
-          </Link>
+          {/* Mientras carga la sesión no se muestra el último renglón: evita el parpadeo de "Crear cuenta" en quien ya entró. */}
+          {cuenta.estado === "cuenta" ? (
+            <CerrarSesion salir={cuenta.salir} cerrar={cerrar} />
+          ) : cuenta.estado === "cargando" ? null : (
+            // Sin cuentas disponibles, "Salir" solo lleva a la página de entrada; el avance se queda guardado en el navegador.
+            <Link href="/" onClick={cerrar} className={ULTIMO}>
+              <Icono aria-hidden="true" className="size-4" />
+              {cuenta.disponible ? "Crear cuenta o entrar" : "Salir"}
+            </Link>
+          )}
         </div>
       )}
     </div>

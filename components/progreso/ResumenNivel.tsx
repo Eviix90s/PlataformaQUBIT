@@ -5,19 +5,21 @@ import { Flame } from "lucide-react";
 import Foto from "@/components/perfil/Foto";
 import BarraProgreso from "@/components/ui/BarraProgreso";
 import Tarjeta from "@/components/ui/Tarjeta";
+import { useNombre } from "@/lib/cuenta/contexto";
 import { nombreCompleto, usePerfil } from "@/lib/perfil";
 import { useProgreso } from "@/lib/progreso/contexto";
 
-/** Resumen del Tablero: foto y nombre del perfil (o "Modo invitado"), nivel, XP y racha. */
+/** Resumen del Tablero: foto y nombre (del perfil, del correo de la cuenta o "Modo invitado"), nivel, XP y racha. */
 export default function ResumenNivel() {
   const { xp, nivel, racha } = useProgreso();
   const perfil = usePerfil();
+  const nombre = useNombre(nombreCompleto(perfil), "Modo invitado");
   return (
     <Tarjeta>
       <div className="flex items-center gap-3">
         <Foto foto={perfil.foto} className="size-12 rounded-full" />
         <div className="min-w-0">
-          <p className="break-words font-bold leading-tight">{nombreCompleto(perfil) || "Modo invitado"}</p>
+          <p className="break-words font-bold leading-tight">{nombre}</p>
           <p className="text-xs text-text-3">{perfil.alias ? `@${perfil.alias}` : "Tu avance se guarda en este navegador."}</p>
           <Link href="/perfil" className="rounded-sm text-xs font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             Ver mi perfil

@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-11T22:27:59.517Z",
+        "reason": "Diseño cerrado: Instrument Sans es la tipografía oficial desde 2026-12-09 (obsidian/Diseño UI.md)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-11T22:28:00.041Z",
+        "reason": "Agent: respaldo web-safe obligatorio en correos HTML; solo se usa en correos/"
+      }
+    ]
+  }
+}

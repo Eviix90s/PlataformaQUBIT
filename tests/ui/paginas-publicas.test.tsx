@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import Entrar from "@/app/(publico)/page";
 import { entorno } from "./entorno";
 
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+
 afterEach(() => {
   vi.unstubAllGlobals();
   document.querySelectorAll("script[src*='splinetool']").forEach((s) => s.remove());
@@ -76,11 +78,10 @@ describe("Entrar", () => {
     expect(screen.getByRole("link", { name: "Continuar como invitado" })).toHaveAttribute("href", "/tablero");
   });
 
-  it("'Continuar con Google' está deshabilitado y dice Próximamente", () => {
+  it("sin cuentas disponibles (sin variables de Supabase) solo ofrece invitado, sin botones muertos", () => {
     entorno({ ancho: 375 });
     render(<Entrar />);
-    const google = screen.getByRole("button", { name: /continuar con google/i });
-    expect(google).toBeDisabled();
-    expect(google).toHaveTextContent("Próximamente");
+    expect(screen.queryByRole("button", { name: /continuar con google/i })).toBeNull();
+    expect(screen.queryByText("Próximamente")).toBeNull();
   });
 });

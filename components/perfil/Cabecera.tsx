@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MapPin, Pencil } from "lucide-react";
 import Boton from "@/components/ui/Boton";
+import { useNombre } from "@/lib/cuenta/contexto";
 import { fondoPortada, guardarPerfil, INTERESES, MAX, nombreCompleto, PORTADAS, REDES, usePerfil } from "@/lib/perfil";
 import EditorImagen from "./EditorImagen";
 import Foto from "./Foto";
@@ -141,6 +142,7 @@ function Acerca() {
 /** Tarjeta del perfil (se encima sobre la portada): foto, nombre, alias, titular, enlaces y "Acerca de mí". Sin cuentas, todo sale de este navegador. */
 export default function Cabecera() {
   const p = usePerfil();
+  const nombre = useNombre(nombreCompleto(p), "Invitado");
   const [editandoFoto, setEditandoFoto] = useState(false);
   const redes = REDES.filter((r) => p[r.id]);
   return (
@@ -174,7 +176,7 @@ export default function Cabecera() {
           </Boton>
         </div>
         <h1 id="nombre-perfil" className="mt-3 break-words font-display text-2xl font-semibold tracking-tight">
-          {nombreCompleto(p) || "Invitado"}
+          {nombre}
         </h1>
         {p.titulo === "Estudiante" && <p className="mt-1 inline-block rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-text-2">Estudiante</p>}
         {p.alias && <p className="text-sm text-text-3">@{p.alias}</p>}
