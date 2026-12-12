@@ -13,5 +13,5 @@ const MENSAJES: Record<string, string> = {
 
 // user_already_exists y cualquier código desconocido caen en el mensaje general: no revelan si el correo existe.
 export function mensajeError(e: { code?: string; message?: string } | null | undefined): string {
-  return (e?.code && MENSAJES[e.code]) || GENERAL;
+  return (e?.code && Object.hasOwn(MENSAJES, e.code) && MENSAJES[e.code]) || GENERAL;
 }

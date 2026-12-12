@@ -2,14 +2,14 @@ import { beforeEach, expect, it, vi } from "vitest";
 import type { Cliente } from "@/lib/supabase";
 import type { Captcha } from "@/lib/cuenta/acciones";
 import {
-  cambiarContrasena, crearCuenta, entrarCon, pedirCodigo, pedirRecuperacion, reenviarCodigo, salir, verificarCodigo,
+  cambiarContrasena, crearCuenta, entrarCon, pedirCodigo, pedirRecuperacion, reenviarCodigo, salir, sesionDeUrl, verificarCodigo,
 } from "@/lib/cuenta/acciones";
 
 const ok = () => vi.fn().mockResolvedValue({ data: {}, error: null });
 const nuevo = () => ({
   auth: {
     signUp: ok(), signInWithPassword: ok(), signInWithOtp: ok(), signOut: ok(), verifyOtp: ok(),
-    signInWithOAuth: ok(), resetPasswordForEmail: ok(), updateUser: ok(),
+    signInWithOAuth: ok(), resetPasswordForEmail: ok(), updateUser: ok(), setSession: ok(),
   },
 });
 let c: ReturnType<typeof nuevo>;
@@ -100,4 +100,30 @@ it("cambiarContrasena: corta no llama a Supabase; válida actualiza", async () =
 it("salir cierra solo la sesión local", async () => {
   await salir(cl());
   expect(c.auth.signOut).toHaveBeenCalledWith({ scope: "local" });
+});
+
+// Los enlaces de correo y Google/GitHub regresan con los tokens en el hash de la URL.
+it("sesionDeUrl abre la sesión de la URL y borra los tokens sin dejar otra entrada en el historial", async () => {
+  history.replaceState(null, "", "/auth/callback?x=1#access_token=AAA&refresh_token=RRR&type=signup");
+  const entradas = history.length;
+  await sesionDeUrl(cl());
+  expect(c.auth.setSession).toHaveBeenCalledWith({ access_token: "AAA", refresh_token: "RRR" });
+  expect(location.hash).toBe("");
+  expect(location.pathname + location.search).toBe("/auth/callback?x=1");
+  expect(history.length).toBe(entradas);
+  history.replaceState(null, "", "/");
+});
+it("sesionDeUrl borra los tokens antes de esperar a Supabase", () => {
+  history.replaceState(null, "", "/auth/callback#access_token=AAA&refresh_token=RRR");
+  c.auth.setSession.mockReturnValue(new Promise(() => {})); // nunca responde
+  void sesionDeUrl(cl());
+  expect(location.hash).toBe("");
+  history.replaceState(null, "", "/");
+});
+it("sesionDeUrl sin tokens (o con un error en la URL) no hace nada", async () => {
+  history.replaceState(null, "", "/auth/callback#error=access_denied&error_code=otp_expired");
+  await sesionDeUrl(cl());
+  expect(c.auth.setSession).not.toHaveBeenCalled();
+  expect(location.hash).toBe("#error=access_denied&error_code=otp_expired");
+  history.replaceState(null, "", "/");
 });

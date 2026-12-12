@@ -14,3 +14,9 @@ it("un error desconocido da un mensaje general, sin texto en inglés", () =>
   expect(mensajeError({ code: "x", message: "Database error" })).toBe("Algo salió mal. Inténtalo de nuevo."));
 it("user_already_exists no revela que el correo existe", () =>
   expect(mensajeError({ code: "user_already_exists" })).toBe("Algo salió mal. Inténtalo de nuevo."));
+it("un código que coincide con una propiedad heredada (constructor) da el mensaje general", () =>
+  expect(mensajeError({ code: "constructor" })).toBe("Algo salió mal. Inténtalo de nuevo."));
+it("sin error da el mensaje general", () => {
+  expect(mensajeError(null)).toBe("Algo salió mal. Inténtalo de nuevo.");
+  expect(mensajeError(undefined)).toBe("Algo salió mal. Inténtalo de nuevo.");
+});

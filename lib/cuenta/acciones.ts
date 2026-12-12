@@ -68,3 +68,14 @@ export async function cambiarContrasena(c: Cliente, nueva: string): Promise<Resu
 export async function salir(c: Cliente): Promise<void> {
   await c.auth.signOut({ scope: "local" });
 }
+
+/** Abre la sesión que llega en la URL (enlace de correo, Google o GitHub) y borra los tokens de la barra y del historial. */
+export async function sesionDeUrl(c: Cliente): Promise<void> {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const access_token = p.get("access_token");
+  const refresh_token = p.get("refresh_token");
+  if (!access_token || !refresh_token) return;
+  // replaceState reescribe esta misma entrada del historial; va antes de esperar a Supabase, por si la respuesta tarda o falla.
+  history.replaceState(history.state, "", location.pathname + location.search);
+  await c.auth.setSession({ access_token, refresh_token });
+}

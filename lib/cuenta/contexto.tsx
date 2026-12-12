@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { supabase, type Cliente } from "@/lib/supabase";
-import { salir } from "./acciones";
+import { salir, sesionDeUrl } from "./acciones";
 import { nivelDeToken, sesionVerificada } from "./sesion";
 
 export type Cuenta = {
@@ -15,6 +15,7 @@ export type Cuenta = {
 
 const INVITADO: Cuenta = { estado: "invitado", correo: null, disponible: false, salir: async () => {} };
 const Contexto = createContext<Cuenta>(INVITADO);
+const hayTokensEnUrl = () => typeof location !== "undefined" && /[#&]access_token=/.test(location.hash);
 
 export function ProveedorCuenta({ children, cliente = supabase }: { children: ReactNode; cliente?: Cliente | null }) {
   // undefined = aún no llega el primer evento de Supabase.
@@ -31,7 +32,17 @@ export function ProveedorCuenta({ children, cliente = supabase }: { children: Re
     return () => data.subscription.unsubscribe();
   }, [cliente]);
 
-  const estado: Cuenta["estado"] = !cliente ? "invitado" : !leida ? "cargando" : leida.verificada ? "cuenta" : "invitado";
+  // Regreso de un enlace de correo o de Google/GitHub: mientras se abre esa sesión, el estado sigue "cargando".
+  const [abriendo, setAbriendo] = useState(hayTokensEnUrl);
+  const abierta = useRef(false); // una sola vez, también con el doble efecto de desarrollo
+  useEffect(() => {
+    if (!cliente || !abriendo || abierta.current) return;
+    abierta.current = true;
+    // Si falla, la persona queda como invitada y la página de regreso lo dice.
+    void sesionDeUrl(cliente).catch(() => {}).finally(() => setAbriendo(false));
+  }, [cliente, abriendo]);
+
+  const estado: Cuenta["estado"] = !cliente ? "invitado" : !leida || abriendo ? "cargando" : leida.verificada ? "cuenta" : "invitado";
   const valor: Cuenta = {
     estado,
     correo: estado === "cuenta" ? (leida?.correo ?? null) : null,

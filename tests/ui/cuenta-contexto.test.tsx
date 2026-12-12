@@ -18,6 +18,7 @@ function clienteFalso(sesion: unknown, avisa = true) {
         return { data: { subscription: { unsubscribe } } };
       }),
       signOut: vi.fn().mockResolvedValue({ error: null }),
+      setSession: vi.fn(),
     },
   };
   const evento = (e: string, s: unknown) => act(() => avisar(e, s));
@@ -40,6 +41,7 @@ const montar = (cliente: Cliente) => render(<ProveedorCuenta cliente={cliente}><
 
 beforeEach(() => {
   vistos = [];
+  history.replaceState(null, "", "/");
 });
 
 it("sin cliente es invitado y no disponible", () => {
@@ -128,4 +130,28 @@ it("al desmontar cancela la suscripción", async () => {
   expect(c.auth.onAuthStateChange).toHaveBeenCalledTimes(1);
   unmount();
   await waitFor(() => expect(unsubscribe).toHaveBeenCalledTimes(1));
+});
+
+// Regreso de un enlace de correo o de Google/GitHub: los tokens llegan en el hash de la URL.
+it("con tokens en la URL espera en cargando hasta abrir esa sesión, sin pasar por invitado, y los borra de la URL", async () => {
+  history.replaceState(null, "", "/auth/callback#access_token=AAA&refresh_token=RRR");
+  const { c, evento, cliente } = clienteFalso(null); // INITIAL_SESSION sin sesión: aún no se abre la de la URL
+  let responder!: (v: unknown) => void;
+  c.auth.setSession.mockReturnValue(new Promise((r) => (responder = r)));
+  montar(cliente);
+  expect(c.auth.setSession).toHaveBeenCalledWith({ access_token: "AAA", refresh_token: "RRR" });
+  expect(location.hash).toBe("");
+  expect(screen.getByText("cargando:-:true")).toBeInTheDocument();
+  evento("SIGNED_IN", sesionCon(["otp"]));
+  await act(async () => responder({ data: {}, error: null }));
+  expect(screen.getByText("cuenta:a@b.mx:true")).toBeInTheDocument();
+  expect(vistos).toEqual(["cargando", "cuenta"]);
+});
+
+it("si la sesión de la URL no se puede abrir, queda invitado", async () => {
+  history.replaceState(null, "", "/auth/callback#access_token=AAA&refresh_token=RRR");
+  const { c, cliente } = clienteFalso(null);
+  c.auth.setSession.mockRejectedValue(new Error("sin red"));
+  montar(cliente);
+  expect(await screen.findByText("invitado:-:true")).toBeInTheDocument();
 });
