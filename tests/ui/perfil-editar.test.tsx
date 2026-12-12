@@ -10,6 +10,9 @@ import { enlaceValido, limpiarAlias, sanear } from "@/lib/perfil";
 import { ProveedorProgreso } from "@/lib/progreso/contexto";
 import { entorno } from "./entorno";
 
+// Son las pruebas con más tecleo de la suite: con la máquina cargada pasan de los 15 s del límite general.
+vi.setConfig({ testTimeout: 30_000 });
+
 const envoltorio = ({ children }: { children: ReactNode }) => <ProveedorProgreso indice={indiceModulos()}>{children}</ProveedorProgreso>;
 const guardado = () => JSON.parse(localStorage["cgia-perfil"]);
 
@@ -55,8 +58,7 @@ describe("Editar perfil", () => {
     expect(enlace.getAttribute("rel")).toContain("noopener");
     expect(screen.getByRole("link", { name: /Editar perfil/ })).toHaveAttribute("href", "/perfil/editar");
     expect(screen.getByRole("heading", { level: 2, name: "Experiencia" }).closest("section")).toHaveAttribute("id", "experiencia");
-    // Es la prueba con más tecleo de la suite: con la máquina cargada tardó 15.7 s contra el límite general de 15 s.
-  }, 30_000);
+  });
 
   it("un enlace de otro sitio no se guarda y dice cuál revisar", async () => {
     render(<EditarPerfil />);

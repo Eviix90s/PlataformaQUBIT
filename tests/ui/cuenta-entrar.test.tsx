@@ -262,3 +262,19 @@ describe("PanelEntrar", () => {
     }
   });
 });
+
+it("la contraseña se puede ver y volver a ocultar con el botón del ojo", async () => {
+  montar();
+  const campo = screen.getByLabelText("Contraseña");
+  await userEvent.type(campo, "secreto12");
+  expect(campo).toHaveAttribute("type", "password");
+  const ojo = screen.getByRole("button", { name: "Mostrar contraseña" });
+  expect(ojo).toHaveAttribute("aria-pressed", "false");
+  await userEvent.click(ojo);
+  expect(campo).toHaveAttribute("type", "text");
+  expect(campo).toHaveValue("secreto12");
+  await userEvent.click(screen.getByRole("button", { name: "Ocultar contraseña" }));
+  expect(campo).toHaveAttribute("type", "password");
+  // El correo no lleva ojo.
+  expect(screen.getAllByRole("button", { name: /contraseña/i }).filter((b) => b.hasAttribute("aria-pressed"))).toHaveLength(1);
+});
