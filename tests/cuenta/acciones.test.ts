@@ -1,6 +1,7 @@
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { Cliente } from "@/lib/supabase";
 import type { Captcha } from "@/lib/cuenta/acciones";
+import { token } from "./token";
 import {
   cambiarContrasena, crearCuenta, entrarCon, pedirCodigo, pedirRecuperacion, reenviarCodigo, salir, sesionDeUrl, verificarCodigo,
 } from "@/lib/cuenta/acciones";
@@ -16,6 +17,7 @@ let c: ReturnType<typeof nuevo>;
 let captcha: Captcha;
 const cl = () => c as unknown as Cliente; // un solo cast para el cliente falso
 
+afterEach(() => history.replaceState(null, "", "/"));
 beforeEach(() => {
   c = nuevo();
   captcha = vi.fn<Captcha>().mockResolvedValueOnce("t1").mockResolvedValueOnce("t2");
@@ -103,27 +105,43 @@ it("salir cierra solo la sesión local", async () => {
 });
 
 // Los enlaces de correo y Google/GitHub regresan con los tokens en el hash de la URL.
+const vigente = () => token({ exp: Math.floor(Date.now() / 1000) + 3600 });
+const vencido = () => token({ exp: Math.floor(Date.now() / 1000) - 60 });
+
 it("sesionDeUrl abre la sesión de la URL y borra los tokens sin dejar otra entrada en el historial", async () => {
-  history.replaceState(null, "", "/auth/callback?x=1#access_token=AAA&refresh_token=RRR&type=signup");
+  const t = vigente();
+  history.replaceState(null, "", `/auth/callback?x=1#access_token=${t}&refresh_token=RRR&type=signup`);
   const entradas = history.length;
   await sesionDeUrl(cl());
-  expect(c.auth.setSession).toHaveBeenCalledWith({ access_token: "AAA", refresh_token: "RRR" });
+  expect(c.auth.setSession).toHaveBeenCalledWith({ access_token: t, refresh_token: "RRR" });
   expect(location.hash).toBe("");
   expect(location.pathname + location.search).toBe("/auth/callback?x=1");
   expect(history.length).toBe(entradas);
-  history.replaceState(null, "", "/");
 });
 it("sesionDeUrl borra los tokens antes de esperar a Supabase", () => {
-  history.replaceState(null, "", "/auth/callback#access_token=AAA&refresh_token=RRR");
+  history.replaceState(null, "", `/auth/callback#access_token=${vigente()}&refresh_token=RRR`);
   c.auth.setSession.mockReturnValue(new Promise(() => {})); // nunca responde
   void sesionDeUrl(cl());
   expect(location.hash).toBe("");
-  history.replaceState(null, "", "/");
+});
+it("sesionDeUrl no abre sesión con una dirección vieja (token vencido), pero sí la limpia", async () => {
+  history.replaceState(null, "", `/auth/callback#access_token=${vencido()}&refresh_token=RRR`);
+  await sesionDeUrl(cl());
+  expect(c.auth.setSession).not.toHaveBeenCalled();
+  expect(location.hash).toBe("");
+});
+it("sesionDeUrl con un token ilegible o sin refresh_token limpia la dirección y no abre sesión", async () => {
+  history.replaceState(null, "", "/auth/callback#access_token=AAA&refresh_token=RRR");
+  await sesionDeUrl(cl());
+  expect(location.hash).toBe("");
+  history.replaceState(null, "", `/auth/callback#access_token=${vigente()}`);
+  await sesionDeUrl(cl());
+  expect(location.hash).toBe("");
+  expect(c.auth.setSession).not.toHaveBeenCalled();
 });
 it("sesionDeUrl sin tokens (o con un error en la URL) no hace nada", async () => {
   history.replaceState(null, "", "/auth/callback#error=access_denied&error_code=otp_expired");
   await sesionDeUrl(cl());
   expect(c.auth.setSession).not.toHaveBeenCalled();
   expect(location.hash).toBe("#error=access_denied&error_code=otp_expired");
-  history.replaceState(null, "", "/");
 });

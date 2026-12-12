@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useEffect } from "react";
+import { StrictMode, useEffect } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { Cliente } from "@/lib/supabase";
 import { ProveedorCuenta, useCuenta } from "@/lib/cuenta/contexto";
@@ -133,13 +133,19 @@ it("al desmontar cancela la suscripción", async () => {
 });
 
 // Regreso de un enlace de correo o de Google/GitHub: los tokens llegan en el hash de la URL.
+const conTokens = (extra = "&refresh_token=RRR") => {
+  const t = token({ exp: Math.floor(Date.now() / 1000) + 3600 });
+  history.replaceState(null, "", `/auth/callback#access_token=${t}${extra}`);
+  return t;
+};
+
 it("con tokens en la URL espera en cargando hasta abrir esa sesión, sin pasar por invitado, y los borra de la URL", async () => {
-  history.replaceState(null, "", "/auth/callback#access_token=AAA&refresh_token=RRR");
+  const t = conTokens();
   const { c, evento, cliente } = clienteFalso(null); // INITIAL_SESSION sin sesión: aún no se abre la de la URL
   let responder!: (v: unknown) => void;
   c.auth.setSession.mockReturnValue(new Promise((r) => (responder = r)));
   montar(cliente);
-  expect(c.auth.setSession).toHaveBeenCalledWith({ access_token: "AAA", refresh_token: "RRR" });
+  expect(c.auth.setSession).toHaveBeenCalledWith({ access_token: t, refresh_token: "RRR" });
   expect(location.hash).toBe("");
   expect(screen.getByText("cargando:-:true")).toBeInTheDocument();
   evento("SIGNED_IN", sesionCon(["otp"]));
@@ -148,10 +154,48 @@ it("con tokens en la URL espera en cargando hasta abrir esa sesión, sin pasar p
   expect(vistos).toEqual(["cargando", "cuenta"]);
 });
 
-it("si la sesión de la URL no se puede abrir, queda invitado", async () => {
-  history.replaceState(null, "", "/auth/callback#access_token=AAA&refresh_token=RRR");
+it("mientras abre la sesión de la URL no muestra la cuenta de otra persona que ya estaba guardada", async () => {
+  conTokens();
+  const { c, evento, cliente } = clienteFalso(sesionCon(["otp"], "aal1", "otra@b.mx")); // sesión previa en este navegador
+  let responder!: (v: unknown) => void;
+  c.auth.setSession.mockReturnValue(new Promise((r) => (responder = r)));
+  montar(cliente);
+  expect(screen.getByText("cargando:-:true")).toBeInTheDocument();
+  expect(screen.queryByText(/otra@b\.mx/)).toBeNull();
+  evento("SIGNED_IN", sesionCon(["otp"]));
+  await act(async () => responder({ data: {}, error: null }));
+  expect(screen.getByText("cuenta:a@b.mx:true")).toBeInTheDocument();
+  expect(vistos).toEqual(["cargando", "cuenta"]);
+});
+
+it("si la sesión de la URL no se puede abrir (Supabase responde error o no hay red), queda invitado", async () => {
+  conTokens();
+  const a = clienteFalso(null);
+  a.c.auth.setSession.mockResolvedValue({ data: { session: null, user: null }, error: { code: "session_not_found" } });
+  const { unmount } = montar(a.cliente);
+  expect(await screen.findByText("invitado:-:true")).toBeInTheDocument();
+  unmount();
+  conTokens();
+  const b = clienteFalso(null);
+  b.c.auth.setSession.mockRejectedValue(new Error("sin red"));
+  montar(b.cliente);
+  expect(await screen.findByText("invitado:-:true")).toBeInTheDocument();
+});
+
+it("con access_token pero sin refresh_token no se queda cargando", async () => {
+  conTokens("");
   const { c, cliente } = clienteFalso(null);
-  c.auth.setSession.mockRejectedValue(new Error("sin red"));
   montar(cliente);
   expect(await screen.findByText("invitado:-:true")).toBeInTheDocument();
+  expect(c.auth.setSession).not.toHaveBeenCalled();
+  expect(location.hash).toBe("");
+});
+
+it("con el doble efecto de desarrollo (StrictMode) abre la sesión de la URL una sola vez", async () => {
+  conTokens();
+  const { c, cliente } = clienteFalso(null);
+  c.auth.setSession.mockResolvedValue({ data: {}, error: null });
+  render(<StrictMode><ProveedorCuenta cliente={cliente}><Estado /></ProveedorCuenta></StrictMode>);
+  await screen.findByText("invitado:-:true");
+  expect(c.auth.setSession).toHaveBeenCalledTimes(1);
 });

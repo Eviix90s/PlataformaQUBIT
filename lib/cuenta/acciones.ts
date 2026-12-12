@@ -1,5 +1,6 @@
 import type { Cliente } from "@/lib/supabase";
 import { mensajeError } from "./errores";
+import { payloadDeToken } from "./sesion";
 
 export type Resultado = { ok: true } | { ok: false; mensaje: string };
 // Cada llamada da un token nuevo (son de un solo uso), o undefined si no hay captcha.
@@ -69,13 +70,18 @@ export async function salir(c: Cliente): Promise<void> {
   await c.auth.signOut({ scope: "local" });
 }
 
-/** Abre la sesión que llega en la URL (enlace de correo, Google o GitHub) y borra los tokens de la barra y del historial. */
+/** Abre la sesión que llega en la URL (enlace de correo, Google o GitHub) y quita los tokens de la barra de direcciones. */
 export async function sesionDeUrl(c: Cliente): Promise<void> {
   const p = new URLSearchParams(location.hash.slice(1));
   const access_token = p.get("access_token");
-  const refresh_token = p.get("refresh_token");
-  if (!access_token || !refresh_token) return;
-  // replaceState reescribe esta misma entrada del historial; va antes de esperar a Supabase, por si la respuesta tarda o falla.
+  if (!access_token) return;
+  // replaceState reescribe esta entrada del historial de la pestaña: "Atrás" ya no devuelve la dirección con tokens.
+  // Va antes de esperar a Supabase, por si la respuesta tarda o falla. El historial general del navegador sí guarda la dirección original.
+  // shortcut: Next aún recuerda la URL inicial; no usar router.refresh() ni server actions en /auth/* antes de salir con router.replace.
   history.replaceState(history.state, "", location.pathname + location.search);
+  const refresh_token = p.get("refresh_token");
+  // Una dirección vieja (token vencido) no abre sesión: setSession la renovaría con su refresh_token, que no caduca.
+  const vigente = Number(payloadDeToken(access_token)?.exp) * 1000 > Date.now();
+  if (!refresh_token || !vigente) return;
   await c.auth.setSession({ access_token, refresh_token });
 }
